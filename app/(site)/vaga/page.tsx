@@ -50,8 +50,12 @@ export default function JobPage() {
               Compartilhar no WhatsApp
             </a>
           </div>
-          <h2 className="font-display mt-8 text-2xl">Sobre a vaga</h2>
-          <p className="mt-2 text-ink-700">{job.description}</p>
+          {job.description && (
+            <>
+              <h2 className="font-display mt-8 text-2xl">Sobre a vaga</h2>
+              <p className="mt-2 text-ink-700">{job.description}</p>
+            </>
+          )}
           <List title="Requisitos" items={job.requirements} />
           <List title="Benefícios" items={job.benefits} />
           <div className="mt-8"><AdSlot position="vaga" /></div>
