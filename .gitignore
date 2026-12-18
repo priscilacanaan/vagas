@@ -1,0 +1,13 @@
+# Dependências e build local
+node_modules/
+.next/
+.next-export/
+.static-anterior/
+*.tsbuildinfo
+
+# Configuração local do Claude Code
+.claude/
+
+# Ambiente
+.env*
+
