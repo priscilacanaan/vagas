@@ -50,6 +50,7 @@ export type Job = {
   highlight?: boolean;
   /** E-mail do recrutador responsável (recebe as candidaturas). */
   recruiterEmail?: string;
+  /** Data e hora da inclusão no site (ms). Preenchida uma vez ao cadastrar e nunca alterada. */
   createdAt: number;
 };
 
@@ -99,6 +100,9 @@ const rows: Row[] = [
   { title: "Bilingual Call Centre Team Lead – Escalations", company: "Beyond Bilingual Inc.", area: A, level: "Não informado", mode: "A confirmar", location: "Canadá", contract: "Não informado", link: li("4503736038") },
 ];
 
+// Data e hora em que estas vagas foram incluídas no site (18/12/2026, 20h35 de Brasília).
+const ADDED_AT = Date.parse("2026-12-18T20:35:00-03:00");
+
 const featured = new Set([0, 4, 5, 9, 13, 20]);
 
 export const seedJobs: Job[] = rows.map((r, i) => ({
@@ -118,5 +122,5 @@ export const seedJobs: Job[] = rows.map((r, i) => ({
   benefits: [],
   status: "aberta",
   highlight: featured.has(i),
-  createdAt: Date.now() - i * 3_600_000,
+  createdAt: ADDED_AT - i * 60_000,
 }));
