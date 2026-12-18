@@ -23,9 +23,7 @@ export function JobCard({ job }: { job: Job }) {
         <a href={job.link || `/vaga?id=${job.id}`} target={job.link ? "_blank" : undefined} rel={job.link ? "noopener noreferrer" : undefined} className="after:absolute after:inset-0">{job.title}</a>
       </h3>
       <p className="mt-1 text-sm text-ink-700">{job.company}</p>
-      <p className="mt-2 inline-flex items-center gap-1 text-sm text-ink-500">
-        {job.mode}
-      </p>
+      {job.location && <p className="mt-2 text-sm text-ink-500">{job.location}</p>}
       <div className="mt-3 flex flex-wrap gap-1.5">
         {[job.mode, job.contract, job.level].filter((t, i, all) => all.indexOf(t) === i).map((t) => (
           <span key={t} className="rounded-full bg-sand-100 px-2.5 py-1 text-xs text-ink-700">{t}</span>

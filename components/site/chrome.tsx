@@ -31,7 +31,7 @@ export function Footer() {
   return (
     <footer className="mt-20 bg-night-900 text-white/70">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10 text-sm">
-        <p>{site.brandName} · site de demonstração. Empresas e vagas fictícias.</p>
+        <p>{site.brandName} · vagas reais com link para o anúncio original.</p>
         <p className="flex gap-4">
           <a href="/anuncie" className="hover:text-white">Anuncie</a>
           <a href="/privacidade" className="hover:text-white">Privacidade</a>
