@@ -1,0 +1,118 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { AdminShell, Dialog, PageTitle, card, field, ghost, primary } from "@/components/admin/AdminShell";
+import { can } from "@/content/admin";
+import { areas, contracts, jobStatusLabels, levels, modes, type Job, type JobStatus } from "@/content/data";
+import { formatSalary, nextJobCode, useJobs, useTeam, type Session } from "@/lib/stores";
+
+export default function JobsAdminPage() {
+  return <AdminShell active="vagas">{(s) => <Board session={s} />}</AdminShell>;
+}
+
+function Board({ session }: { session: Session }) {
+  const { jobs, upsert, remove } = useJobs();
+  const [editing, setEditing] = useState<Job | "nova" | null>(null);
+  const [search, setSearch] = useState("");
+  const editable = can(session.role, "vagas.editar");
+  const list = jobs.filter((j) => `${j.title} ${j.code} ${j.company}`.toLowerCase().includes(search.toLowerCase()));
+
+  return (
+    <>
+      <PageTitle title="Vagas" text="Cadastre, destaque e acompanhe as vagas publicadas no site.">
+        {editable && <button type="button" onClick={() => setEditing("nova")} className={primary}>Nova vaga</button>}
+      </PageTitle>
+      <input aria-label="Buscar vaga" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por cargo, código ou empresa" className={`${field} mt-6 max-w-md`} />
+      <ul className="mt-5 space-y-3">
+        {list.map((j) => (
+          <li key={j.id} className={`${card} flex flex-wrap items-center gap-3`}>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs text-ink-500">{j.code} · {j.company}</p>
+              <p className="font-display text-lg text-ink-900">{j.title}</p>
+              <p className="text-sm text-ink-700">{formatSalary(j.salary)}</p>
+            </div>
+            {editable && (
+              <>
+                <select aria-label={`Status de ${j.title}`} value={j.status} onChange={(e) => upsert({ ...j, status: e.target.value as JobStatus })} className="h-10 rounded-full border border-sand-200 bg-paper-raised px-3 text-sm">
+                  {Object.entries(jobStatusLabels).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                </select>
+                <button type="button" aria-pressed={!!j.highlight} onClick={() => upsert({ ...j, highlight: !j.highlight })} className={ghost}>{j.highlight ? "Em destaque" : "Destacar"}</button>
+                <button type="button" onClick={() => setEditing(j)} className={ghost}>Editar</button>
+              </>
+            )}
+            {can(session.role, "vagas.excluir") && (
+              <button type="button" onClick={() => window.confirm(`Excluir a vaga ${j.title}?`) && remove(j.id)} className={`${ghost} text-danger`}>Excluir</button>
+            )}
+          </li>
+        ))}
+      </ul>
+      {editing && (
+        <Editor
+          job={editing === "nova" ? undefined : editing}
+          code={nextJobCode(jobs)}
+          sessionEmail={session.email}
+          onClose={() => setEditing(null)}
+          onSave={(j) => { upsert(j); setEditing(null); }}
+        />
+      )}
+    </>
+  );
+}
+
+function Editor({ job, code, sessionEmail, onClose, onSave }: { job?: Job; code: string; sessionEmail: string; onClose: () => void; onSave: (j: Job) => void }) {
+  const { users } = useTeam();
+  const [error, setError] = useState("");
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    if (!d.title.trim() || !d.company.trim() || !d.description.trim()) return setError("Preencha cargo, empresa e descrição.");
+    const lines = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
+    onSave({
+      id: job?.id ?? `v${Date.now()}`,
+      code: job?.code ?? code,
+      createdAt: job?.createdAt ?? Date.now(),
+      status: job?.status ?? "aberta",
+      highlight: job?.highlight,
+      title: d.title.trim(), company: d.company.trim(), area: d.area, level: d.level, mode: d.mode, contract: d.contract,
+      salary: Math.max(0, Number(d.salary) || 0), description: d.description.trim(), link: (d.link ?? "").trim() || undefined,
+      requirements: lines(d.requirements), benefits: lines(d.benefits),
+    });
+  }
+
+  const select = (name: string, label: string, options: readonly string[], value?: string) => (
+    <label className="text-xs text-ink-700">
+      {label}
+      <select name={name} defaultValue={value ?? options[0]} className={`${field} mt-1`}>{options.map((o) => <option key={o}>{o}</option>)}</select>
+    </label>
+  );
+  const text = (name: string, label: string, value?: string | number, type = "text") => (
+    <label className="text-xs text-ink-700">{label}<input name={name} type={type} defaultValue={value} className={`${field} mt-1`} /></label>
+  );
+  const area = (name: string, label: string, value?: string) => (
+    <label className="text-xs text-ink-700 sm:col-span-2">
+      {label}
+      <textarea name={name} rows={3} defaultValue={value} className="mt-1 w-full rounded-[var(--radius-control)] border border-sand-200 p-3 text-sm" />
+    </label>
+  );
+
+  return (
+    <Dialog title={job ? `Editar ${job.code}` : "Nova vaga"} onClose={onClose}>
+      <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-2">
+        {text("title", "Cargo", job?.title)}
+        {text("company", "Empresa", job?.company)}
+        {text("link", "Link de destino (abre outra página, opcional)", job?.link)}
+        {select("area", "Área", areas, job?.area)}
+        {select("level", "Nível", levels, job?.level)}
+        {select("mode", "Modalidade", modes, job?.mode)}
+        {select("contract", "Contrato", contracts, job?.contract)}
+        {text("salary", "Salário mensal (0 = a combinar)", job?.salary ?? 0, "number")}
+        {area("description", "Descrição", job?.description)}
+        {area("requirements", "Requisitos (um por linha)", job?.requirements.join("\n"))}
+        {area("benefits", "Benefícios (um por linha)", job?.benefits.join("\n"))}
+        {error && <p role="alert" className="text-sm text-danger sm:col-span-2">{error}</p>}
+        <button className={`${primary} sm:col-span-2`}>Salvar vaga</button>
+      </form>
+    </Dialog>
+  );
+}
