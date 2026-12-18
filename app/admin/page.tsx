@@ -6,6 +6,9 @@ import { can } from "@/content/admin";
 import { areas, contracts, jobStatusLabels, levels, modes, type Job, type JobStatus } from "@/content/data";
 import { formatSalary, nextJobCode, useJobs, useTeam, type Session } from "@/lib/stores";
 
+const formatStamp = (t: number) =>
+  new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
+
 export default function JobsAdminPage() {
   return <AdminShell active="vagas">{(s) => <Board session={s} />}</AdminShell>;
 }
@@ -27,7 +30,7 @@ function Board({ session }: { session: Session }) {
         {list.map((j) => (
           <li key={j.id} className={`${card} flex flex-wrap items-center gap-3`}>
             <div className="min-w-0 flex-1">
-              <p className="text-xs text-ink-500">{j.code} · {j.company}</p>
+              <p className="text-xs text-ink-500">{j.code} · {j.company} · incluída em {formatStamp(j.createdAt)}</p>
               <p className="font-display text-lg text-ink-900">{j.title}</p>
               <p className="text-sm text-ink-700">{formatSalary(j.salary)}</p>
             </div>
