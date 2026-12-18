@@ -6,7 +6,7 @@ import { demoUsers, type AdminUser } from "@/content/admin";
 import { seedJobs, type Job } from "@/content/data";
 import { createLocalStore } from "@/lib/localStore";
 
-export const jobsStore = createLocalStore<Job[]>("vb-vagas-v2", seedJobs);
+export const jobsStore = createLocalStore<Job[]>("vb-vagas-v3", seedJobs);
 export const teamStore = createLocalStore<AdminUser[]>("vb-equipe-v1", demoUsers);
 
 export function useJobs() {

@@ -1,4 +1,4 @@
-// Dados de demonstração. Todas as empresas e vagas são fictícias.
+// Vagas reais selecionadas, com link para o anúncio original.
 
 export const site = {
   brandName: "Vagas Remotas",
@@ -17,9 +17,9 @@ export const areas = [
   "Tecnologia",
   "Turismo e Hotelaria",
 ] as const;
-export const levels = ["Estágio", "Júnior", "Pleno", "Sênior", "Sem experiência"] as const;
-export const modes = ["Presencial", "Híbrido", "Remoto"] as const;
-export const contracts = ["CLT", "PJ", "Estágio", "Jovem Aprendiz", "Temporário"] as const;
+export const levels = ["Estágio", "Júnior", "Pleno", "Sênior", "Sem experiência", "Não informado"] as const;
+export const modes = ["Presencial", "Híbrido", "Remoto", "A confirmar"] as const;
+export const contracts = ["CLT", "PJ", "Estágio", "Jovem Aprendiz", "Temporário", "Tempo integral", "Não informado"] as const;
 
 export type JobStatus = "aberta" | "pausada" | "preenchida";
 export const jobStatusLabels: Record<JobStatus, string> = {
@@ -36,6 +36,8 @@ export type Job = {
   area: string;
   level: string;
   mode: string;
+  /** Onde a vaga aceita candidatos (país, província ou cidade). */
+  location?: string;
   contract: string;
   /** Salário mensal em reais. 0 = a combinar. */
   salary: number;
@@ -51,50 +53,70 @@ export type Job = {
   createdAt: number;
 };
 
-const DAY = 86_400_000;
-const rec = (n: number) => `recrutador${n === 1 ? "" : n}@demo.vagasbelem.com`;
 
-type Row = [string, string, string, string, string, string, number, number, number];
+type Row = {
+  title: string;
+  company: string;
+  area: (typeof areas)[number];
+  level: (typeof levels)[number];
+  mode: (typeof modes)[number];
+  location: string;
+  contract: (typeof contracts)[number];
+  link: string;
+  note?: string;
+};
 
-// título, empresa, área, nível, modalidade, contrato, salário, recrutador, dias atrás
+const V = "Comércio e Vendas";
+const A = "Atendimento";
+const li = (id: string) => `https://www.linkedin.com/jobs/view/${id}/`;
+
+// Local, modalidade e nível conferidos no LinkedIn em 18/12/2026 quando possível;
+// "A confirmar" e "Não informado" marcam o que ainda não foi conferido.
 const rows: Row[] = [
-  ["Assistente Administrativo", "Grupo Mangueiral", "Administrativo", "Júnior", "Presencial", "CLT", 2100, 1, 3],
-  ["Desenvolvedor Front-end", "Açaí Digital", "Tecnologia", "Pleno", "Híbrido", "PJ", 6500, 2, 5],
-  ["Vendedor de Loja", "Casa Marajoara", "Comércio e Vendas", "Sem experiência", "Presencial", "CLT", 1700, 3, 2],
-  ["Enfermeiro", "Clínica Rio Guamá", "Saúde", "Pleno", "Presencial", "CLT", 4750, 4, 8],
-  ["Auxiliar de Cozinha", "Sabor do Ver-o-Peso", "Gastronomia", "Sem experiência", "Presencial", "CLT", 1600, 1, 12],
-  ["Estágio em Marketing", "Açaí Digital", "Comércio e Vendas", "Estágio", "Híbrido", "Estágio", 1100, 2, 1],
-  ["Motorista Entregador", "Norte Cargas", "Logística", "Júnior", "Presencial", "CLT", 2300, 3, 15],
-  ["Pedreiro", "Construtora Samaúma", "Construção Civil", "Pleno", "Presencial", "Temporário", 2800, 4, 20],
-  ["Professor de Inglês", "Escola Ponte Norte", "Educação", "Pleno", "Híbrido", "CLT", 3200, 1, 6],
-  ["Recepcionista de Hotel", "Hotel Baía Dourada", "Turismo e Hotelaria", "Júnior", "Presencial", "CLT", 1900, 2, 4],
-  ["Analista de Suporte", "Açaí Digital", "Tecnologia", "Júnior", "Remoto", "CLT", 3400, 3, 9],
-  ["Operador de Caixa", "Supermercado Igarapé", "Atendimento", "Sem experiência", "Presencial", "CLT", 1650, 4, 11],
-  ["Jovem Aprendiz Administrativo", "Grupo Mangueiral", "Administrativo", "Sem experiência", "Presencial", "Jovem Aprendiz", 900, 1, 7],
-  ["Consultor Comercial", "Norte Cargas", "Comércio e Vendas", "Pleno", "Híbrido", "CLT", 3000, 2, 18],
-  ["Técnico em Edificações", "Construtora Samaúma", "Construção Civil", "Pleno", "Presencial", "CLT", 3600, 3, 25],
-  ["Gerente de Restaurante", "Sabor do Ver-o-Peso", "Gastronomia", "Sênior", "Presencial", "CLT", 5200, 4, 14],
+  // Vendas e negócios
+  { title: "Manager, Account Management", company: "Jobgether", area: V, level: "Sênior", mode: "Remoto", location: "Canadá ou EUA", contract: "Tempo integral", link: li("4502374000") },
+  { title: "Regional Business Development Manager", company: "Jobgether", area: V, level: "Sênior", mode: "Remoto", location: "Canadá", contract: "Tempo integral", link: li("4502331088") },
+  { title: "Country Manager - Canada", company: "StarTech.com", area: V, level: "Sênior", mode: "A confirmar", location: "London, Ontário, Canadá", contract: "Tempo integral", link: li("4501606840"), note: "Viagens de 40% a 50% do tempo." },
+  { title: "Business Development Manager - Canada", company: "JBT Marel", area: V, level: "Sênior", mode: "Remoto", location: "Toronto, Ontário, Canadá", contract: "Tempo integral", link: li("4493450249"), note: "Viagens de 50% a 75% do tempo." },
+  { title: "Closer de Vendas High Ticket (Rei da Abundância Mentoria)", company: "Jobbol", area: V, level: "Não informado", mode: "A confirmar", location: "Brasil", contract: "Não informado", link: "https://br.indeed.com/jobs?q=CLOSER+DE+VENDAS+HIGH+TICKET+Jobbol" },
+  { title: "Coordenador de Vendas e Parcerias B2B2C", company: "Confidencial", area: V, level: "Não informado", mode: "A confirmar", location: "Brasil", contract: "Não informado", link: li("4503268348") },
+  { title: "Regional Sales Manager", company: "Ameya Holding Limited - AMEYA360", area: V, level: "Não informado", mode: "A confirmar", location: "A confirmar", contract: "Não informado", link: li("4503455186") },
+  { title: "Latin America Sales Manager", company: "IntoCare Medical", area: V, level: "Não informado", mode: "A confirmar", location: "América Latina", contract: "Não informado", link: li("4502312709") },
+  { title: "Gerente de Relacionamento (Farmer)", company: "Ticket Log", area: V, level: "Não informado", mode: "A confirmar", location: "Brasil", contract: "Não informado", link: li("4503219023") },
+  // Atendimento ao cliente
+  { title: "Customer Service - Tech Products (Remote)", company: "Concentrix", area: A, level: "Júnior", mode: "Remoto", location: "Canadá", contract: "Tempo integral", link: li("4503281044") },
+  { title: "Support Specialist, Premium (Toronto, ON)", company: "Airbnb", area: A, level: "Sênior", mode: "A confirmar", location: "Toronto, Ontário, Canadá", contract: "Tempo integral", link: li("4494480345") },
+  { title: "Bilingual Customer Service Representative", company: "TuGo", area: A, level: "Júnior", mode: "Híbrido", location: "Colúmbia Britânica, Canadá", contract: "Tempo integral", link: li("4483690707"), note: "Salário de CA$ 50 mil a 60 mil por ano. Remoto só para quem mora na Colúmbia Britânica ou em Alberta." },
+  { title: "Support Specialist, Premium (Montreal, QC)", company: "Airbnb", area: A, level: "Sênior", mode: "A confirmar", location: "Montreal, Quebec, Canadá", contract: "Tempo integral", link: li("4494461971") },
+  { title: "Customer Support Specialist", company: "Jobgether", area: A, level: "Júnior", mode: "Remoto", location: "Canadá", contract: "Tempo integral", link: li("4502314501") },
+  { title: "Automotive Customer Support Specialist (Remote)", company: "Concentrix", area: A, level: "Júnior", mode: "Remoto", location: "Canadá", contract: "Tempo integral", link: li("4493913600") },
+  { title: "Customer Service Specialist (Entry Level)", company: "The Hirsh Agency", area: A, level: "Sem experiência", mode: "Remoto", location: "A confirmar", contract: "Não informado", link: li("4502136603") },
+  { title: "Customer Service Associate - Work from Home", company: "Remote Hunter", area: A, level: "Não informado", mode: "Remoto", location: "A confirmar", contract: "Não informado", link: li("4502353268") },
+  { title: "Customer Service Representative", company: "CVS Health", area: A, level: "Não informado", mode: "A confirmar", location: "EUA", contract: "Não informado", link: li("4503245818") },
+  { title: "Live Chat Agent", company: "Torentify", area: A, level: "Não informado", mode: "A confirmar", location: "A confirmar", contract: "Não informado", link: li("4503437762") },
+  { title: "Support Specialist, Premium", company: "Airbnb", area: A, level: "Não informado", mode: "A confirmar", location: "A confirmar", contract: "Não informado", link: li("4446385029") },
+  { title: "Customer Service Agent - No Experience (Remote)", company: "American Income Life Insurance Company", area: A, level: "Sem experiência", mode: "Remoto", location: "EUA", contract: "Não informado", link: li("4492270594") },
+  { title: "Bilingual Call Centre Team Lead – Escalations", company: "Beyond Bilingual Inc.", area: A, level: "Não informado", mode: "A confirmar", location: "Canadá", contract: "Não informado", link: li("4503736038") },
 ];
 
-export const seedJobs: Job[] = rows.map(([title, company, area, level, mode, contract, salary, r, ago], i) => ({
+const featured = new Set([0, 4, 5, 9, 13, 20]);
+
+export const seedJobs: Job[] = rows.map((r, i) => ({
   id: `v${i + 1}`,
-  code: `VB-${1001 + i}`,
-  title,
-  company,
-  area,
-  level,
-  mode,
-  contract,
-  salary,
-  description: `A ${company} procura uma pessoa para a vaga de ${title}. Você vai trabalhar com a equipe de ${area.toLowerCase()} com acompanhamento nas primeiras semanas e metas claras.`,
-  requirements: [
-    level === "Sem experiência" || level === "Estágio" ? "Não exige experiência anterior" : `Experiência em ${area.toLowerCase()}`,
-    level === "Estágio" ? "Estar matriculado em curso técnico ou superior" : "Ensino médio completo",
-    "Boa comunicação e trabalho em equipe",
-  ],
-  benefits: contract === "PJ" ? ["Horário flexível", "Equipamento fornecido"] : ["Vale-transporte", "Vale-alimentação"],
+  code: `VR-${1001 + i}`,
+  title: r.title,
+  company: r.company,
+  area: r.area,
+  level: r.level,
+  mode: r.mode,
+  location: r.location,
+  contract: r.contract,
+  salary: 0,
+  description: `Vaga de ${r.title} na ${r.company}. Local: ${r.location}.${r.note ? ` ${r.note}` : ""} A candidatura é feita no anúncio original.`,
+  link: r.link,
+  requirements: [],
+  benefits: [],
   status: "aberta",
-  highlight: i < 6,
-  recruiterEmail: rec(r),
-  createdAt: Date.now() - ago * DAY,
+  highlight: featured.has(i),
+  createdAt: Date.now() - i * 3_600_000,
 }));

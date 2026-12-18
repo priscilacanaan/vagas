@@ -19,7 +19,7 @@ export default function Home() {
           <h1 className="font-display text-4xl md:text-6xl">
             Seu próximo trabalho <em className="text-accent-300">remoto</em>
           </h1>
-          <p className="mt-4 text-white/70">{open.length} vagas abertas para trabalhar de onde você estiver</p>
+          <p className="mt-4 text-white/70">{open.length} vagas abertas, cada uma com o local onde aceita candidatos</p>
           <form action="/vagas" className="mt-8 grid gap-2 rounded-[1.5rem] bg-paper-raised p-3 text-left md:grid-cols-[1fr_12rem_12rem_auto]">
             <label className="sr-only" htmlFor="q">Cargo ou empresa</label>
             <input id="q" name="q" placeholder="Cargo ou empresa" className="h-12 rounded-full border border-sand-200 px-4 text-ink-900" />
