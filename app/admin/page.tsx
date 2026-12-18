@@ -66,7 +66,7 @@ function Editor({ job, code, sessionEmail, onClose, onSave }: { job?: Job; code:
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
-    if (!d.title.trim() || !d.company.trim() || !d.description.trim()) return setError("Preencha cargo, empresa e descrição.");
+    if (!d.title.trim() || !d.company.trim()) return setError("Preencha cargo e empresa.");
     const lines = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
     onSave({
       id: job?.id ?? `v${Date.now()}`,
@@ -75,7 +75,7 @@ function Editor({ job, code, sessionEmail, onClose, onSave }: { job?: Job; code:
       status: job?.status ?? "aberta",
       highlight: job?.highlight,
       title: d.title.trim(), company: d.company.trim(), area: d.area, level: d.level, mode: d.mode, contract: d.contract,
-      salary: Math.max(0, Number(d.salary) || 0), description: d.description.trim(), link: (d.link ?? "").trim() || undefined,
+      salary: Math.max(0, Number(d.salary) || 0), description: (d.description ?? "").trim(), link: (d.link ?? "").trim() || undefined,
       requirements: lines(d.requirements), benefits: lines(d.benefits),
     });
   }
@@ -107,7 +107,7 @@ function Editor({ job, code, sessionEmail, onClose, onSave }: { job?: Job; code:
         {select("mode", "Modalidade", modes, job?.mode)}
         {select("contract", "Contrato", contracts, job?.contract)}
         {text("salary", "Salário mensal (0 = a combinar)", job?.salary ?? 0, "number")}
-        {area("description", "Descrição", job?.description)}
+        {area("description", "Descrição (opcional)", job?.description)}
         {area("requirements", "Requisitos (um por linha)", job?.requirements.join("\n"))}
         {area("benefits", "Benefícios (um por linha)", job?.benefits.join("\n"))}
         {error && <p role="alert" className="text-sm text-danger sm:col-span-2">{error}</p>}
