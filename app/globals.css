@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — fonte única de verdade do visual.
+   Trocar a marca = trocar os valores abaixo.
+   ============================================================ */
+@theme {
+  /* Cores de marca */
+  --color-brand-50: #eef2fb;
+  --color-brand-100: #d6e0f6;
+  --color-brand-500: #2d4fa8;
+  --color-brand-600: #24408a;
+  --color-brand-700: #1b3068;
+
+  /* Acento dourado (destaques, itálico da hero, CTA premium) */
+  --color-accent-300: #ffc9a3;
+  --color-accent-400: #f29a55;
+  --color-accent-500: #b8601c;
+
+  /* Noite (hero e blocos escuros) */
+  --color-night-800: #1a2030;
+  --color-night-900: #0f1320;
+
+  /* Neutras quentes (papel e tinta) */
+  --color-paper: #f7f5f0;
+  --color-paper-raised: #ffffff;
+  --color-sand-100: #efebe2;
+  --color-sand-200: #e2dccf;
+  --color-ink-500: #6b665c;
+  --color-ink-700: #3a3730;
+  --color-ink-900: #1c1b19;
+
+  /* Gráficos (validado: contraste e saturação para barras) */
+  --color-chart: #2d4fa8;
+
+  /* Estados */
+  --color-success: #2f7a4f;
+  --color-danger: #b03a2e;
+
+  /* Tipografia */
+  --font-sans: ui-sans-serif, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  /* Raios e sombras */
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+  --shadow-soft: 0 1px 2px rgb(28 27 25 / 0.06), 0 8px 24px -12px rgb(28 27 25 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(28 27 25 / 0.06), 0 24px 48px -20px rgb(28 27 25 / 0.28);
+
+  /* Movimento */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .container-site {
+    width: min(100% - 2rem, 80rem);
+    margin-inline: auto;
+  }
+}
+
+/* Marcadores de preço do mapa (Leaflet divIcon) */
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--color-night-900);
+  color: #fff;
+  font: 600 12px/1 var(--font-sans);
+  box-shadow: var(--shadow-soft);
+  transition: transform 150ms var(--ease-out-soft), background 150ms;
+}
+.map-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: translateX(-50%) rotate(45deg);
+  z-index: -1;
+}
+.map-pin--rent {
+  background: var(--color-brand-500);
+}
+.leaflet-marker-icon:hover .map-pin,
+.leaflet-marker-icon:focus .map-pin {
+  background: var(--color-accent-500);
+  transform: translate(-50%, -100%) scale(1.08);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Surgir ao rolar (componente Reveal) */
+[data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out-soft),
+    transform 700ms var(--ease-out-soft);
+}
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Barra do dia atual piscando no gráfico de visitas (respeita "reduzir movimento") */
+@keyframes today-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.today-blink {
+  animation: today-blink 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .today-blink {
+    animation: none;
+  }
+}
+
+/* Aviso vermelho piscando: lead sem corretor (respeita "reduzir movimento") */
+@keyframes alert-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgb(176 58 46 / 0.55); }
+  50% { opacity: 0.6; box-shadow: 0 0 0 6px rgb(176 58 46 / 0); }
+}
+.alert-blink {
+  animation: alert-blink 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .alert-blink {
+    animation: none;
+  }
+}

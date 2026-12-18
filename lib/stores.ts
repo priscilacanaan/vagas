@@ -1,0 +1,93 @@
+"use client";
+
+// Vagas, equipe, sessão, avisos e favoritos — modo demonstração (guardado no navegador).
+import { useCallback } from "react";
+import { demoUsers, type AdminUser } from "@/content/admin";
+import { seedJobs, type Job } from "@/content/data";
+import { createLocalStore } from "@/lib/localStore";
+
+export const jobsStore = createLocalStore<Job[]>("vb-vagas-v2", seedJobs);
+export const teamStore = createLocalStore<AdminUser[]>("vb-equipe-v1", demoUsers);
+
+export function useJobs() {
+  const { value, ready, save } = jobsStore.useValue();
+  const upsert = useCallback(
+    (job: Job) => {
+      const list = jobsStore.read();
+      save(list.some((j) => j.id === job.id) ? list.map((j) => (j.id === job.id ? job : j)) : [job, ...list]);
+    },
+    [save],
+  );
+  const remove = useCallback((id: string) => save(jobsStore.read().filter((j) => j.id !== id)), [save]);
+  return { jobs: value, ready, upsert, remove };
+}
+
+export function nextJobCode(list: Job[]): string {
+  const max = list.reduce((m, j) => Math.max(m, Number(j.code.replace(/\D/g, "")) || 0), 1000);
+  return `VB-${max + 1}`;
+}
+
+export function useTeam() {
+  const { value, save } = teamStore.useValue();
+  return { users: value, save };
+}
+
+// ---------------------------------------------------------------- sessão
+export type Session = { name: string; email: string; role: string; expiresAt: number };
+const SESSION_KEY = "vb-sessao";
+
+export function signIn(email: string, password: string): { session: Session } | { error: string } {
+  const u = teamStore.read().find((x) => x.email.toLowerCase() === email.trim().toLowerCase() && x.password === password);
+  if (!u) return { error: "E-mail ou senha incorretos." };
+  if (!u.active) return { error: "Este acesso está desativado." };
+  const session = { name: u.name, email: u.email, role: u.role, expiresAt: Date.now() + 8 * 3_600_000 };
+  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  return { session };
+}
+
+export function getSession(): Session | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY) ?? "null") as Session | null;
+    return s && s.expiresAt > Date.now() ? s : null;
+  } catch {
+    return null;
+  }
+}
+
+export const signOut = () => localStorage.removeItem(SESSION_KEY);
+
+// ---------------------------------------------------------------- avisos
+export type Notice = { id: string; to: string; text: string; at: number; read: boolean };
+const noticeStore = createLocalStore<Notice[]>("vb-avisos-v1", []);
+
+export function notify(to: string | undefined, text: string) {
+  if (!to) return;
+  const id = `n${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+  noticeStore.write([{ id, to, text, at: Date.now(), read: false }, ...noticeStore.read()].slice(0, 200));
+}
+
+export function useNotices(email: string | undefined) {
+  const { value, save } = noticeStore.useValue();
+  const mine = value.filter((n) => n.to === email);
+  const markAllRead = useCallback(() => save(noticeStore.read().map((n) => (n.to === email ? { ...n, read: true } : n))), [email, save]);
+  return { notices: mine, unread: mine.filter((n) => !n.read).length, markAllRead };
+}
+
+// ---------------------------------------------------------------- favoritos
+const favoritesStore = createLocalStore<string[]>("vb-favoritas-v1", []);
+
+export function useFavorites() {
+  const { value, save } = favoritesStore.useValue();
+  const toggle = useCallback(
+    (id: string) => {
+      const list = favoritesStore.read();
+      save(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
+    },
+    [save],
+  );
+  return { favorites: value, toggle };
+}
+
+export const formatSalary = (v: number) =>
+  v ? v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) : "A combinar";

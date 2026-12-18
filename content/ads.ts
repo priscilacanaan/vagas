@@ -1,0 +1,9 @@
+// Posições de publicidade do site.
+export const adPositions = [
+  { key: "home", label: "Página inicial, abaixo da busca", size: "970 x 180" },
+  { key: "lista", label: "Entre as vagas (a cada 3 na lista e nos destaques)", size: "970 x 180" },
+  { key: "vaga", label: "Página da vaga, abaixo da descrição", size: "728 x 150" },
+  { key: "rodape", label: "Rodapé de todas as páginas do site", size: "970 x 120" },
+] as const;
+
+export type Position = (typeof adPositions)[number]["key"];
