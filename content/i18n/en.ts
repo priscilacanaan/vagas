@@ -2,8 +2,8 @@ import type { Messages } from "./pt";
 
 export const en: Messages = {
   meta: {
-    tagline: "Remote jobs open to people across Brazil",
-    homeTitle: "Vagas Remotas: remote jobs open to people across Brazil",
+    tagline: "Remote jobs you can do from anywhere",
+    homeTitle: "Vagas Remotas: remote jobs you can do from anywhere",
     homeDescription: "Hand-picked remote job openings, each showing where it accepts candidates and linking to the original posting.",
     jobsTitle: "Open remote jobs",
     jobsDescription: "Remote job openings you can filter by field, work model, contract type and seniority.",
@@ -39,7 +39,7 @@ export const en: Messages = {
     heroBefore: "The right job ",
     heroEm: "+ the prep to land it!",
     heroAfter: "",
-    heroSubtitle: "Remote jobs open to people in Brazil, plus practical guides on résumés, interviews and English so you show up ready.",
+    heroSubtitle: "Remote jobs from companies in many countries, plus practical guides on résumés, interviews and English so you show up ready.",
     heroCta: "Start preparing",
     openCount: (n) => `${n} open jobs, each showing where it accepts candidates`,
     searchPlaceholder: "Job title or company",
@@ -66,6 +66,7 @@ export const en: Messages = {
     empty: "No jobs match these filters. Try clearing your search.",
   },
   job: {
+    acceptsFrom: "Accepts candidates from",
     closed: "This job is no longer open.",
     loading: "Loading job…",
     seeOpen: "See open jobs",
@@ -143,7 +144,7 @@ export const en: Messages = {
   },
   blog: {
     title: "Career and remote work blog",
-    description: "Practical guides to landing a remote job from Brazil: where to find openings, how to write your résumé, CLT vs. PJ contracts and working for foreign companies.",
+    description: "Practical guides to landing a remote job: where to find openings, how to write your résumé, how to choose a contract type and how to work for companies in other countries.",
     breadcrumb: "Breadcrumb",
     home: "Home",
     startHere: "Start here",

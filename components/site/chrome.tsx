@@ -80,7 +80,7 @@ export function Footer() {
   return (
     <footer className="mt-20 bg-night-900 text-white/70">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10 text-sm">
-        <p>{site.brandName} · {t.footer.tagline}</p>
+        <p><span className="font-semibold text-white">{site.brandName}</span> <span className="ml-2">{t.footer.tagline}</span></p>
         <p className="flex flex-wrap gap-4">
           <a href={href("/vagas")} className="hover:text-white">{t.nav.myJob}</a>
           <a href={href("/anuncie")} className="hover:text-white">{t.nav.companyAdvertise}</a>
@@ -105,13 +105,16 @@ export function CookieBanner() {
   }
   if (!show) return null;
   return (
-    <div role="region" aria-label={t.cookies.region} className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-[var(--radius-card)] bg-paper-raised p-4 shadow-lift">
+    // Faixa no fluxo da página (acima do menu): empurra o conteúdo em vez de cobrir as vagas.
+    <div role="region" aria-label={t.cookies.region} className="border-b border-sand-200 bg-paper-raised">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <p className="text-sm text-ink-700">
         {t.cookies.text} <a href={href("/privacidade")} className="underline">{t.cookies.policy}</a>.
       </p>
-      <div className="mt-3 flex justify-end gap-2">
+      <div className="flex shrink-0 justify-end gap-2">
         <button type="button" onClick={() => answer("essenciais")} className="h-9 rounded-full px-4 text-sm text-ink-700 hover:bg-sand-100">{t.cookies.essentials}</button>
         <button type="button" onClick={() => answer("aceito")} className="h-9 rounded-full bg-brand-500 px-5 text-sm font-semibold text-white hover:bg-brand-600">{t.cookies.accept}</button>
+      </div>
       </div>
     </div>
   );

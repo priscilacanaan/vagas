@@ -41,7 +41,7 @@ export function HomeView() {
         </div>
       </section>
 
-      <div className="px-4 pt-8"><AdSlot position="home" /></div>
+      <div className="px-4 pt-8 empty:hidden"><AdSlot position="home" placeholder={false} /></div>
 
       <section className="mx-auto max-w-6xl px-4 py-14" aria-labelledby="destaques">
         <div className="flex items-end justify-between gap-4">

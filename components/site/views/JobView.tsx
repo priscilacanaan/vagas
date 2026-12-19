@@ -42,7 +42,7 @@ export function JobView() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="grid gap-8 lg:grid-cols-[1fr_24rem]">
         <article>
-          <p className="text-xs uppercase tracking-[0.14em] text-ink-500">{job.code} · {value(job.area)}</p>
+          <p className="text-xs font-medium text-ink-500">{value(job.area)} <span className="ml-2 text-ink-500/70">{job.code}</span></p>
           <h1 className="font-display mt-2 text-4xl text-ink-900">{job.title}</h1>
           <p className="mt-2 text-ink-700">{job.company} · {value(job.mode)}{job.location ? ` · ${place(job.location)}` : ""}</p>
           <p className="mt-4 text-2xl font-semibold text-brand-600">{formatSalary(job.salary, locale)}</p>

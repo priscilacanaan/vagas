@@ -1,8 +1,8 @@
 // Textos do site público em português (idioma principal). en.ts e es.ts seguem a mesma estrutura.
 export const pt = {
   meta: {
-    tagline: "Vagas de emprego remoto para todo o Brasil",
-    homeTitle: "Vagas Remotas: vagas de emprego remoto para todo o Brasil",
+    tagline: "Vagas de emprego remoto em qualquer lugar do mundo",
+    homeTitle: "Vagas Remotas: vagas de emprego remoto em qualquer lugar do mundo",
     homeDescription: "Vagas de emprego remoto selecionadas, com o local onde cada uma aceita candidatos e o link para o anúncio original.",
     jobsTitle: "Vagas remotas abertas",
     jobsDescription: "Lista de vagas de emprego remoto com filtros por área, modalidade, contrato e nível.",
@@ -38,7 +38,7 @@ export const pt = {
     heroBefore: "Sua vaga certa ",
     heroEm: "+ preparo para conquistá-la!",
     heroAfter: "",
-    heroSubtitle: "Vagas remotas abertas para quem está no Brasil e guias práticos de currículo, entrevista e inglês para você chegar pronto.",
+    heroSubtitle: "Vagas remotas de empresas de vários países e guias práticos de currículo, entrevista e inglês para você chegar pronto.",
     heroCta: "Comece a se preparar",
     openCount: (n: number) => `${n} vagas abertas, cada uma com o local onde aceita candidatos`,
     searchPlaceholder: "Cargo ou empresa",
@@ -65,6 +65,7 @@ export const pt = {
     empty: "Nenhuma vaga com esses filtros. Tente limpar a busca.",
   },
   job: {
+    acceptsFrom: "Aceita candidatos de",
     closed: "Esta vaga não está mais aberta.",
     loading: "Carregando vaga…",
     seeOpen: "Ver vagas abertas",
@@ -142,7 +143,7 @@ export const pt = {
   },
   blog: {
     title: "Blog de carreira e trabalho remoto",
-    description: "Guias práticos para conseguir emprego remoto no Brasil: onde achar vagas, como montar o currículo, CLT ou PJ e como trabalhar para empresas de fora.",
+    description: "Guias práticos para conseguir emprego remoto: onde achar vagas, como montar o currículo, como escolher o tipo de contrato e como trabalhar para empresas de outros países.",
     breadcrumb: "Trilha",
     home: "Início",
     startHere: "Comece por aqui",

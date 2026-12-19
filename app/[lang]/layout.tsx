@@ -35,11 +35,11 @@ export default async function SiteLayout({ children, params }: Props) {
       <body>
         <LocaleProvider locale={lang}>
           <GoogleTagManagerBody />
+          <CookieBanner />
           <Header />
           <main className="min-h-[70vh]">{children}</main>
           <div className="mt-12 px-4"><AdSlot position="rodape" /></div>
           <Footer />
-          <CookieBanner />
         </LocaleProvider>
       </body>
     </html>

@@ -151,7 +151,7 @@ export default async function BlogPostPage({ params }: Props) {
       </nav>
 
       <header className="mt-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">{post.cornerstone ? t.fullGuide : post.category}</p>
+        <p className="text-sm font-semibold text-brand-500">{post.cornerstone ? t.fullGuide : post.category}</p>
         <h1 className="font-display mt-2 text-3xl leading-tight text-ink-900 md:text-4xl">{post.title}</h1>
         <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-500">
           <span>{t.by} {blogAuthor.name}</span>
@@ -161,7 +161,7 @@ export default async function BlogPostPage({ params }: Props) {
       </header>
 
       <section id="resposta-rapida" aria-labelledby="resposta-rapida-titulo" className="mt-8 rounded-[var(--radius-card)] border border-brand-100 bg-brand-50 p-6 shadow-soft">
-        <h2 id="resposta-rapida-titulo" className="text-sm font-semibold uppercase tracking-wider text-brand-600">{t.quickAnswer}</h2>
+        <h2 id="resposta-rapida-titulo" className="text-sm font-semibold text-brand-600">{t.quickAnswer}</h2>
         <p className="mt-2 text-lg leading-relaxed text-ink-900"><RichText text={post.answer} /></p>
         <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">
           {post.keyPoints.map((k) => <li key={k}>{k}</li>)}
@@ -209,7 +209,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {related.map((p) => (
               <a key={p.slug} href={href(`/blog/${p.slug}`)} className="rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft card-hover">
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">{p.category}</p>
+                <p className="text-sm font-semibold text-brand-500">{p.category}</p>
                 <p className="mt-1 font-semibold text-ink-900">{p.title}</p>
               </a>
             ))}

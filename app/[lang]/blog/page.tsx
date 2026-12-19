@@ -58,7 +58,7 @@ export default async function BlogPage({ params }: Props) {
       <p className="mt-3 max-w-2xl text-ink-700">{description}</p>
 
       <a href={href(`/blog/${pillar.slug}`)} className="group mt-10 block rounded-[var(--radius-card)] bg-night-900 p-8 text-white shadow-lift">
-        <p className="text-xs font-semibold uppercase tracking-wider text-accent-300">{t.startHere} · {pillar.category}</p>
+        <p className="text-sm font-semibold text-accent-300">{t.startHere}</p>
         <h2 className="font-display mt-3 text-2xl md:text-3xl">{pillar.title}</h2>
         <p className="mt-3 max-w-3xl text-white/75">{pillar.description}</p>
         <p className="mt-5 inline-flex items-center gap-2 font-semibold text-accent-300">
@@ -69,7 +69,7 @@ export default async function BlogPage({ params }: Props) {
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {rest.map((p) => (
           <a key={p.slug} href={href(`/blog/${p.slug}`)} className="group flex flex-col rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft card-hover">
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">{p.category}</p>
+            <p className="text-sm font-semibold text-brand-500">{p.category}</p>
             <h2 className="font-display mt-2 text-xl text-ink-900">{p.title}</h2>
             <p className="mt-2 flex-1 text-sm text-ink-700">{p.description}</p>
             <p className="mt-4 flex items-center gap-3 text-xs text-ink-500">

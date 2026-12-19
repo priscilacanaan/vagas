@@ -50,15 +50,15 @@ export type BlogPost = {
 export const blogAuthors: Record<Locale, { name: string; description: string }> = {
   pt: {
     name: "Equipe Vagas Remotas",
-    description: "Equipe editorial do Vagas Remotas, que seleciona vagas de trabalho remoto e escreve guias de carreira para quem mora no Brasil.",
+    description: "Equipe editorial do Vagas Remotas, que seleciona vagas de trabalho remoto e escreve guias de carreira para quem quer trabalhar remoto.",
   },
   en: {
     name: "Vagas Remotas Team",
-    description: "The Vagas Remotas editorial team, which hand-picks remote job openings and writes career guides for people living in Brazil.",
+    description: "The Vagas Remotas editorial team, which hand-picks remote job openings and writes career guides for people who want to work remotely.",
   },
   es: {
     name: "Equipo Vagas Remotas",
-    description: "El equipo editorial de Vagas Remotas, que selecciona ofertas de trabajo remoto y escribe guías de carrera para quienes viven en Brasil.",
+    description: "El equipo editorial de Vagas Remotas, que selecciona ofertas de trabajo remoto y escribe guías de carrera para quienes quieren trabajar en remoto.",
   },
 };
 export const blogAuthor = blogAuthors.pt;
