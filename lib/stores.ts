@@ -115,6 +115,28 @@ export function useFavorites() {
   return { favorites: value, toggle };
 }
 
+/** Vagas que este navegador abriu, da mais recente para a mais antiga (só no localStorage). */
+const recentStore = createLocalStore<string[]>("vr-vistas-v1", []);
+
+export function markViewed(id: string) {
+  if (!id || typeof window === "undefined") return;
+  const list = recentStore.read();
+  if (list[0] === id) return;
+  recentStore.write([id, ...list.filter((x) => x !== id)].slice(0, 12));
+}
+
+export function useRecentIds() {
+  return recentStore.useValue().value;
+}
+
+/** Até `max` vagas parecidas: primeiro da mesma área, depois da mesma modalidade. */
+export function similarJobs(job: Job, jobs: Job[], max = 3) {
+  const open = jobs.filter((j) => j.id !== job.id && isPublic(j));
+  const sameArea = open.filter((j) => j.area === job.area);
+  const sameMode = open.filter((j) => j.area !== job.area && j.mode === job.mode && j.mode !== "A confirmar");
+  return [...sameArea, ...sameMode].slice(0, max);
+}
+
 const salaryOpen: Record<Locale, string> = { pt: "A combinar", en: "Negotiable", es: "A convenir" };
 
 /** Salário mensal em reais, no formato do idioma da página. */

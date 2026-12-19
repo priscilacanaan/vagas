@@ -4,7 +4,7 @@ import { Globe2, Heart } from "lucide-react";
 import type { Job } from "@/content/data";
 import { useLocale } from "@/components/site/LocaleProvider";
 import { countJobClick } from "@/lib/jobClicks";
-import { formatSalary, jobTarget, useFavorites } from "@/lib/stores";
+import { formatSalary, jobTarget, markViewed, useFavorites } from "@/lib/stores";
 
 /** Valores que só dizem que a informação falta: não viram etiqueta no cartão. */
 const unknown = new Set(["A confirmar", "Não informado"]);
@@ -32,8 +32,8 @@ export function JobCard({ job }: { job: Job }) {
           href={target.href}
           target={target.external ? "_blank" : undefined}
           rel={target.external ? "noopener noreferrer" : undefined}
-          onClick={() => countJobClick(job.id, "card")}
-          onAuxClick={(e) => e.button === 1 && countJobClick(job.id, "card")}
+          onClick={() => { countJobClick(job.id, "card"); markViewed(job.id); }}
+          onAuxClick={(e) => { if (e.button === 1) { countJobClick(job.id, "card"); markViewed(job.id); } }}
           className="after:absolute after:inset-0"
         >
           {job.title}

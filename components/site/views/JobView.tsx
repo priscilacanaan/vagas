@@ -8,7 +8,7 @@ import { useLocale } from "@/components/site/LocaleProvider";
 import type { Job } from "@/content/data";
 import { addApplication } from "@/lib/crm";
 import { countJobClick, withUtm } from "@/lib/jobClicks";
-import { formatSalary, isPublic, jobHasPage, jobSiteApply, useFavorites, useJobs } from "@/lib/stores";
+import { formatSalary, isPublic, jobHasPage, jobSiteApply, markViewed, similarJobs, useFavorites, useJobs, useRecentIds } from "@/lib/stores";
 
 export function JobView() {
   const { t, href, value, place, locale } = useLocale();
@@ -17,6 +17,10 @@ export function JobView() {
   const [id, setId] = useState("");
   useEffect(() => setId(new URLSearchParams(window.location.search).get("id") ?? ""), []);
   const job = jobs.find((j) => j.id === id);
+  const recentIds = useRecentIds();
+  const open = job && isPublic(job);
+  // Guarda a vaga atual nas "vistas recentemente" depois de mostrar a lista (que não a inclui).
+  useEffect(() => { if (open) markViewed(id); }, [open, id]);
 
   if (!job || !isPublic(job)) {
     return (
@@ -36,7 +40,12 @@ export function JobView() {
       </div>
     );
   }
-  const similar = jobs.filter((j) => j.id !== job.id && isPublic(j) && j.area === job.area).slice(0, 3);
+  const similar = similarJobs(job, jobs);
+  const recent = recentIds
+    .filter((x) => x !== job.id)
+    .map((x) => jobs.find((j) => j.id === x))
+    .filter((j): j is Job => !!j && isPublic(j))
+    .slice(0, 3);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -75,13 +84,20 @@ export function JobView() {
         </article>
         <ApplyForm job={job} />
       </div>
-      {similar.length > 0 && (
-        <section className="mt-14">
-          <h2 className="font-display text-2xl">{t.job.similar}</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">{similar.map((j) => <JobCard key={j.id} job={j} />)}</div>
-        </section>
-      )}
+      {/* Abaixo da publicidade: vagas parecidas e as últimas que o navegador abriu. Sem itens, a seção some. */}
+      <JobRow title={t.job.similar} jobs={similar} />
+      <JobRow title={t.job.recent} jobs={recent} />
     </div>
+  );
+}
+
+function JobRow({ title, jobs }: { title: string; jobs: Job[] }) {
+  if (!jobs.length) return null;
+  return (
+    <section className="mt-12">
+      <h2 className="font-display text-2xl">{title}</h2>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{jobs.map((j) => <JobCard key={j.id} job={j} />)}</div>
+    </section>
   );
 }
 
