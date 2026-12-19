@@ -254,7 +254,7 @@ const postsPt: BlogPost[] = [
         a: "Não necessariamente. O salário depende do cargo, da empresa e do tipo de contrato. Vagas de empresas estrangeiras costumam pagar mais, mas exigem inglês.",
       },
     ],
-    related: ["curriculo", "clt-pj"],
+    related: ["curriculo", "clt-pj", "checklist"],
   },
   {
     key: "curriculo",
@@ -414,7 +414,7 @@ const postsPt: BlogPost[] = [
         a: "Em PDF, a não ser que o anúncio peça outro formato. O PDF mantém a formatação em qualquer computador.",
       },
     ],
-    related: ["guia", "clt-pj"],
+    related: ["guia", "clt-pj", "checklist"],
   },
   {
     key: "clt-pj",
@@ -580,7 +580,165 @@ const postsPt: BlogPost[] = [
         a: "Depende da atividade e do faturamento. Muitas profissões não podem ser MEI, e o limite anual de faturamento é baixo para salários em dólar. Consulte um contador.",
       },
     ],
-    related: ["guia", "curriculo"],
+    related: ["guia", "curriculo", "checklist"],
+  },
+  {
+    key: "checklist",
+    slug: blogSlugs.checklist.pt,
+    title: "Checklist de preparo para vaga remota: do currículo à entrevista",
+    seoTitle: "Checklist para vaga remota: currículo, LinkedIn e entrevista",
+    description:
+      "Checklist prático para se preparar para uma vaga remota: currículo, LinkedIn, portfólio, equipamento, entrevista por vídeo e acompanhamento depois da candidatura.",
+    category: "Checklist",
+    keywords: [
+      "checklist vaga remota",
+      "como se preparar para vaga remota",
+      "entrevista por vídeo",
+      "preparação para entrevista remota",
+      "linkedin para vaga remota",
+    ],
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    readingMinutes: 8,
+    answer:
+      "Para se preparar para uma vaga remota, siga seis etapas: confira se a vaga aceita quem mora no Brasil, adapte o currículo ao anúncio, atualize o LinkedIn, separe provas do seu trabalho (portfólio ou resultados), teste internet, câmera e microfone, e treine as respostas da entrevista por vídeo. Depois de se candidatar, anote a data e faça um acompanhamento educado se não houver resposta em uma semana.",
+    keyPoints: [
+      "Antes de tudo, confira o local aceito: é o motivo mais comum de recusa em vaga remota.",
+      "Um currículo adaptado a cada vaga vale mais que dez currículos genéricos.",
+      "Empresas remotas querem ver autonomia e boa comunicação escrita.",
+      "Teste o equipamento um dia antes da entrevista, não cinco minutos antes.",
+    ],
+    sections: [
+      {
+        id: "antes-de-se-candidatar",
+        heading: "O que conferir antes de se candidatar?",
+        blocks: [
+          {
+            type: "p",
+            text: "Gastar dez minutos lendo o anúncio com atenção evita candidaturas que nunca vão ter resposta. Marque cada item:",
+          },
+          {
+            type: "ul",
+            items: [
+              "**Local aceito:** a vaga aceita quem mora no Brasil? No [Vagas Remotas](/vagas) isso aparece em cada cartão.",
+              "**Fuso horário:** o horário de trabalho cabe na sua rotina?",
+              "**Tipo de contrato:** CLT, PJ ou prestador para empresa estrangeira. Veja o guia [CLT ou PJ no trabalho remoto](/blog/trabalho-remoto-clt-ou-pj).",
+              "**Idioma:** o anúncio está em inglês? Então a entrevista provavelmente também vai ser.",
+              "**Requisitos obrigatórios:** você cumpre pelo menos a maior parte deles?",
+            ],
+          },
+        ],
+      },
+      {
+        id: "curriculo-e-linkedin",
+        heading: "Como deixar currículo e LinkedIn prontos?",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Adapte o currículo ao anúncio.** Use as mesmas palavras da vaga para descrever experiências que você realmente tem. Veja [como montar o currículo para vaga remota](/blog/curriculo-para-vaga-remota).",
+              "**Coloque resultados em números.** \"Atendi 60 clientes por dia com nota 4,8\" diz mais que \"fiz atendimento\".",
+              "**Cite experiência remota.** Projetos feitos de casa, trabalho com equipes em outras cidades e ferramentas como Slack, Teams, Trello ou Google Drive.",
+              "**Atualize o LinkedIn.** Foto, título com o cargo que você busca, resumo curto e as mesmas experiências do currículo.",
+              "**Ative o \"Disponível para trabalhar\"** com a modalidade remota marcada.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "provas-do-trabalho",
+        heading: "Como mostrar que você entrega resultado à distância?",
+        blocks: [
+          {
+            type: "p",
+            text: "No trabalho remoto ninguém vê você trabalhando, só o que você entrega. Por isso, tenha provas prontas para mostrar:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Portfólio, GitHub ou pasta com exemplos (textos, campanhas, planilhas, apresentações).",
+              "Duas ou três histórias curtas de problemas que você resolveu sozinho.",
+              "Recomendações de ex-colegas ou gestores no LinkedIn.",
+              "Certificados de cursos ligados à vaga, sem exagerar na lista.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "equipamento",
+        heading: "Que equipamento testar antes da entrevista?",
+        blocks: [
+          {
+            type: "table",
+            caption: "Checklist de equipamento para entrevista por vídeo",
+            head: ["Item", "Como testar", "Plano B"],
+            rows: [
+              ["Internet", "Faça um teste de velocidade e uma chamada de vídeo com um amigo", "4G do celular roteado"],
+              ["Câmera", "Abra a câmera e veja enquadramento e luz no rosto", "Câmera do celular com apoio"],
+              ["Microfone e fone", "Grave um áudio curto e ouça", "Fone com microfone do celular"],
+              ["Plataforma", "Instale e entre na sala de teste (Zoom, Meet ou Teams)", "Versão pelo navegador"],
+              ["Ambiente", "Veja o fundo e o barulho no horário da entrevista", "Fundo desfocado da plataforma"],
+            ],
+          },
+          {
+            type: "tip",
+            title: "Dica",
+            text: "Faça o teste completo um dia antes, no mesmo horário da entrevista. Assim você descobre barulho, luz ruim ou internet lenta com tempo de resolver.",
+          },
+        ],
+      },
+      {
+        id: "entrevista",
+        heading: "Como se preparar para a entrevista por vídeo?",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Pesquise a empresa:** o que ela faz, quem são os clientes e como funciona o trabalho remoto lá.",
+              "**Prepare uma apresentação de um minuto:** quem você é, o que já fez e por que quer essa vaga.",
+              "**Treine respostas sobre trabalho remoto:** como você organiza o dia, como se comunica com a equipe e como lida com prazos.",
+              "**Use exemplos reais:** situação, o que você fez e o resultado.",
+              "**Tenha duas ou três perguntas para a empresa,** como \"Como a equipe se comunica no dia a dia?\".",
+              "**Entre na sala cinco minutos antes,** com câmera ligada, celular no silencioso e água por perto.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "depois-da-candidatura",
+        heading: "O que fazer depois de se candidatar?",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "Anote em uma planilha a vaga, a data, o link e o contato.",
+              "Se não houver resposta em uma semana, mande uma mensagem curta e educada ao recrutador.",
+              "Depois da entrevista, agradeça por e-mail no mesmo dia.",
+              "Continue se candidatando: não pare a busca esperando uma única resposta.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Quanto tempo leva para se preparar para uma vaga remota?",
+        a: "Com o currículo base pronto, adaptar para uma vaga leva de 20 a 30 minutos. A preparação para a entrevista pede de uma a duas horas.",
+      },
+      {
+        q: "Preciso de equipamento caro para entrevista por vídeo?",
+        a: "Não. Um celular com boa câmera, fone com microfone e internet estável já resolvem. O mais importante é luz no rosto e ambiente silencioso.",
+      },
+      {
+        q: "O que as empresas remotas mais avaliam na entrevista?",
+        a: "Autonomia, organização e comunicação clara, principalmente por escrito, além das habilidades técnicas da vaga.",
+      },
+      {
+        q: "Posso usar o mesmo currículo para todas as vagas?",
+        a: "Pode ter um currículo base, mas adapte o resumo e as palavras-chave para cada vaga. Isso aumenta bastante as respostas.",
+      },
+    ],
+    related: ["guia", "curriculo", "clt-pj"],
   },
 ];
 

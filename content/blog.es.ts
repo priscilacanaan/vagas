@@ -192,7 +192,7 @@ export const postsEs: BlogPost[] = [
         a: "No necesariamente. El salario depende del puesto, de la empresa y del tipo de contrato. Las ofertas de empresas extranjeras suelen pagar más, pero exigen inglés.",
       },
     ],
-    related: ["curriculo", "clt-pj"],
+    related: ["curriculo", "clt-pj", "checklist"],
   },
   {
     key: "curriculo",
@@ -352,7 +352,7 @@ export const postsEs: BlogPost[] = [
         a: "En PDF, a menos que el anuncio pida otro formato. El PDF mantiene el formato en cualquier computadora.",
       },
     ],
-    related: ["guia", "clt-pj"],
+    related: ["guia", "clt-pj", "checklist"],
   },
   {
     key: "clt-pj",
@@ -518,6 +518,164 @@ export const postsEs: BlogPost[] = [
         a: "Depende de la actividad y de la facturación. Muchas profesiones no pueden ser MEI, y el límite anual de facturación es bajo para salarios en dólares. Consulta a un contador.",
       },
     ],
-    related: ["guia", "curriculo"],
+    related: ["guia", "curriculo", "checklist"],
+  },
+  {
+    key: "checklist",
+    slug: blogSlugs.checklist.es,
+    title: "Checklist de preparación para empleo remoto: del currículum a la entrevista",
+    seoTitle: "Checklist para empleo remoto: currículum, LinkedIn y entrevista",
+    description:
+      "Checklist práctico para prepararte para un empleo remoto: currículum, LinkedIn, portafolio, equipo, entrevista por video y seguimiento después de postularte.",
+    category: "Checklist",
+    keywords: [
+      "checklist empleo remoto",
+      "cómo prepararse para un trabajo remoto",
+      "entrevista por video",
+      "preparación entrevista remota",
+      "linkedin para empleo remoto",
+    ],
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    readingMinutes: 8,
+    answer:
+      "Para prepararte para un empleo remoto, sigue seis pasos: revisa si la oferta acepta a quien vive en Brasil, adapta el currículum al anuncio, actualiza LinkedIn, reúne pruebas de tu trabajo (portafolio o resultados), prueba internet, cámara y micrófono, y practica las respuestas de la entrevista por video. Después de postularte, anota la fecha y haz un seguimiento amable si no hay respuesta en una semana.",
+    keyPoints: [
+      "Antes que nada, revisa el lugar aceptado: es el motivo más común de rechazo en empleos remotos.",
+      "Un currículum adaptado a cada oferta vale más que diez currículums genéricos.",
+      "Las empresas remotas quieren ver autonomía y buena comunicación escrita.",
+      "Prueba tu equipo un día antes de la entrevista, no cinco minutos antes.",
+    ],
+    sections: [
+      {
+        id: "antes-de-postularte",
+        heading: "¿Qué revisar antes de postularte?",
+        blocks: [
+          {
+            type: "p",
+            text: "Dedicar diez minutos a leer el anuncio con atención evita postulaciones que nunca tendrán respuesta. Marca cada punto:",
+          },
+          {
+            type: "ul",
+            items: [
+              "**Lugar aceptado:** ¿la oferta acepta a quien vive en Brasil? En [Vagas Remotas](/es/vagas) aparece en cada tarjeta.",
+              "**Zona horaria:** ¿el horario de trabajo encaja en tu rutina?",
+              "**Tipo de contrato:** CLT, PJ o contratista para empresa extranjera. Lee la guía [Trabajo remoto en Brasil: CLT o PJ](/es/blog/trabajo-remoto-en-brasil-clt-o-pj).",
+              "**Idioma:** ¿el anuncio está en inglés? Entonces la entrevista probablemente también.",
+              "**Requisitos obligatorios:** ¿cumples al menos la mayoría?",
+            ],
+          },
+        ],
+      },
+      {
+        id: "curriculum-y-linkedin",
+        heading: "¿Cómo dejar listos el currículum y LinkedIn?",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Adapta el currículum al anuncio.** Usa las mismas palabras de la oferta para describir experiencia que realmente tienes. Mira [cómo armar el currículum para empleo remoto](/es/blog/curriculum-para-empleo-remoto).",
+              "**Pon resultados en números.** \"Atendí 60 clientes al día con nota 4,8\" dice más que \"hice atención al cliente\".",
+              "**Menciona experiencia remota.** Proyectos hechos desde casa, trabajo con equipos en otras ciudades y herramientas como Slack, Teams, Trello o Google Drive.",
+              "**Actualiza LinkedIn.** Foto, titular con el puesto que buscas, resumen corto y la misma experiencia del currículum.",
+              "**Activa \"Disponible para trabajar\"** con la modalidad remota marcada.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "pruebas-del-trabajo",
+        heading: "¿Cómo demostrar que entregas resultados a distancia?",
+        blocks: [
+          {
+            type: "p",
+            text: "En el trabajo remoto nadie te ve trabajar, solo lo que entregas. Por eso, ten pruebas listas para mostrar:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Portafolio, GitHub o carpeta con ejemplos (textos, campañas, hojas de cálculo, presentaciones).",
+              "Dos o tres historias cortas de problemas que resolviste por tu cuenta.",
+              "Recomendaciones de excolegas o jefes en LinkedIn.",
+              "Certificados de cursos relacionados con la oferta, sin exagerar la lista.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "equipo",
+        heading: "¿Qué equipo probar antes de la entrevista?",
+        blocks: [
+          {
+            type: "table",
+            caption: "Checklist de equipo para entrevista por video",
+            head: ["Ítem", "Cómo probar", "Plan B"],
+            rows: [
+              ["Internet", "Haz un test de velocidad y una videollamada con un amigo", "4G del celular compartido"],
+              ["Cámara", "Abre la cámara y revisa encuadre y luz en la cara", "Cámara del celular con soporte"],
+              ["Micrófono y audífonos", "Graba un audio corto y escúchalo", "Audífonos con micrófono del celular"],
+              ["Plataforma", "Instálala y entra a la sala de prueba (Zoom, Meet o Teams)", "Versión en el navegador"],
+              ["Ambiente", "Revisa el fondo y el ruido a la hora de la entrevista", "Fondo desenfocado de la plataforma"],
+            ],
+          },
+          {
+            type: "tip",
+            title: "Consejo",
+            text: "Haz la prueba completa un día antes, a la misma hora de la entrevista. Así descubres ruido, mala luz o internet lento con tiempo para resolverlo.",
+          },
+        ],
+      },
+      {
+        id: "entrevista",
+        heading: "¿Cómo prepararte para la entrevista por video?",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Investiga la empresa:** qué hace, quiénes son sus clientes y cómo funciona el trabajo remoto allí.",
+              "**Prepara una presentación de un minuto:** quién eres, qué has hecho y por qué quieres esta oferta.",
+              "**Practica respuestas sobre trabajo remoto:** cómo organizas el día, cómo te comunicas con el equipo y cómo manejas los plazos.",
+              "**Usa ejemplos reales:** la situación, lo que hiciste y el resultado.",
+              "**Ten dos o tres preguntas para la empresa,** como \"¿Cómo se comunica el equipo en el día a día?\".",
+              "**Entra a la sala cinco minutos antes,** con la cámara encendida, el celular en silencio y agua cerca.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "despues-de-postularte",
+        heading: "¿Qué hacer después de postularte?",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "Anota en una hoja de cálculo la oferta, la fecha, el enlace y el contacto.",
+              "Si no hay respuesta en una semana, envía un mensaje corto y amable al reclutador.",
+              "Después de la entrevista, agradece por correo el mismo día.",
+              "Sigue postulándote: no detengas la búsqueda esperando una sola respuesta.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "¿Cuánto tiempo lleva prepararse para un empleo remoto?",
+        a: "Con un currículum base listo, adaptarlo a una oferta lleva de 20 a 30 minutos. La preparación de la entrevista pide de una a dos horas.",
+      },
+      {
+        q: "¿Necesito equipo caro para una entrevista por video?",
+        a: "No. Un celular con buena cámara, audífonos con micrófono e internet estable bastan. Lo más importante es la luz en la cara y un lugar silencioso.",
+      },
+      {
+        q: "¿Qué evalúan más las empresas remotas en la entrevista?",
+        a: "Autonomía, organización y comunicación clara, sobre todo por escrito, además de las habilidades técnicas de la oferta.",
+      },
+      {
+        q: "¿Puedo usar el mismo currículum para todas las ofertas?",
+        a: "Puedes tener un currículum base, pero adapta el resumen y las palabras clave a cada oferta. Eso aumenta mucho las respuestas.",
+      },
+    ],
+    related: ["guia", "curriculo", "clt-pj"],
   },
 ];
