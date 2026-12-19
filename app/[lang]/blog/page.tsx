@@ -68,7 +68,7 @@ export default async function BlogPage({ params }: Props) {
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         {rest.map((p) => (
-          <a key={p.slug} href={href(`/blog/${p.slug}`)} className="group flex flex-col rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft hover:shadow-lift">
+          <a key={p.slug} href={href(`/blog/${p.slug}`)} className="group flex flex-col rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft card-hover">
             <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">{p.category}</p>
             <h2 className="font-display mt-2 text-xl text-ink-900">{p.title}</h2>
             <p className="mt-2 flex-1 text-sm text-ink-700">{p.description}</p>

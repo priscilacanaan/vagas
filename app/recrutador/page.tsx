@@ -159,7 +159,7 @@ function JobCard({ job, stage, index, entry, clicks, onMove }: {
     <li
       draggable
       onDragStart={(e) => { e.dataTransfer.setData("text/plain", job.id); e.dataTransfer.effectAllowed = "move"; }}
-      className="cursor-grab rounded-[var(--radius-control)] bg-paper-raised p-3 shadow-soft active:cursor-grabbing"
+      className="cursor-grab rounded-[var(--radius-control)] bg-paper-raised p-3 shadow-soft card-hover active:cursor-grabbing"
     >
       <p className="text-xs text-ink-500">{job.code} · {job.company}</p>
       <p className="font-display text-base leading-snug text-ink-900">{job.title}</p>

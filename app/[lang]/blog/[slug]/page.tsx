@@ -160,7 +160,7 @@ export default async function BlogPostPage({ params }: Props) {
         </p>
       </header>
 
-      <section id="resposta-rapida" aria-labelledby="resposta-rapida-titulo" className="mt-8 rounded-[var(--radius-card)] border border-brand-100 bg-brand-50 p-6">
+      <section id="resposta-rapida" aria-labelledby="resposta-rapida-titulo" className="mt-8 rounded-[var(--radius-card)] border border-brand-100 bg-brand-50 p-6 shadow-soft">
         <h2 id="resposta-rapida-titulo" className="text-sm font-semibold uppercase tracking-wider text-brand-600">{t.quickAnswer}</h2>
         <p className="mt-2 text-lg leading-relaxed text-ink-900"><RichText text={post.answer} /></p>
         <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">
@@ -195,7 +195,7 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
       </div>
 
-      <aside className="mt-12 rounded-[var(--radius-card)] bg-night-900 p-6 text-white">
+      <aside className="mt-12 rounded-[var(--radius-card)] bg-night-900 p-6 text-white shadow-lift">
         <p className="font-display text-xl">{t.ctaTitle}</p>
         <p className="mt-1 text-white/70">{t.ctaText}</p>
         <a href={href("/vagas")} className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 font-semibold hover:bg-brand-600">
@@ -208,7 +208,7 @@ export default async function BlogPostPage({ params }: Props) {
           <h2 id="leia-tambem" className="font-display text-2xl text-ink-900">{t.readAlso}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {related.map((p) => (
-              <a key={p.slug} href={href(`/blog/${p.slug}`)} className="rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft hover:shadow-lift">
+              <a key={p.slug} href={href(`/blog/${p.slug}`)} className="rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft card-hover">
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">{p.category}</p>
                 <p className="mt-1 font-semibold text-ink-900">{p.title}</p>
               </a>
