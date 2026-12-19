@@ -1,38 +1,45 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, Lightbulb } from "lucide-react";
-import { blogAuthor, getPost, plainText, posts, type BlogBlock } from "@/content/blog";
+import { blogAuthors, getPost, getPostByKey, getPosts, plainText, postPaths, type BlogBlock } from "@/content/blog";
 import { site } from "@/content/data";
+import { getMessages } from "@/content/i18n";
 import { JsonLd } from "@/components/site/JsonLd";
 import { RichText } from "@/components/site/RichText";
-import { absoluteUrl, siteUrl } from "@/lib/siteUrl";
+import { htmlLang, localePath, ogLocale, locales, asLocale, type Locale } from "@/lib/i18n";
+import { alternates } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/siteUrl";
 import { formatDate } from "@/lib/blogFormat";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ lang: string; slug: string }> };
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  return getPosts(asLocale(params.lang)).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const { slug } = await params;
+  const lang = asLocale((await params).lang);
+  const post = getPost(lang, slug);
   if (!post) return {};
-  const url = absoluteUrl(`/blog/${post.slug}`);
+  const blogAuthor = blogAuthors[lang];
+  const url = absoluteUrl(localePath(lang, `/blog/${post.slug}`));
   return {
     title: `${post.seoTitle} | ${site.brandName}`,
     description: post.description,
     keywords: post.keywords,
     authors: [{ name: blogAuthor.name }],
-    alternates: { canonical: url },
+    alternates: alternates(lang, postPaths(post.key)),
     openGraph: {
       type: "article",
       title: post.title,
       description: post.description,
       url,
       siteName: site.brandName,
-      locale: "pt_BR",
+      locale: ogLocale[lang],
+      alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
       publishedTime: post.datePublished,
       modifiedTime: post.dateModified,
       authors: [blogAuthor.name],
@@ -83,10 +90,17 @@ function Block({ block }: { block: BlogBlock }) {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const post = getPost((await params).slug);
+  const { slug } = await params;
+  const lang = asLocale((await params).lang);
+  const post = getPost(lang, slug);
   if (!post) notFound();
-  const url = absoluteUrl(`/blog/${post.slug}`);
-  const related = post.related.map(getPost).filter((p) => p !== undefined);
+  const t = getMessages(lang).blog;
+  const blogAuthor = blogAuthors[lang];
+  const href = (path: string) => localePath(lang, path);
+  const homeUrl = absoluteUrl(href("/"));
+  const blogUrl = absoluteUrl(href("/blog"));
+  const url = absoluteUrl(href(`/blog/${post.slug}`));
+  const related = post.related.map((k) => getPostByKey(lang, k)).filter((p) => p !== undefined);
 
   const graph = [
     {
@@ -98,13 +112,13 @@ export default async function BlogPostPage({ params }: Props) {
       abstract: plainText(post.answer),
       articleSection: post.category,
       keywords: post.keywords.join(", "),
-      inLanguage: "pt-BR",
+      inLanguage: htmlLang[lang],
       datePublished: post.datePublished,
       dateModified: post.dateModified,
       timeRequired: `PT${post.readingMinutes}M`,
-      author: { "@type": "Organization", name: blogAuthor.name, description: blogAuthor.description, url: absoluteUrl("/blog") },
-      publisher: { "@type": "Organization", name: site.brandName, url: siteUrl },
-      isPartOf: { "@id": absoluteUrl("/blog#blog") },
+      author: { "@type": "Organization", name: blogAuthor.name, description: blogAuthor.description, url: blogUrl },
+      publisher: { "@type": "Organization", name: site.brandName, url: homeUrl },
+      isPartOf: { "@id": `${blogUrl}#blog` },
       about: post.keywords.slice(0, 3).map((k) => ({ "@type": "Thing", name: k })),
       speakable: { "@type": "SpeakableSpecification", cssSelector: ["#resposta-rapida"] },
     },
@@ -116,8 +130,8 @@ export default async function BlogPostPage({ params }: Props) {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl("/blog") },
+        { "@type": "ListItem", position: 1, name: t.home, item: homeUrl },
+        { "@type": "ListItem", position: 2, name: "Blog", item: blogUrl },
         { "@type": "ListItem", position: 3, name: post.title, item: url },
       ],
     },
@@ -127,24 +141,24 @@ export default async function BlogPostPage({ params }: Props) {
     <article className="mx-auto max-w-3xl px-4 py-10 text-ink-700">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />
 
-      <nav aria-label="Trilha" className="text-sm text-ink-500">
-        <a href="/" className="hover:underline">Início</a> <span aria-hidden>/</span>{" "}
-        <a href="/blog" className="hover:underline">Blog</a> <span aria-hidden>/</span>{" "}
+      <nav aria-label={t.breadcrumb} className="text-sm text-ink-500">
+        <a href={href("/")} className="hover:underline">{t.home}</a> <span aria-hidden>/</span>{" "}
+        <a href={href("/blog")} className="hover:underline">Blog</a> <span aria-hidden>/</span>{" "}
         <span>{post.category}</span>
       </nav>
 
       <header className="mt-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">{post.cornerstone ? "Guia completo" : post.category}</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">{post.cornerstone ? t.fullGuide : post.category}</p>
         <h1 className="font-display mt-2 text-3xl leading-tight text-ink-900 md:text-4xl">{post.title}</h1>
         <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-500">
-          <span>Por {blogAuthor.name}</span>
-          <span>Atualizado em <time dateTime={post.dateModified}>{formatDate(post.dateModified)}</time></span>
-          <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden /> {post.readingMinutes} min de leitura</span>
+          <span>{t.by} {blogAuthor.name}</span>
+          <span>{t.updated} <time dateTime={post.dateModified}>{formatDate(post.dateModified, lang)}</time></span>
+          <span className="inline-flex items-center gap-1"><Clock className="size-3.5" aria-hidden /> {t.minutes(post.readingMinutes)}</span>
         </p>
       </header>
 
       <section id="resposta-rapida" aria-labelledby="resposta-rapida-titulo" className="mt-8 rounded-[var(--radius-card)] border border-brand-100 bg-brand-50 p-6">
-        <h2 id="resposta-rapida-titulo" className="text-sm font-semibold uppercase tracking-wider text-brand-600">Resposta rápida</h2>
+        <h2 id="resposta-rapida-titulo" className="text-sm font-semibold uppercase tracking-wider text-brand-600">{t.quickAnswer}</h2>
         <p className="mt-2 text-lg leading-relaxed text-ink-900"><RichText text={post.answer} /></p>
         <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">
           {post.keyPoints.map((k) => <li key={k}>{k}</li>)}
@@ -152,10 +166,10 @@ export default async function BlogPostPage({ params }: Props) {
       </section>
 
       <nav aria-labelledby="sumario" className="mt-8 rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft">
-        <h2 id="sumario" className="font-semibold text-ink-900">Neste artigo</h2>
+        <h2 id="sumario" className="font-semibold text-ink-900">{t.inThisArticle}</h2>
         <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">
           {post.sections.map((s) => <li key={s.id}><a href={`#${s.id}`} className="hover:text-brand-600 hover:underline">{s.heading}</a></li>)}
-          <li><a href="#perguntas-frequentes" className="hover:text-brand-600 hover:underline">Perguntas frequentes</a></li>
+          <li><a href="#perguntas-frequentes" className="hover:text-brand-600 hover:underline">{t.faq}</a></li>
         </ol>
       </nav>
 
@@ -168,7 +182,7 @@ export default async function BlogPostPage({ params }: Props) {
         ))}
 
         <section id="perguntas-frequentes" className="scroll-mt-24 space-y-3">
-          <h2 className="font-display text-2xl text-ink-900">Perguntas frequentes</h2>
+          <h2 className="font-display text-2xl text-ink-900">{t.faq}</h2>
           {post.faq.map((f) => (
             <details key={f.q} className="group rounded-[var(--radius-control)] bg-paper-raised p-4 shadow-soft" open>
               <summary className="cursor-pointer font-semibold text-ink-900"><h3 className="inline">{f.q}</h3></summary>
@@ -179,19 +193,19 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
 
       <aside className="mt-12 rounded-[var(--radius-card)] bg-night-900 p-6 text-white">
-        <p className="font-display text-xl">Procurando trabalho remoto?</p>
-        <p className="mt-1 text-white/70">Veja as vagas abertas, com o local onde cada uma aceita candidatos e o link para o anúncio original.</p>
-        <a href="/vagas" className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 font-semibold hover:bg-brand-600">
-          Ver vagas remotas <ArrowRight className="size-4" aria-hidden />
+        <p className="font-display text-xl">{t.ctaTitle}</p>
+        <p className="mt-1 text-white/70">{t.ctaText}</p>
+        <a href={href("/vagas")} className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2.5 font-semibold hover:bg-brand-600">
+          {t.ctaButton} <ArrowRight className="size-4" aria-hidden />
         </a>
       </aside>
 
       {related.length > 0 && (
         <section aria-labelledby="leia-tambem" className="mt-12">
-          <h2 id="leia-tambem" className="font-display text-2xl text-ink-900">Leia também</h2>
+          <h2 id="leia-tambem" className="font-display text-2xl text-ink-900">{t.readAlso}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {related.map((p) => (
-              <a key={p.slug} href={`/blog/${p.slug}`} className="rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft hover:shadow-lift">
+              <a key={p.slug} href={href(`/blog/${p.slug}`)} className="rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft hover:shadow-lift">
                 <p className="text-xs font-semibold uppercase tracking-wider text-brand-500">{p.category}</p>
                 <p className="mt-1 font-semibold text-ink-900">{p.title}</p>
               </a>

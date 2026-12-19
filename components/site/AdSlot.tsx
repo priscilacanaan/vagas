@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLocale } from "@/components/site/LocaleProvider";
 import { adPositions, adSenseStore, countClick, houseAdsStore, isRunning, validPublisher, validSlot, type HouseAd, type Position } from "@/lib/ads";
 
 const sessionStart = Math.floor(Math.random() * 1000);
@@ -11,6 +12,7 @@ const sessionStart = Math.floor(Math.random() * 1000);
  * 3. aviso de espaço disponível.
  */
 export function AdSlot({ position, index = 0 }: { position: Position; index?: number }) {
+  const { t, href } = useLocale();
   const { value: ads, ready } = houseAdsStore.useValue();
   const { value: adsense } = adSenseStore.useValue();
   const [consent, setConsent] = useState(false);
@@ -36,8 +38,8 @@ export function AdSlot({ position, index = 0 }: { position: Position; index?: nu
   }
 
   return (
-    <aside aria-label="Publicidade" className="mx-auto w-full max-w-5xl">
-      <p className="mb-1 text-center text-[10px] uppercase tracking-[0.2em] text-ink-500">Publicidade</p>
+    <aside aria-label={t.ads.label} className="mx-auto w-full max-w-5xl">
+      <p className="mb-1 text-center text-[10px] uppercase tracking-[0.2em] text-ink-500">{t.ads.label}</p>
       {house ? (
         <a
           href={house.link}
@@ -59,9 +61,9 @@ export function AdSlot({ position, index = 0 }: { position: Position; index?: nu
       ) : useAdSense ? (
         <AdSenseUnit client={adsense.publisherId} slot={slot} />
       ) : (
-        <a href="/anuncie" className="flex min-h-24 flex-col items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed border-sand-200 px-4 text-center text-sm text-ink-500 hover:border-brand-500">
-          <span className="font-medium text-ink-700">Anuncie aqui</span>
-          <span className="text-xs">Espaço de {size}</span>
+        <a href={href("/anuncie")} className="flex min-h-24 flex-col items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed border-sand-200 px-4 text-center text-sm text-ink-500 hover:border-brand-500">
+          <span className="font-medium text-ink-700">{t.ads.here}</span>
+          <span className="text-xs">{t.ads.space(size)}</span>
         </a>
       )}
     </aside>
@@ -70,10 +72,11 @@ export function AdSlot({ position, index = 0 }: { position: Position; index?: nu
 
 /** Anúncio visual do tamanho de um cartão de vaga, para ficar dentro da grade de vagas. */
 function CardAd({ house, adsense, size }: { house?: HouseAd; adsense?: { client: string; slot: string }; size: string }) {
-  const label = <span className="absolute left-3 top-3 z-10 rounded-full bg-paper-raised/90 px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] text-ink-500">Publicidade</span>;
+  const { t, href } = useLocale();
+  const label = <span className="absolute left-3 top-3 z-10 rounded-full bg-paper-raised/90 px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] text-ink-500">{t.ads.label}</span>;
   const box = "relative flex h-full min-h-56 overflow-hidden rounded-[var(--radius-card)]";
   return (
-    <aside aria-label="Publicidade" className="h-full">
+    <aside aria-label={t.ads.label} className="h-full">
       {house ? (
         <a
           href={house.link}
@@ -96,10 +99,10 @@ function CardAd({ house, adsense, size }: { house?: HouseAd; adsense?: { client:
       ) : adsense ? (
         <div className={`${box} bg-paper-raised shadow-soft`}>{label}<AdSenseUnit client={adsense.client} slot={adsense.slot} /></div>
       ) : (
-        <a href="/anuncie" className={`${box} flex-col items-center justify-center border-2 border-dashed border-sand-200 px-4 text-center text-sm text-ink-500 hover:border-brand-500`}>
+        <a href={href("/anuncie")} className={`${box} flex-col items-center justify-center border-2 border-dashed border-sand-200 px-4 text-center text-sm text-ink-500 hover:border-brand-500`}>
           {label}
-          <span className="font-medium text-ink-700">Anuncie aqui</span>
-          <span className="text-xs">Anúncio visual de {size}</span>
+          <span className="font-medium text-ink-700">{t.ads.here}</span>
+          <span className="text-xs">{t.ads.cardSpace(size)}</span>
         </a>
       )}
     </aside>

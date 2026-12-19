@@ -1,0 +1,523 @@
+// English translation of the blog posts. Same structure as content/blog.ts.
+import type { BlogPost } from "@/content/blog";
+import { blogSlugs } from "@/content/blogSlugs";
+
+export const postsEn: BlogPost[] = [
+  {
+    key: "guia",
+    slug: blogSlugs.guia.en,
+    title: "How to find remote jobs in Brazil: the complete guide",
+    seoTitle: "Remote jobs in Brazil: how to find them (complete guide)",
+    description:
+      "Where to look for remote jobs, which fields hire the most, how to avoid scams and how to apply with a real chance. A step-by-step guide for people living in Brazil.",
+    category: "Complete guide",
+    keywords: [
+      "remote jobs in Brazil",
+      "remote work",
+      "work from home jobs",
+      "how to get a remote job",
+      "remote jobs for Brazilians",
+    ],
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    readingMinutes: 11,
+    cornerstone: true,
+    answer:
+      "To find remote jobs in Brazil, search on sites that filter by remote work, such as [Vagas Remotas](/en/vagas), on LinkedIn with the \"Remote\" filter, and on companies' career pages. Pick a field where you already have experience, tailor your résumé to each job and always check where the job accepts candidates, because many remote jobs only hire people who live in a specific country or state.",
+    keyPoints: [
+      "A remote job is not an \"anywhere\" job: always read which locations are accepted.",
+      "Technology, customer service, sales, marketing, finance and education have the most remote jobs.",
+      "A legitimate company never charges you to take part in a hiring process.",
+      "A résumé tailored to each job, with results in numbers, gets many more replies.",
+    ],
+    sections: [
+      {
+        id: "what-is-a-remote-job",
+        heading: "What is a remote job?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "A remote job is one where the work is done outside the company's office, usually from home, using a computer and the internet. Under Brazil's labor law (CLT), the official name is **teletrabalho** (telework). There are three main models, and the posting should say which one applies:",
+          },
+          {
+            type: "ul",
+            items: [
+              "**100% remote:** you never need to go to the office. There may be rare in-person meetings, announced in advance.",
+              "**Hybrid:** part of the week at home and part at the office. You need to live near the company.",
+              "**Remote with location restrictions:** you work from home, but the company only hires people who live in a specific country, state or time zone.",
+            ],
+          },
+          {
+            type: "p",
+            text:
+              "On Vagas Remotas, every job shows where it accepts candidates precisely because of the third case, which is the most common reason applications are rejected.",
+          },
+        ],
+      },
+      {
+        id: "where-to-look",
+        heading: "Where should you look for remote jobs?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "Focus your search on a few places and check them every day. Remote jobs get many applicants in the first 48 hours, so applying early improves your chances.",
+          },
+          {
+            type: "ol",
+            items: [
+              "**Job sites with a remote filter.** On [Vagas Remotas](/en/vagas) you can filter by field and immediately see the accepted location and the link to the original posting.",
+              "**LinkedIn.** Use the job search with the \"Remote\" filter and set up a daily alert for the role you want.",
+              "**Company career pages.** Many companies that work remotely post on their own site first.",
+              "**Communities in your field.** Professional groups, newsletters and online events share jobs that never reach the big sites.",
+              "**Referrals.** Tell your network you are looking for remote work. A referral is still the fastest way to an interview.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "fields-that-hire-most",
+        heading: "Which fields hire the most remote workers?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "The fields with the most remote jobs are those where the work is delivered by computer. The table sums up the most common roles and what is usually required.",
+          },
+          {
+            type: "table",
+            caption: "Fields with the most remote jobs and what is usually required",
+            head: ["Field", "Common roles", "What is usually required"],
+            rows: [
+              ["Technology", "Developer, QA, technical support, data", "Portfolio or GitHub, technical English"],
+              ["Customer service", "Customer service, support, help desk", "Good writing, chat and email experience"],
+              ["Sales", "SDR, account executive, customer success", "Targets met, CRM experience"],
+              ["Marketing", "Social media, copywriter, paid media analyst", "Portfolio and campaign results"],
+              ["Admin and finance", "Administrative assistant, accounts payable, tax", "Excel or spreadsheets, ERP"],
+              ["Education", "Online teacher, tutor, instructional designer", "Online teaching experience"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "how-to-apply",
+        heading: "How to apply for a remote job, step by step",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Read the accepted location and time zone.** If the job only accepts people living in Canada, for example, there is no point applying from Brazil.",
+              "**Check the contract type.** CLT, PJ or a contract with a foreign company make a big difference to your net pay. See the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
+              "**Tailor your résumé.** Use the same words as the posting to describe your real experience. See [how to write a résumé for remote jobs](/en/blog/resume-for-remote-jobs).",
+              "**Show that you work well on your own.** Mention projects you led independently, deadlines you met and the online tools you use.",
+              "**Apply through the official link.** Open the company's original posting and follow its instructions.",
+              "**Prepare for the video interview.** Test your camera, microphone and internet beforehand, and choose a quiet place.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "scams",
+        heading: "How can you spot remote job scams?",
+        blocks: [
+          {
+            type: "p",
+            text: "Scammers use remote jobs because candidates never visit the company. Be suspicious if you see any of these signs:",
+          },
+          {
+            type: "ul",
+            items: [
+              "They ask for money for a course, a kit, registration or a \"hiring fee\".",
+              "The salary is far above the market for simple work, like liking posts or reviewing products.",
+              "Contact happens only on WhatsApp or Telegram, with no company email and no interview.",
+              "They ask for bank details, passwords or a photo of your ID before any contract.",
+              "The company has no website, no CNPJ (Brazilian company registration) and no professional profile you can verify.",
+            ],
+          },
+          {
+            type: "tip",
+            title: "Golden rule",
+            text: "A legitimate company never charges candidates to take part in a hiring process. If they asked for money, it is not a job.",
+          },
+        ],
+      },
+      {
+        id: "foreign-companies",
+        heading: "Can you work remotely for a foreign company while living in Brazil?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "Yes, but only when the job accepts candidates in Brazil or Latin America. In those cases you are usually hired as a contractor, paid in dollars or euros, or through an intermediary company that employs you in Brazil. English is almost always required. Before accepting, understand the taxes and the exchange rate, as explained in the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
+          },
+        ],
+      },
+      {
+        id: "home-setup",
+        heading: "What do you need to work from home?",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "A stable internet connection and, ideally, a backup (such as your phone's 4G).",
+              "A computer that can handle the tools the job uses.",
+              "A quiet corner for meetings.",
+              "A routine with a start and end time, so you don't work all day.",
+              "Good written communication: in remote work, most conversations happen by message.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Where can I find trustworthy remote jobs?",
+        a: "On sites that link to the company's original posting, such as Vagas Remotas, on LinkedIn with the Remote filter, and on the companies' own career pages.",
+      },
+      {
+        q: "Do I need experience to get a remote job?",
+        a: "It helps a lot. Most remote jobs ask for previous experience, but there are customer service, sales and internship openings for beginners.",
+      },
+      {
+        q: "Can a remote job require me to live in a specific place?",
+        a: "Yes. Many remote jobs only accept people who live in a certain country, state or time zone. Always read the accepted location before applying.",
+      },
+      {
+        q: "Can a company charge a fee to hire for a remote job?",
+        a: "No. Charging to take part in a hiring process is a sign of a scam.",
+      },
+      {
+        q: "Do remote jobs pay less than on-site jobs?",
+        a: "Not necessarily. Pay depends on the role, the company and the contract type. Jobs at foreign companies tend to pay more but require English.",
+      },
+    ],
+    related: ["curriculo", "clt-pj"],
+  },
+  {
+    key: "curriculo",
+    slug: blogSlugs.curriculo.en,
+    title: "Résumé for remote jobs: how to write it and what recruiters look for",
+    seoTitle: "Résumé for remote jobs: template and tips that work",
+    description:
+      "How to write a résumé for remote jobs: structure, keywords, the skills recruiters look for and the mistakes that get candidates rejected.",
+    category: "Résumé and interview",
+    keywords: [
+      "résumé for remote jobs",
+      "remote work resume",
+      "how to write a resume",
+      "remote work skills",
+      "remote interview",
+    ],
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    readingMinutes: 8,
+    answer:
+      "A good résumé for remote jobs is one or two pages long, opens with a three-line summary tied to the job, shows results in numbers and makes it clear that you have already worked independently and with online tools. Use the same keywords as the posting, include your city, state and time zone, and send it as a PDF with a professional file name.",
+    keyPoints: [
+      "A short summary at the top, written for the job.",
+      "Results in numbers are worth more than a list of tasks.",
+      "Remote tools (Slack, Teams, Google Workspace, Trello, CRM) appear in your skills.",
+      "City, state and time zone help the recruiter confirm they can hire you.",
+    ],
+    sections: [
+      {
+        id: "structure",
+        heading: "What is the ideal structure for a remote job résumé?",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Header:** name, target role, city and state, time zone, email, phone and a link to your LinkedIn or portfolio.",
+              "**Professional summary:** three lines with your experience, your specialty and what you deliver.",
+              "**Experience:** from the most recent job to the oldest, with two to four results for each.",
+              "**Skills:** technical skills for your field and remote work tools.",
+              "**Education and courses:** only those related to the job.",
+              "**Languages:** with your real level (basic, intermediate, advanced or fluent).",
+            ],
+          },
+        ],
+      },
+      {
+        id: "what-recruiters-look-for",
+        heading: "What do remote job recruiters look for in a résumé?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "People hiring for remote roles want to reduce the risk of hiring someone who can't organize themselves. So they look for signs of **autonomy**, **written communication** and **delivering results**. Show this with examples, not adjectives.",
+          },
+          {
+            type: "table",
+            caption: "How to turn tasks into results on your résumé",
+            head: ["Instead of", "Write"],
+            rows: [
+              ["Responsible for customer service", "Handled 60 customers a day by chat and email, with a 4.8 out of 5 satisfaction score"],
+              ["Posted on social media", "Grew Instagram reach by 35% in six months"],
+              ["Organized and proactive", "Organized the order flow in Trello and cut delivery delays in half"],
+              ["Good team player", "Coordinated a team of 5 people across 3 states on Teams"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "keywords",
+        heading: "How do you use keywords to get past automated filters?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "Many companies use applicant tracking systems (ATS) that read your résumé before a person does. To get through them:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Copy from the posting the job titles, tools and skills you actually have, and use exactly those words.",
+              "Use simple headings such as \"Experience\" and \"Education\".",
+              "Avoid tables, columns, icons and text inside images: the system may not read them.",
+              "Save it as a PDF exported from a word processor, not a scanned photo.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "skills",
+        heading: "Which skills should you list for remote work?",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**Communication:** Slack, Microsoft Teams, Google Meet, Zoom.",
+              "**Organization:** Trello, Asana, Notion, Jira, Google Calendar.",
+              "**Documents:** Google Workspace, Microsoft 365, Excel or Google Sheets.",
+              "**Your field:** CRM (sales), Zendesk (customer service), Figma (design), Git (technology), ERP (finance).",
+              "**Soft skills, with an example:** autonomy, time management, clear written communication.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "mistakes",
+        heading: "Which mistakes get candidates rejected for remote jobs?",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "Sending the same résumé to every job.",
+              "Forgetting to say where you live when the job has a location restriction.",
+              "Overstating your English level: it gets tested in the interview.",
+              "Spelling and grammar mistakes: in remote work, writing is your main way of communicating.",
+              "A generic file name, like \"resume-final-2.pdf\". Prefer \"FirstName-LastName-Role.pdf\".",
+            ],
+          },
+        ],
+      },
+      {
+        id: "interview",
+        heading: "How do you prepare for a video interview?",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "Test your internet, camera and microphone in the same app the company will use.",
+              "Put the camera at eye level with the light in front of you.",
+              "Keep the job posting and your résumé open on screen.",
+              "Prepare an example of a project you led on your own from start to finish.",
+              "Ask about the team's routine: hours, meetings and how work is tracked.",
+            ],
+          },
+          {
+            type: "tip",
+            title: "Next step",
+            text: "With your résumé ready, browse the [open remote jobs](/en/vagas) and the [complete guide to finding remote jobs](/en/blog/how-to-find-remote-jobs-in-brazil).",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Does a résumé for remote jobs need a photo?",
+        a: "No. In Brazil a photo is optional, and for jobs at foreign companies it is common not to include one.",
+      },
+      {
+        q: "How long should my résumé be?",
+        a: "One page if you have up to five years of experience, and two pages at most if you have more.",
+      },
+      {
+        q: "Should I mention that I have worked from home before?",
+        a: "Yes. Previous remote or hybrid experience is one of the things recruiters look for most. Mention the tools you used alongside it.",
+      },
+      {
+        q: "Should I send my résumé as a PDF or Word file?",
+        a: "As a PDF, unless the posting asks for another format. A PDF keeps its formatting on any computer.",
+      },
+    ],
+    related: ["guia", "clt-pj"],
+  },
+  {
+    key: "clt-pj",
+    slug: blogSlugs["clt-pj"].en,
+    title: "Remote work in Brazil, CLT or PJ: rights, differences and how to choose",
+    seoTitle: "Remote work in Brazil: CLT vs PJ, rights and the math",
+    description:
+      "The differences between remote work as a CLT employee (telework) and as a PJ contractor in Brazil: rights, taxes, who pays for equipment and internet, and how to compare offers. Includes foreign companies.",
+    category: "Rights and contracts",
+    keywords: [
+      "remote work CLT or PJ",
+      "telework CLT Brazil",
+      "work from home rights Brazil",
+      "CLT vs PJ which is better",
+      "work for a foreign company from Brazil",
+    ],
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    readingMinutes: 9,
+    answer:
+      "In Brazil, remote work under the CLT (telework) means a formal employment contract with paid vacation, a 13th-month salary, FGTS and INSS paid by the company, and the rules on equipment and internet set out in the contract. As a PJ (contractor with your own company), you issue invoices and receive a higher gross amount, but you pay your own taxes and have none of those rights. To compare, a PJ offer usually needs to be 30% to 50% higher than the CLT salary to break even.",
+    keyPoints: [
+      "Telework under the CLT has the same rights as on-site work.",
+      "Who pays for equipment and internet is defined in the employment contract.",
+      "A PJ has no paid vacation, 13th-month salary or FGTS: the fee needs to cover that.",
+      "Foreign companies usually hire as contractors, paying in foreign currency.",
+    ],
+    sections: [
+      {
+        id: "clt-telework",
+        heading: "How does remote work under the CLT (telework) work?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "Brazil's labor law (CLT) calls remote work **teletrabalho** (telework) and covers it in articles 75-A to 75-F, updated by Law 14,442 of 2022. The main points are:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Telework must be stated in the employment contract.",
+              "It can be based on working hours (with time tracking and the right to overtime) or on output or tasks (with no time tracking).",
+              "Going to the office now and then does not change the telework status.",
+              "Who pays for equipment, internet and other expenses is agreed in writing in the contract. An allowance for this does not count as salary.",
+              "People with disabilities and parents of children up to 4 years old get priority for telework positions.",
+              "Interns and apprentices can also work remotely.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "pj",
+        heading: "How does remote work as a PJ work?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "As a PJ (pessoa jurídica, a legal entity), you open a company, provide a service and issue an invoice every month. The agreed amount is gross: taxes, an accountant and savings for vacations and months without a contract all come out of it.",
+          },
+          {
+            type: "ul",
+            items: [
+              "**MEI (individual micro-entrepreneur):** a fixed monthly tax, but with a revenue cap of R$ 81,000 a year in 2026 and a restricted list of activities. Many professions, such as software development, cannot be MEI.",
+              "**Simples Nacional (ME):** a tax on revenue, with a rate that depends on the activity and the amount billed. Requires an accountant.",
+              "There is no paid vacation, 13th-month salary, FGTS or unemployment insurance unless the contract includes them.",
+            ],
+          },
+          {
+            type: "tip",
+            title: "Watch out",
+            text: "If the company requires fixed hours, subordination and exclusivity like a regular job but hires you as a PJ, this may be a disguised employment relationship. If in doubt, consult a labor lawyer.",
+          },
+        ],
+      },
+      {
+        id: "comparison",
+        heading: "What is the difference between CLT and PJ in remote work?",
+        blocks: [
+          {
+            type: "table",
+            caption: "Remote work under the CLT vs. as a PJ",
+            head: ["Item", "CLT (telework)", "PJ"],
+            rows: [
+              ["Paid vacation + 1/3 bonus", "Yes", "Only if the contract says so"],
+              ["13th-month salary", "Yes", "No"],
+              ["FGTS (8% a month)", "Yes", "No"],
+              ["INSS (social security)", "Withheld and paid by the company", "You pay it"],
+              ["Unemployment insurance", "Yes, if you meet the requirements", "No"],
+              ["Equipment and internet", "Defined in the contract", "On you, unless agreed otherwise"],
+              ["Gross amount", "Lower", "Higher"],
+              ["Flexibility", "Lower", "Higher, you can have several clients"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "how-to-compare",
+        heading: "How do you compare a CLT offer with a PJ offer?",
+        blocks: [
+          {
+            type: "p",
+            text: "Add up everything the CLT job pays in a year and compare it with what is left from the PJ fee after costs. A simple way:",
+          },
+          {
+            type: "ol",
+            items: [
+              "Multiply the CLT salary by 13.33 (12 salaries, the 13th salary and the vacation bonus).",
+              "Add the FGTS (8% of each salary, the 13th salary and vacation pay) and the yearly value of benefits, such as meal vouchers and health insurance.",
+              "From the yearly PJ amount, subtract taxes, the accountant, the INSS you will pay, health insurance and one month of savings per year.",
+              "Compare the two totals. In practice, the PJ fee usually needs to be 30% to 50% higher to break even.",
+            ],
+          },
+          {
+            type: "p",
+            text:
+              "**Example:** a CLT salary of R$ 5,000 is worth about R$ 72,000 a year including the 13th salary, vacation and FGTS, not counting benefits. A PJ offer of R$ 6,000 a month (R$ 72,000 a year) only breaks even if your costs are close to zero, which never happens.",
+          },
+        ],
+      },
+      {
+        id: "foreign-company",
+        heading: "How does working remotely for a foreign company work?",
+        blocks: [
+          {
+            type: "p",
+            text: "Companies outside Brazil usually hire in one of three ways:",
+          },
+          {
+            type: "ul",
+            items: [
+              "**Contractor:** you are a PJ in Brazil, issue a service export invoice and receive foreign currency through an account or exchange platform.",
+              "**Employer of record (EOR):** a company in Brazil hires you on behalf of the foreign company, sometimes even under the CLT.",
+              "**Direct contract as an individual:** less common; you declare the income every month through carnê-leão.",
+            ],
+          },
+          {
+            type: "p",
+            text:
+              "Before accepting, confirm that the job accepts candidates in Brazil, in which currency and on what date you get paid, and talk to an accountant about taxes. See also [how to find remote jobs](/en/blog/how-to-find-remote-jobs-in-brazil).",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Do CLT employees working from home have the same rights?",
+        a: "Yes. Telework under the CLT includes vacation, the 13th salary, FGTS and INSS just like on-site work. The difference is that the remote work rules are set in the contract.",
+      },
+      {
+        q: "Does the company have to pay for my internet when I work from home?",
+        a: "The law requires the contract to say who pays for equipment, internet and other expenses. If the company pays, that amount does not count as salary.",
+      },
+      {
+        q: "How much more does a PJ need to earn to be worth it?",
+        a: "Generally 30% to 50% above the CLT salary, depending on the benefits of the CLT job and the PJ's taxes.",
+      },
+      {
+        q: "Does telework include overtime?",
+        a: "Yes, when the contract is based on working hours with time tracking. In telework based on output or tasks, there is no time tracking and no overtime.",
+      },
+      {
+        q: "Can I work for a foreign company as an MEI?",
+        a: "It depends on the activity and revenue. Many professions cannot be MEI, and the yearly revenue cap is low for salaries in dollars. Talk to an accountant.",
+      },
+    ],
+    related: ["guia", "curriculo"],
+  },
+];
