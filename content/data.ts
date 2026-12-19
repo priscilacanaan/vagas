@@ -52,6 +52,8 @@ export type Job = {
   recruiterEmail?: string;
   /** Data e hora da inclusão no site (ms). Preenchida uma vez ao cadastrar e nunca alterada. */
   createdAt: number;
+  /** Data e hora em que a vaga voltou ao site depois de analisada no arquivo (ms). Os 30 dias contam a partir daqui. */
+  republishedAt?: number;
 };
 
 

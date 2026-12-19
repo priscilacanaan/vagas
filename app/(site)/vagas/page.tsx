@@ -3,8 +3,8 @@
 import { Fragment, useEffect, useState } from "react";
 import { AdSlot } from "@/components/site/AdSlot";
 import { JobCard } from "@/components/site/JobCard";
-import { areas, contracts, levels, modes } from "@/content/data";
-import { useJobs } from "@/lib/stores";
+import { areas, contracts, levels, modes, type Job } from "@/content/data";
+import { useJobs, isPublic } from "@/lib/stores";
 
 const fields = [
   { key: "area", label: "Área", options: areas },
@@ -12,6 +12,20 @@ const fields = [
   { key: "contrato", label: "Contrato", options: contracts },
   { key: "nivel", label: "Nível", options: levels },
 ] as const;
+
+type Cell = { kind: "vaga"; job: Job } | { kind: "anuncio"; index: number };
+
+/** Põe um anúncio visual depois de cada 7 vagas. */
+const VAGAS_POR_ANUNCIO = 7;
+
+function withCardAds(jobs: Job[]): Cell[] {
+  const cells: Cell[] = [];
+  jobs.forEach((job, i) => {
+    cells.push({ kind: "vaga", job });
+    if ((i + 1) % VAGAS_POR_ANUNCIO === 0) cells.push({ kind: "anuncio", index: (i + 1) / VAGAS_POR_ANUNCIO - 1 });
+  });
+  return cells;
+}
 
 const plain = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -26,7 +40,7 @@ export default function JobsPage() {
 
   const q = plain(filters.q ?? "");
   const list = jobs
-    .filter((j) => j.status === "aberta")
+    .filter((j) => isPublic(j))
     .filter((j) => !q || plain(`${j.title} ${j.company} ${j.area}`).includes(q))
     .filter(
       (j) =>
@@ -75,12 +89,12 @@ export default function JobsPage() {
         <p className="mt-10 text-ink-500">Nenhuma vaga com esses filtros. Tente limpar a busca.</p>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((j, i) => (
-            <Fragment key={j.id}>
-              <JobCard job={j} />
-              {/* anúncio a cada 3 vagas; com menos de 3, um no fim */}
-              {(i % 3 === 2 || (list.length < 3 && i === list.length - 1)) && (
-                <div className="py-2 sm:col-span-2 lg:col-span-3"><AdSlot position="lista" index={Math.floor(i / 3)} /></div>
+          {withCardAds(list).map((cell, i, cells) => (
+            <Fragment key={cell.kind === "vaga" ? cell.job.id : `anuncio-${cell.index}`}>
+              {cell.kind === "vaga" ? <JobCard job={cell.job} /> : <AdSlot position="cartao" index={cell.index} />}
+              {/* banner largo a cada 2 linhas (6 cartões); com menos de 6, um no fim */}
+              {(i % 6 === 5 || (cells.length < 6 && i === cells.length - 1)) && (
+                <div className="py-2 sm:col-span-2 lg:col-span-3"><AdSlot position="lista" index={Math.floor(i / 6)} /></div>
               )}
             </Fragment>
           ))}
