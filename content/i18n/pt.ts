@@ -114,6 +114,7 @@ export const pt = {
       { name: "Vaga em destaque", price: "R$ 49", period: "por 30 dias", items: ["Sua vaga no topo da lista", "Selo de destaque no cartão", "Fica 30 dias no ar"] },
       { name: "Anúncio do tamanho de um cartão", price: "R$ 150", period: "por mês", items: ["Imagem de 600 x 400 px", "Aparece no meio das vagas, a cada 7 vagas", "Link direto para o seu site"] },
       { name: "Banner de linha inteira", price: "R$ 250", period: "por mês", items: ["728 x 90 px no computador", "320 x 100 px no celular", "Aparece entre as linhas de vagas"] },
+      { name: "Banner vertical no blog", price: "R$ 150", period: "por mês", items: ["300 x 600 px, tamanho padrão do AdSense", "Ao lado de todos os artigos do blog", "Fica parado enquanto a pessoa lê"] },
       { name: "Pacote para empresa", price: "R$ 390", period: "por mês", items: ["3 vagas em destaque", "1 banner de linha inteira", "Melhor preço para quem contrata sempre"] },
     ],
     rulesTitle: "Regras",

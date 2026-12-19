@@ -23,7 +23,7 @@ export default async function AdvertisePage({ params }: Props) {
         <p className="mt-2 max-w-2xl">{t.intro}</p>
       </header>
 
-      <section aria-label={t.title} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label={t.title} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {t.plans.map((o) => (
           <div key={o.name} className="flex flex-col rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft">
             <h2 className="font-display text-xl text-ink-900">{o.name}</h2>

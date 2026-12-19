@@ -115,6 +115,7 @@ export const en: Messages = {
       { name: "Featured job", price: "R$ 49", period: "for 30 days", items: ["Your job at the top of the list", "Featured badge on the card", "Stays live for 30 days"] },
       { name: "Job-card-sized ad", price: "R$ 150", period: "per month", items: ["600 x 400 px image", "Shown among the jobs, every 7 jobs", "Links straight to your site"] },
       { name: "Full-width banner", price: "R$ 250", period: "per month", items: ["728 x 90 px on desktop", "320 x 100 px on mobile", "Shown between rows of jobs"] },
+      { name: "Vertical blog banner", price: "R$ 150", period: "per month", items: ["300 x 600 px, standard AdSense size", "Next to every blog article", "Stays in view while people read"] },
       { name: "Company bundle", price: "R$ 390", period: "per month", items: ["3 featured jobs", "1 full-width banner", "Best price if you hire often"] },
     ],
     rulesTitle: "Rules",
