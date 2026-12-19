@@ -48,8 +48,8 @@ export function HomeView() {
           <h2 id="destaques" className="font-display text-3xl text-ink-900">{t.home.featured}</h2>
           <a href={href("/vagas")} className="text-sm font-medium text-brand-600 underline">{t.home.seeAll}</a>
         </div>
-        {/* 12 vagas, com um anúncio visual a cada 4 (fecha 5 linhas certinhas) e banner a cada 2 linhas */}
-        <JobGrid jobs={featured} jobsPerCardAd={4} />
+        {/* 12 vagas, com um anúncio visual a cada 7 (igual à lista de vagas) e banner a cada 2 linhas */}
+        <JobGrid jobs={featured} />
       </section>
 
       <section className="mx-auto max-w-6xl px-4" aria-labelledby="areas">

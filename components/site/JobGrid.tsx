@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { AdSlot, useHasAd } from "@/components/site/AdSlot";
+import { AdSlot } from "@/components/site/AdSlot";
 import { JobCard } from "@/components/site/JobCard";
 import type { Job } from "@/content/data";
 
@@ -22,12 +22,11 @@ function withCardAds(jobs: Job[], every: number): Cell[] {
  * - anúncio visual (posição "cartao") depois de cada `jobsPerCardAd` vagas;
  * - banner de linha inteira (posição "lista") a cada 2 linhas (6 cartões);
  *   com menos de 6 cartões, um banner no fim.
- * Espaço sem anúncio vendido some, menos o primeiro banner, que mostra "Anuncie aqui".
+ * O cartão de anúncio aparece sempre: sem anúncio vendido, mostra "Anuncie aqui".
+ * Banner de linha sem anúncio some, menos o primeiro, que mostra "Anuncie aqui".
  */
 export function JobGrid({ jobs, jobsPerCardAd = 7 }: { jobs: Job[]; jobsPerCardAd?: number }) {
-  // Sem anúncio de cartão para mostrar, a grade fica só com vagas (as linhas fecham certinho).
-  const cardAds = useHasAd("cartao");
-  const cells: Cell[] = cardAds ? withCardAds(jobs, jobsPerCardAd) : jobs.map((job) => ({ kind: "vaga", job }));
+  const cells = withCardAds(jobs, jobsPerCardAd);
   return (
     <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {cells.map((cell, i) => (
