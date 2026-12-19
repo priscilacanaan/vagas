@@ -6,24 +6,24 @@ export const postsEn: BlogPost[] = [
   {
     key: "guia",
     slug: blogSlugs.guia.en,
-    title: "How to find remote jobs in Brazil: the complete guide",
-    seoTitle: "Remote jobs in Brazil: how to find them (complete guide)",
+    title: "How to find remote jobs in any country: the complete guide",
+    seoTitle: "Remote jobs in any country: how to find them (complete guide)",
     description:
-      "Where to look for remote jobs, which fields hire the most, how to avoid scams and how to apply with a real chance. A step-by-step guide for people living in Brazil.",
+      "Where to look for remote jobs, which fields hire the most, how to avoid scams and how to apply with a real chance. A step-by-step guide for people who want to work from anywhere.",
     category: "Complete guide",
     keywords: [
-      "remote jobs in Brazil",
+      "international remote jobs",
       "remote work",
       "work from home jobs",
       "how to get a remote job",
-      "remote jobs for Brazilians",
+      "work from anywhere jobs",
     ],
     datePublished: "2026-12-19",
     dateModified: "2026-12-19",
     readingMinutes: 11,
     cornerstone: true,
     answer:
-      "To find remote jobs in Brazil, search on sites that filter by remote work, such as [Vagas Remotas](/en/vagas), on LinkedIn with the \"Remote\" filter, and on companies' career pages. Pick a field where you already have experience, tailor your résumé to each job and always check where the job accepts candidates, because many remote jobs only hire people who live in a specific country or state.",
+      "To find remote jobs, search on sites that filter by remote work, such as [Vagas Remotas](/en/vagas), on LinkedIn with the \"Remote\" filter, and on companies' career pages. Pick a field where you already have experience, tailor your résumé to each job and always check where the job accepts candidates, because many remote jobs only hire people who live in a specific country or region.",
     keyPoints: [
       "A remote job is not an \"anywhere\" job: always read which locations are accepted.",
       "Technology, customer service, sales, marketing, finance and education have the most remote jobs.",
@@ -38,14 +38,15 @@ export const postsEn: BlogPost[] = [
           {
             type: "p",
             text:
-              "A remote job is one where the work is done outside the company's office, usually from home, using a computer and the internet. Under Brazil's labor law (CLT), the official name is **teletrabalho** (telework). There are three main models, and the posting should say which one applies:",
+              "A remote job is one where the work is done outside the company's office, usually from home, using a computer and the internet. There are four main models, and the posting should say which one applies:",
           },
           {
             type: "ul",
             items: [
               "**100% remote:** you never need to go to the office. There may be rare in-person meetings, announced in advance.",
               "**Hybrid:** part of the week at home and part at the office. You need to live near the company.",
-              "**Remote with location restrictions:** you work from home, but the company only hires people who live in a specific country, state or time zone.",
+              "**Remote with location restrictions:** you work from home, but the company only hires people who live in a specific country, region or time zone.",
+              "**Remote from anywhere:** the company accepts candidates from any country, as long as you keep the agreed hours and meetings.",
             ],
           },
           {
@@ -107,8 +108,8 @@ export const postsEn: BlogPost[] = [
           {
             type: "ol",
             items: [
-              "**Read the accepted location and time zone.** If the job only accepts people living in Canada, for example, there is no point applying from Brazil.",
-              "**Check the contract type.** CLT, PJ or a contract with a foreign company make a big difference to your net pay. See the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
+              "**Read the accepted location and time zone.** If the job only accepts people living in Canada, for example, there is no point applying from another country.",
+              "**Check the contract type.** Employee, contractor or hiring through an employer of record (EOR) make a big difference to your net pay. If you live in Brazil, see the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
               "**Tailor your résumé.** Use the same words as the posting to describe your real experience. See [how to write a résumé for remote jobs](/en/blog/resume-for-remote-jobs).",
               "**Show that you work well on your own.** Mention projects you led independently, deadlines you met and the online tools you use.",
               "**Apply through the official link.** Open the company's original posting and follow its instructions.",
@@ -132,7 +133,7 @@ export const postsEn: BlogPost[] = [
               "The salary is far above the market for simple work, like liking posts or reviewing products.",
               "Contact happens only on WhatsApp or Telegram, with no company email and no interview.",
               "They ask for bank details, passwords or a photo of your ID before any contract.",
-              "The company has no website, no CNPJ (Brazilian company registration) and no professional profile you can verify.",
+              "The company has no website, no company registration and no professional profile you can verify.",
             ],
           },
           {
@@ -144,12 +145,12 @@ export const postsEn: BlogPost[] = [
       },
       {
         id: "foreign-companies",
-        heading: "Can you work remotely for a foreign company while living in Brazil?",
+        heading: "Can you work remotely for a company in another country?",
         blocks: [
           {
             type: "p",
             text:
-              "Yes, but only when the job accepts candidates in Brazil or Latin America. In those cases you are usually hired as a contractor, paid in dollars or euros, or through an intermediary company that employs you in Brazil. English is almost always required. Before accepting, understand the taxes and the exchange rate, as explained in the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
+              "Yes, when the job accepts candidates from the country or region where you live, such as \"Latin America\", \"Europe\" or \"anywhere\". In those cases you are usually hired as a contractor, paid in dollars or euros, or through an employer of record (EOR) that employs you in your own country. English is almost always required. Before accepting, understand the taxes and the exchange rate where you live. If you live in Brazil, see the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
           },
         ],
       },
@@ -329,7 +330,7 @@ export const postsEn: BlogPost[] = [
           {
             type: "tip",
             title: "Next step",
-            text: "With your résumé ready, browse the [open remote jobs](/en/vagas) and the [complete guide to finding remote jobs](/en/blog/how-to-find-remote-jobs-in-brazil).",
+            text: "With your résumé ready, browse the [open remote jobs](/en/vagas) and the [complete guide to finding remote jobs](/en/blog/how-to-find-remote-jobs).",
           },
         ],
       },
@@ -337,7 +338,7 @@ export const postsEn: BlogPost[] = [
     faq: [
       {
         q: "Does a résumé for remote jobs need a photo?",
-        a: "No. In Brazil a photo is optional, and for jobs at foreign companies it is common not to include one.",
+        a: "No. In most countries a photo is optional, and for international jobs it is common not to include one.",
       },
       {
         q: "How long should my résumé be?",
@@ -491,7 +492,7 @@ export const postsEn: BlogPost[] = [
           {
             type: "p",
             text:
-              "Before accepting, confirm that the job accepts candidates in Brazil, in which currency and on what date you get paid, and talk to an accountant about taxes. See also [how to find remote jobs](/en/blog/how-to-find-remote-jobs-in-brazil).",
+              "Before accepting, confirm that the job accepts candidates in Brazil, in which currency and on what date you get paid, and talk to an accountant about taxes. See also [how to find remote jobs](/en/blog/how-to-find-remote-jobs).",
           },
         ],
       },
@@ -539,7 +540,7 @@ export const postsEn: BlogPost[] = [
     dateModified: "2026-12-19",
     readingMinutes: 8,
     answer:
-      "To get ready for a remote job, follow six steps: check that the job accepts people living in Brazil, tailor your résumé to the posting, update LinkedIn, gather proof of your work (portfolio or results), test your internet, camera and microphone, and practice your video interview answers. After applying, write down the date and send a polite follow-up if you hear nothing within a week.",
+      "To get ready for a remote job, follow six steps: check that the job accepts people living in your country, tailor your résumé to the posting, update LinkedIn, gather proof of your work (portfolio or results), test your internet, camera and microphone, and practice your video interview answers. After applying, write down the date and send a polite follow-up if you hear nothing within a week.",
     keyPoints: [
       "First, check the accepted location: it is the most common reason remote applications get rejected.",
       "One résumé tailored to each job is worth more than ten generic ones.",
@@ -558,9 +559,9 @@ export const postsEn: BlogPost[] = [
           {
             type: "ul",
             items: [
-              "**Accepted location:** does the job accept people living in Brazil? On [Vagas Remotas](/en/vagas) it shows on every card.",
+              "**Accepted location:** does the job accept people living in your country? On [Vagas Remotas](/en/vagas) it shows on every card, under \"Accepts candidates from\".",
               "**Time zone:** do the working hours fit your routine?",
-              "**Contract type:** CLT, PJ or contractor for a foreign company. See the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
+              "**Contract type:** employee, contractor or employer of record (EOR). If you live in Brazil, see the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
               "**Language:** is the posting in English? Then the interview probably will be too.",
               "**Must-have requirements:** do you meet most of them?",
             ],

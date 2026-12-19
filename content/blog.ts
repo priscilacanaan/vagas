@@ -68,26 +68,26 @@ const postsPt: BlogPost[] = [
   {
     key: "guia",
     slug: blogSlugs.guia.pt,
-    title: "Como encontrar vagas de emprego remoto no Brasil: guia completo",
-    seoTitle: "Vagas de emprego remoto: como encontrar no Brasil (guia)",
+    title: "Como encontrar vagas de emprego remoto em qualquer país: guia completo",
+    seoTitle: "Vagas de emprego remoto em qualquer país: como encontrar (guia)",
     description:
-      "Onde procurar vagas remotas, quais áreas mais contratam, como fugir de golpes e como se candidatar com chance real. Guia passo a passo para quem mora no Brasil.",
+      "Onde procurar vagas remotas, quais áreas mais contratam, como fugir de golpes e como se candidatar com chance real. Guia passo a passo para quem quer trabalhar de qualquer lugar.",
     category: "Guia completo",
     keywords: [
       "vagas de emprego remoto",
       "trabalho remoto",
       "vagas home office",
       "como conseguir emprego remoto",
-      "emprego remoto no Brasil",
+      "vagas remotas internacionais",
     ],
     datePublished: "2026-12-19",
     dateModified: "2026-12-19",
     readingMinutes: 11,
     cornerstone: true,
     answer:
-      "Para encontrar vagas de emprego remoto no Brasil, procure em sites que filtram por modalidade remota, como o [Vagas Remotas](/vagas), no LinkedIn com o filtro \"Remoto\" e nas páginas de carreira das empresas. Escolha uma área em que você já tem experiência, adapte o currículo para cada vaga e confira sempre o local onde a vaga aceita candidatos, porque muitas vagas remotas só contratam quem mora em um país ou estado específico.",
+      "Para encontrar vagas de emprego remoto, procure em sites que filtram por modalidade remota, como o [Vagas Remotas](/vagas), no LinkedIn com o filtro \"Remoto\" e nas páginas de carreira das empresas. Escolha uma área em que você já tem experiência, adapte o currículo para cada vaga e confira sempre o local onde a vaga aceita candidatos, porque muitas vagas remotas só contratam quem mora em um país ou região específica.",
     keyPoints: [
-      "Vaga remota não é vaga \"de qualquer lugar\": leia sempre o local aceito.",
+      "Nem toda vaga remota é \"de qualquer lugar\": leia sempre de onde ela aceita candidatos.",
       "Tecnologia, atendimento, vendas, marketing, finanças e educação são as áreas com mais vagas remotas.",
       "Empresa séria nunca cobra para você participar de um processo seletivo.",
       "Currículo adaptado para cada vaga e com resultados em números aumenta muito as respostas.",
@@ -100,14 +100,15 @@ const postsPt: BlogPost[] = [
           {
             type: "p",
             text:
-              "Vaga de emprego remoto é aquela em que o trabalho é feito fora do escritório da empresa, normalmente de casa, usando computador e internet. Na CLT, o nome oficial é **teletrabalho**. Existem três modelos principais, e o anúncio deve dizer qual é o da vaga:",
+              "Vaga de emprego remoto é aquela em que o trabalho é feito fora do escritório da empresa, normalmente de casa, usando computador e internet. Existem quatro modelos principais, e o anúncio deve dizer qual é o da vaga:",
           },
           {
             type: "ul",
             items: [
               "**100% remoto:** você nunca precisa ir ao escritório. Pode ter encontros presenciais raros, avisados com antecedência.",
               "**Híbrido:** parte da semana em casa e parte no escritório. Exige morar perto da empresa.",
-              "**Remoto com restrição de local:** o trabalho é de casa, mas a empresa só contrata quem mora em um país, estado ou fuso horário específico.",
+              "**Remoto com restrição de local:** o trabalho é de casa, mas a empresa só contrata quem mora em um país, região ou fuso horário específico.",
+              "**Remoto de qualquer lugar (anywhere):** a empresa aceita candidatos de qualquer país, desde que você cumpra o horário e as reuniões combinadas.",
             ],
           },
           {
@@ -169,8 +170,8 @@ const postsPt: BlogPost[] = [
           {
             type: "ol",
             items: [
-              "**Leia o local aceito e o fuso horário.** Se a vaga só aceita quem mora no Canadá, por exemplo, não adianta se candidatar morando no Brasil.",
-              "**Confira o tipo de contrato.** CLT, PJ ou contrato com empresa estrangeira mudam muito o valor líquido. Veja o guia [CLT ou PJ no trabalho remoto](/blog/trabalho-remoto-clt-ou-pj).",
+              "**Leia o local aceito e o fuso horário.** Se a vaga só aceita quem mora no Canadá, por exemplo, não adianta se candidatar morando em outro país.",
+              "**Confira o tipo de contrato.** Empregado, prestador de serviço (contractor) ou contratação por uma empresa intermediária (EOR) mudam muito o valor líquido. Quem mora no Brasil pode ver o guia [CLT ou PJ no trabalho remoto](/blog/trabalho-remoto-clt-ou-pj).",
               "**Adapte o currículo.** Use as mesmas palavras do anúncio para as suas experiências reais. Veja [como montar o currículo para vaga remota](/blog/curriculo-para-vaga-remota).",
               "**Mostre que você trabalha bem sozinho.** Cite projetos que você conduziu com autonomia, prazos cumpridos e ferramentas on-line que usa.",
               "**Candidate-se pelo link oficial.** Abra o anúncio original da empresa e siga as instruções dela.",
@@ -194,7 +195,7 @@ const postsPt: BlogPost[] = [
               "Salário muito acima do mercado para um trabalho simples, como curtir posts ou avaliar produtos.",
               "Contato só por WhatsApp ou Telegram, sem e-mail da empresa e sem entrevista.",
               "Pedem dados bancários, senha ou foto de documento antes de qualquer contrato.",
-              "A empresa não tem site, CNPJ ou perfil profissional que você consiga verificar.",
+              "A empresa não tem site, registro de empresa ou perfil profissional que você consiga verificar.",
             ],
           },
           {
@@ -206,12 +207,12 @@ const postsPt: BlogPost[] = [
       },
       {
         id: "empresas-estrangeiras",
-        heading: "Dá para trabalhar remoto para empresa estrangeira morando no Brasil?",
+        heading: "Dá para trabalhar remoto para uma empresa de outro país?",
         blocks: [
           {
             type: "p",
             text:
-              "Sim, mas apenas quando a vaga aceita candidatos no Brasil ou na América Latina. Nesses casos a contratação costuma ser como prestador de serviço (contractor), com pagamento em dólar ou euro, ou por uma empresa intermediária que contrata você no Brasil. O inglês é quase sempre exigido. Antes de aceitar, entenda os impostos e o câmbio, como explicado no guia [CLT ou PJ no trabalho remoto](/blog/trabalho-remoto-clt-ou-pj).",
+              "Sim, quando a vaga aceita candidatos do país ou da região onde você mora, como \"América Latina\", \"Europa\" ou \"anywhere\". Nesses casos a contratação costuma ser como prestador de serviço (contractor), com pagamento em dólar ou euro, ou por uma empresa intermediária (EOR) que contrata você no seu país. O inglês é quase sempre exigido. Antes de aceitar, entenda os impostos e o câmbio do lugar onde você mora. Para quem mora no Brasil, veja o guia [CLT ou PJ no trabalho remoto](/blog/trabalho-remoto-clt-ou-pj).",
           },
         ],
       },
@@ -243,7 +244,7 @@ const postsPt: BlogPost[] = [
       },
       {
         q: "Vaga remota pode exigir que eu more em uma cidade específica?",
-        a: "Pode. Muitas vagas remotas só aceitam quem mora em um país, estado ou fuso horário. Leia sempre o local aceito antes de se candidatar.",
+        a: "Pode. Muitas vagas remotas só aceitam quem mora em um país, região ou fuso horário. Leia sempre o local aceito antes de se candidatar.",
       },
       {
         q: "Empresa pode cobrar taxa para contratar em vaga remota?",
@@ -399,7 +400,7 @@ const postsPt: BlogPost[] = [
     faq: [
       {
         q: "Currículo para vaga remota precisa de foto?",
-        a: "Não. No Brasil a foto é opcional e, para vagas de empresas estrangeiras, o comum é não colocar.",
+        a: "Não. Na maioria dos países a foto é opcional e, em vagas internacionais, o comum é não colocar.",
       },
       {
         q: "Qual o tamanho ideal do currículo?",
@@ -601,7 +602,7 @@ const postsPt: BlogPost[] = [
     dateModified: "2026-12-19",
     readingMinutes: 8,
     answer:
-      "Para se preparar para uma vaga remota, siga seis etapas: confira se a vaga aceita quem mora no Brasil, adapte o currículo ao anúncio, atualize o LinkedIn, separe provas do seu trabalho (portfólio ou resultados), teste internet, câmera e microfone, e treine as respostas da entrevista por vídeo. Depois de se candidatar, anote a data e faça um acompanhamento educado se não houver resposta em uma semana.",
+      "Para se preparar para uma vaga remota, siga seis etapas: confira se a vaga aceita quem mora no seu país, adapte o currículo ao anúncio, atualize o LinkedIn, separe provas do seu trabalho (portfólio ou resultados), teste internet, câmera e microfone, e treine as respostas da entrevista por vídeo. Depois de se candidatar, anote a data e faça um acompanhamento educado se não houver resposta em uma semana.",
     keyPoints: [
       "Antes de tudo, confira o local aceito: é o motivo mais comum de recusa em vaga remota.",
       "Um currículo adaptado a cada vaga vale mais que dez currículos genéricos.",
@@ -620,7 +621,7 @@ const postsPt: BlogPost[] = [
           {
             type: "ul",
             items: [
-              "**Local aceito:** a vaga aceita quem mora no Brasil? No [Vagas Remotas](/vagas) isso aparece em cada cartão.",
+              "**Local aceito:** a vaga aceita quem mora no seu país? No [Vagas Remotas](/vagas) isso aparece em cada cartão, em \"Aceita candidatos de\".",
               "**Fuso horário:** o horário de trabalho cabe na sua rotina?",
               "**Tipo de contrato:** CLT, PJ ou prestador para empresa estrangeira. Veja o guia [CLT ou PJ no trabalho remoto](/blog/trabalho-remoto-clt-ou-pj).",
               "**Idioma:** o anúncio está em inglês? Então a entrevista provavelmente também vai ser.",
