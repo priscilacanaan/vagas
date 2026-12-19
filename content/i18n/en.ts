@@ -106,6 +106,7 @@ export const en: Messages = {
     here: "Advertise here",
     space: (size) => `${size} space`,
     cardSpace: (size) => `${size} visual ad`,
+    verticalSpace: (size) => `${size} vertical banner`,
   },
   advertise: {
     title: "Advertise on Vagas Remotas",

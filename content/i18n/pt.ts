@@ -105,6 +105,7 @@ export const pt = {
     here: "Anuncie aqui",
     space: (size: string) => `Espaço de ${size}`,
     cardSpace: (size: string) => `Anúncio visual de ${size}`,
+    verticalSpace: (size: string) => `Banner vertical de ${size}`,
   },
   advertise: {
     title: "Anuncie no Vagas Remotas",

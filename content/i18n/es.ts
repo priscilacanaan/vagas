@@ -106,6 +106,7 @@ export const es: Messages = {
     here: "Anúnciate aquí",
     space: (size) => `Espacio de ${size}`,
     cardSpace: (size) => `Anuncio visual de ${size}`,
+    verticalSpace: (size) => `Banner vertical de ${size}`,
   },
   advertise: {
     title: "Anúnciate en Vagas Remotas",
