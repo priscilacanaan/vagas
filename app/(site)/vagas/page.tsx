@@ -92,9 +92,9 @@ export default function JobsPage() {
           {withCardAds(list).map((cell, i, cells) => (
             <Fragment key={cell.kind === "vaga" ? cell.job.id : `anuncio-${cell.index}`}>
               {cell.kind === "vaga" ? <JobCard job={cell.job} /> : <AdSlot position="cartao" index={cell.index} />}
-              {/* banner largo a cada 3 cartões; com menos de 3, um no fim */}
-              {(i % 3 === 2 || (cells.length < 3 && i === cells.length - 1)) && (
-                <div className="py-2 sm:col-span-2 lg:col-span-3"><AdSlot position="lista" index={Math.floor(i / 3)} /></div>
+              {/* banner largo a cada 2 linhas (6 cartões); com menos de 6, um no fim */}
+              {(i % 6 === 5 || (cells.length < 6 && i === cells.length - 1)) && (
+                <div className="py-2 sm:col-span-2 lg:col-span-3"><AdSlot position="lista" index={Math.floor(i / 6)} /></div>
               )}
             </Fragment>
           ))}
