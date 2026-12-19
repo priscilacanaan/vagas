@@ -80,6 +80,7 @@ export const es: Messages = {
     requirements: "Requisitos",
     benefits: "Beneficios",
     similar: "Ofertas similares",
+    recent: "Vistas recientemente",
     salaryOpen: "A convenir",
     applyOriginal: "Postularse en el anuncio original",
     applyOriginalText: "La postulación se hace en el sitio de la empresa o en el anuncio original.",
