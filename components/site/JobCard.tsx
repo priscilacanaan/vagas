@@ -4,7 +4,7 @@ import { Globe2, Heart } from "lucide-react";
 import type { Job } from "@/content/data";
 import { useLocale } from "@/components/site/LocaleProvider";
 import { countJobClick } from "@/lib/jobClicks";
-import { formatSalary, jobTarget, markViewed, useFavorites } from "@/lib/stores";
+import { jobSalary, jobTarget, markViewed, useFavorites } from "@/lib/stores";
 
 /** Valores que só dizem que a informação falta: não viram etiqueta no cartão. */
 const unknown = new Set(["A confirmar", "Não informado"]);
@@ -14,7 +14,7 @@ export function JobCard({ job }: { job: Job }) {
   const saved = favorites.includes(job.id);
   const { t, href, value, place, locale } = useLocale();
   const target = jobTarget(job, href("/vaga"));
-  const tags = [job.mode, job.contract, job.level].filter((v, i, all) => v && !unknown.has(v) && all.indexOf(v) === i);
+  const tags = [job.mode, job.schedule, job.contract, job.level].filter((v, i, all): v is string => !!v && !unknown.has(v) && all.indexOf(v) === i);
   return (
     <article className="relative flex flex-col rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft card-hover">
       <button
@@ -26,7 +26,10 @@ export function JobCard({ job }: { job: Job }) {
       >
         <Heart className={`size-5 ${saved ? "fill-current" : ""}`} />
       </button>
-      <p className="pr-10 text-xs font-medium text-ink-500">{value(job.area)}</p>
+      <p className="pr-10 text-xs font-medium text-ink-500">
+        {value(job.area)}
+        {job.urgent && <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 font-semibold text-brand-600">{t.job.urgent}</span>}
+      </p>
       <h3 className="font-display mt-1 pr-10 text-xl leading-snug text-ink-900">
         <a
           href={target.href}
@@ -55,7 +58,7 @@ export function JobCard({ job }: { job: Job }) {
           ))}
         </div>
       )}
-      <p className={`mt-auto pt-4 text-sm ${job.salary ? "font-semibold text-ink-900" : "text-ink-500"}`}>{formatSalary(job.salary, locale)}</p>
+      <p className={`mt-auto pt-4 text-sm ${job.salary ? "font-semibold text-ink-900" : "text-ink-500"}`}>{jobSalary(job, locale)}</p>
     </article>
   );
 }

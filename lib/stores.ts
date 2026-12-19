@@ -4,12 +4,14 @@
 import { useCallback } from "react";
 import { demoUsers, type AdminUser } from "@/content/admin";
 import { seedJobs, type Job } from "@/content/data";
+import { companyJobs } from "@/content/empresa";
 import { intlLocale, type Locale } from "@/lib/i18n";
 import { withUtm } from "@/lib/jobClicks";
 import { createLocalStore } from "@/lib/localStore";
 import { receiveNewJob } from "@/lib/pipeline";
 
-export const jobsStore = createLocalStore<Job[]>("vb-vagas-v3", seedJobs);
+// v4: entram as vagas da empresa (content/empresa.ts) antes das vagas iniciais.
+export const jobsStore = createLocalStore<Job[]>("vb-vagas-v4", [...companyJobs, ...seedJobs]);
 export const teamStore = createLocalStore<AdminUser[]>("vb-equipe-v1", demoUsers);
 
 export function useJobs() {
@@ -142,3 +144,7 @@ const salaryOpen: Record<Locale, string> = { pt: "A combinar", en: "Negotiable",
 /** Salário mensal em reais, no formato do idioma da página. */
 export const formatSalary = (v: number, locale: Locale = "pt") =>
   v ? v.toLocaleString(intlLocale[locale], { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) : salaryOpen[locale];
+
+/** Salário da vaga: valor único ou faixa ("R$ 1.200 - R$ 1.800"). */
+export const jobSalary = (j: Pick<Job, "salary" | "salaryMax">, locale: Locale = "pt") =>
+  j.salary && j.salaryMax && j.salaryMax > j.salary ? `${formatSalary(j.salary, locale)} - ${formatSalary(j.salaryMax, locale)}` : formatSalary(j.salary, locale);

@@ -5,7 +5,7 @@ import { AdminShell, Dialog, PageTitle, card, field, ghost, primary } from "@/co
 import { can } from "@/content/admin";
 import { areas, contracts, jobStatusLabels, levels, modes, type Job, type JobStatus } from "@/content/data";
 import { clicksLabel, useJobClicks } from "@/lib/jobClicks";
-import { ARCHIVE_AFTER_DAYS, formatSalary, isArchived, isPublic, jobHasPage, jobSiteApply, nextJobCode, useJobs, type Session } from "@/lib/stores";
+import { ARCHIVE_AFTER_DAYS, isArchived, isPublic, jobHasPage, jobSalary, jobSiteApply, nextJobCode, useJobs, type Session } from "@/lib/stores";
 
 const formatStamp = (t: number) =>
   new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
@@ -56,7 +56,7 @@ function Board({ session }: { session: Session }) {
                 )}
               </p>
               <p className="text-sm text-ink-700">
-                {formatSalary(j.salary)} · {jobHasPage(j) ? `Card abre a página da vaga · candidatura ${jobSiteApply(j) ? "pelo site" : "pelo link"}` : j.link ? "Card abre o anúncio original" : "Sem página e sem link"}
+                {jobSalary(j)} · {jobHasPage(j) ? `Card abre a página da vaga · candidatura ${jobSiteApply(j) ? "pelo site" : "pelo link"}` : j.link ? "Card abre o anúncio original" : "Sem página e sem link"}
               </p>
               <p className="text-xs text-ink-500">{clicksLabel(clicksOf(j.id))}</p>
             </div>
@@ -102,6 +102,7 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
   // Vaga nova cadastrada à mão: com página própria por padrão.
   const [hasPage, setHasPage] = useState(job ? jobHasPage(job) : true);
   const [siteApply, setSiteApply] = useState(job ? jobSiteApply(job) : true);
+  const [urgent, setUrgent] = useState(job?.urgent ?? false);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -112,6 +113,9 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
     if (!hasPage && !link) return setError("Sem página da vaga, informe o link de destino para o card abrir.");
     if (hasPage && !siteApply && !link) return setError("Sem recrutamento pelo site, informe o link do LinkedIn, ATS ou site da empresa.");
     if (hasPage && !(d.description ?? "").trim()) return setError("Com página da vaga, escreva a descrição que vai aparecer nela.");
+    const salary = Math.max(0, Number(d.salary) || 0);
+    const salaryMax = Math.max(0, Number(d.salaryMax) || 0);
+    if (salaryMax && salaryMax <= salary) return setError("O fim da faixa salarial precisa ser maior que o salário inicial.");
     const lines = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
     onSave({
       id: job?.id ?? `v${Date.now()}`,
@@ -123,7 +127,8 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
       recruiterEmail: job?.recruiterEmail,
       title: d.title.trim(), company: d.company.trim(), area: d.area, level: d.level, mode: d.mode, contract: d.contract,
       location: (d.location ?? "").trim() || undefined,
-      salary: Math.max(0, Number(d.salary) || 0), description: (d.description ?? "").trim(), link: link || undefined, hasPage, siteApply: hasPage ? siteApply : false,
+      salary, salaryMax: salaryMax || undefined, schedule: (d.schedule ?? "").trim() || undefined, urgent: urgent || undefined,
+      description: (d.description ?? "").trim(), link: link || undefined, hasPage, siteApply: hasPage ? siteApply : false,
       requirements: lines(d.requirements), benefits: lines(d.benefits),
     });
   }
@@ -169,7 +174,10 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
         {select("level", "Nível", levels, job?.level)}
         {select("mode", "Modalidade", modes, job?.mode)}
         {select("contract", "Contrato", contracts, job?.contract)}
-        {text("salary", "Salário mensal (0 = a combinar)", job?.salary ?? 0, "number")}
+        {text("salary", "Salário mensal (0 = a combinar; com faixa, o valor inicial)", job?.salary ?? 0, "number")}
+        {text("salaryMax", "Fim da faixa salarial (opcional)", job?.salaryMax, "number")}
+        {text("schedule", "Jornada (opcional, ex.: Meio período · 4h por dia)", job?.schedule)}
+        <Toggle label="Contratação urgente" on={urgent} onChange={setUrgent} hint={urgent ? "Sim: a vaga mostra a etiqueta “Contratação urgente”." : "Não: sem etiqueta de urgência."} />
         {area("description", hasPage ? "Descrição (aparece na página da vaga)" : "Descrição (opcional)", job?.description)}
         {area("requirements", "Requisitos (um por linha)", job?.requirements.join("\n"))}
         {area("benefits", "Benefícios (um por linha)", job?.benefits.join("\n"))}

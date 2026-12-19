@@ -10,7 +10,7 @@ import { clicksLabel, useJobClicks, type JobClicks } from "@/lib/jobClicks";
 import { isManualJob, stageLabel, stageOf, stages, statusForStage, usePipeline, type Stage } from "@/lib/pipeline";
 import { getRecruiterSession, recruiterSignOut } from "@/lib/recrutador";
 import { EXPIRING_DAYS, daysLeft, isExpiring, leftLabel, percent } from "@/lib/relatorios";
-import { formatSalary, isArchived, isPublic, useJobs, type Session } from "@/lib/stores";
+import { isArchived, jobSalary, isPublic, useJobs, type Session } from "@/lib/stores";
 
 const formatStamp = (t: number) =>
   new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
@@ -163,7 +163,7 @@ function JobCard({ job, stage, index, entry, clicks, onMove }: {
     >
       <p className="text-xs text-ink-500">{job.code} · {job.company}</p>
       <p className="font-display text-base leading-snug text-ink-900">{job.title}</p>
-      <p className="mt-1 text-xs text-ink-700">{[job.location, job.mode, formatSalary(job.salary)].filter(Boolean).join(" · ")}</p>
+      <p className="mt-1 text-xs text-ink-700">{[job.location, job.mode, jobSalary(job)].filter(Boolean).join(" · ")}</p>
       {stage === "publicada" && isArchived(job) && (
         <p className="mt-2 rounded bg-danger/10 px-2 py-1 text-xs text-danger">Mais de 30 dias: saiu do site e está no arquivo do superadmin.</p>
       )}

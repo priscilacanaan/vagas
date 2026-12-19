@@ -67,6 +67,7 @@ export const en: Messages = {
   },
   job: {
     acceptsFrom: "Accepts candidates from",
+    urgent: "Urgent hiring",
     closed: "This job is no longer open.",
     loading: "Loading job…",
     seeOpen: "See open jobs",

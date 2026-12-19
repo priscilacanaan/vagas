@@ -66,6 +66,7 @@ export const pt = {
   },
   job: {
     acceptsFrom: "Aceita candidatos de",
+    urgent: "Contratação urgente",
     closed: "Esta vaga não está mais aberta.",
     loading: "Carregando vaga…",
     seeOpen: "Ver vagas abertas",

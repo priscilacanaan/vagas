@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AdminShell, PageTitle, card, field, ghost, primary } from "@/components/admin/AdminShell";
-import { ARCHIVE_AFTER_DAYS, daysLive, formatSalary, isArchived, liveSince, useJobs } from "@/lib/stores";
+import { ARCHIVE_AFTER_DAYS, daysLive, jobSalary, isArchived, liveSince, useJobs } from "@/lib/stores";
 
 const formatDate = (t: number) => new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "America/Sao_Paulo" });
 
@@ -36,7 +36,7 @@ function ArchiveList() {
                   {j.republishedAt ? ` · republicada em ${formatDate(j.republishedAt)}` : ""} · {daysLive(j)} dias
                 </p>
                 <p className="font-display text-lg text-ink-900">{j.title}</p>
-                <p className="text-sm text-ink-700">{formatSalary(j.salary)}</p>
+                <p className="text-sm text-ink-700">{jobSalary(j)}</p>
                 {j.link && <a href={j.link} target="_blank" rel="noopener noreferrer" className="text-sm text-brand-600 underline">Conferir anúncio original</a>}
               </div>
               <button type="button" onClick={() => upsert({ ...j, republishedAt: Date.now() })} className={primary}>Republicar</button>

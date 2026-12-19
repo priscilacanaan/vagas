@@ -8,7 +8,7 @@ import { useLocale } from "@/components/site/LocaleProvider";
 import type { Job } from "@/content/data";
 import { addApplication } from "@/lib/crm";
 import { countJobClick, withUtm } from "@/lib/jobClicks";
-import { formatSalary, isPublic, jobHasPage, jobSiteApply, markViewed, similarJobs, useFavorites, useJobs, useRecentIds } from "@/lib/stores";
+import { isPublic, jobSalary, jobHasPage, jobSiteApply, markViewed, similarJobs, useFavorites, useJobs, useRecentIds } from "@/lib/stores";
 
 export function JobView() {
   const { t, href, value, place, locale } = useLocale();
@@ -51,12 +51,15 @@ export function JobView() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="grid gap-8 lg:grid-cols-[1fr_24rem]">
         <article>
-          <p className="text-xs font-medium text-ink-500">{value(job.area)} <span className="ml-2 text-ink-500/70">{job.code}</span></p>
+          <p className="text-xs font-medium text-ink-500">
+            {value(job.area)} <span className="ml-2 text-ink-500/70">{job.code}</span>
+            {job.urgent && <span className="ml-2 rounded-full bg-brand-50 px-2 py-0.5 font-semibold text-brand-600">{t.job.urgent}</span>}
+          </p>
           <h1 className="font-display mt-2 text-4xl text-ink-900">{job.title}</h1>
           <p className="mt-2 text-ink-700">{job.company} · {value(job.mode)}{job.location ? ` · ${place(job.location)}` : ""}</p>
-          <p className="mt-4 text-2xl font-semibold text-brand-600">{formatSalary(job.salary, locale)}</p>
+          <p className="mt-4 text-2xl font-semibold text-brand-600">{jobSalary(job, locale)}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {[job.mode, job.contract, job.level].map((v, i) => <span key={i} className="rounded-full bg-sand-100 px-3 py-1 text-sm text-ink-700">{value(v)}</span>)}
+            {[job.mode, job.schedule, job.contract, job.level].filter((v): v is string => !!v).map((v, i) => <span key={i} className="rounded-full bg-sand-100 px-3 py-1 text-sm text-ink-700">{value(v)}</span>)}
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <button type="button" onClick={() => toggle(job.id)} aria-pressed={favorites.includes(job.id)} className="inline-flex h-10 items-center gap-2 rounded-full border border-sand-200 px-4 text-sm">
