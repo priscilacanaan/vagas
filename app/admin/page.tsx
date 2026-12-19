@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AdminShell, Dialog, PageTitle, card, field, ghost, primary } from "@/components/admin/AdminShell";
 import { can } from "@/content/admin";
 import { areas, contracts, jobStatusLabels, levels, modes, type Job, type JobStatus } from "@/content/data";
-import { formatSalary, nextJobCode, useJobs, useTeam, type Session } from "@/lib/stores";
+import { ARCHIVE_AFTER_DAYS, formatSalary, isArchived, nextJobCode, useJobs, useTeam, type Session } from "@/lib/stores";
 
 const formatStamp = (t: number) =>
   new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
@@ -18,13 +18,20 @@ function Board({ session }: { session: Session }) {
   const [editing, setEditing] = useState<Job | "nova" | null>(null);
   const [search, setSearch] = useState("");
   const editable = can(session.role, "vagas.editar");
-  const list = jobs.filter((j) => `${j.title} ${j.code} ${j.company}`.toLowerCase().includes(search.toLowerCase()));
+  const archived = jobs.filter((j) => isArchived(j)).length;
+  const list = jobs.filter((j) => !isArchived(j) && `${j.title} ${j.code} ${j.company}`.toLowerCase().includes(search.toLowerCase()));
 
   return (
     <>
       <PageTitle title="Vagas" text="Cadastre, destaque e acompanhe as vagas publicadas no site.">
         {editable && <button type="button" onClick={() => setEditing("nova")} className={primary}>Nova vaga</button>}
       </PageTitle>
+      {archived > 0 && (
+        <p className="mt-4 text-sm text-ink-700">
+          {archived} vaga(s) com mais de {ARCHIVE_AFTER_DAYS} dias saíram do site e estão no arquivo
+          {can(session.role, "vagas.arquivo") ? <> · <a href="/admin/arquivo" className="font-semibold text-brand-600 underline">Analisar no arquivo</a></> : ", aguardando análise do superadmin"}.
+        </p>
+      )}
       <input aria-label="Buscar vaga" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por cargo, código ou empresa" className={`${field} mt-6 max-w-md`} />
       <ul className="mt-5 space-y-3">
         {list.map((j) => (

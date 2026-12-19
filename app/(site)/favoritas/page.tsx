@@ -1,12 +1,12 @@
 "use client";
 
 import { JobCard } from "@/components/site/JobCard";
-import { useFavorites, useJobs } from "@/lib/stores";
+import { useFavorites, useJobs, isPublic } from "@/lib/stores";
 
 export default function FavoritesPage() {
   const { jobs } = useJobs();
   const { favorites } = useFavorites();
-  const list = jobs.filter((j) => favorites.includes(j.id) && j.status === "aberta");
+  const list = jobs.filter((j) => favorites.includes(j.id) && isPublic(j));
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="font-display text-3xl text-ink-900">Vagas salvas</h1>
