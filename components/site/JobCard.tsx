@@ -12,7 +12,7 @@ export function JobCard({ job }: { job: Job }) {
   const { t, href, value, place, locale } = useLocale();
   const target = jobTarget(job, href("/vaga"));
   return (
-    <article className="relative flex flex-col rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft transition hover:shadow-lift">
+    <article className="relative flex flex-col rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft card-hover">
       <button
         type="button"
         onClick={() => toggle(job.id)}

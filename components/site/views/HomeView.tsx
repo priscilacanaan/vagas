@@ -26,7 +26,7 @@ export function HomeView() {
             {t.home.heroCta} <ArrowRight className="size-4" />
           </a>
           <p className="mt-6 text-sm text-white/60">{t.home.openCount(open.length)}</p>
-          <form action={href("/vagas")} className="mt-8 grid gap-2 rounded-[1.5rem] bg-paper-raised p-3 text-left md:grid-cols-[1fr_12rem_12rem_auto]">
+          <form action={href("/vagas")} className="mt-8 grid gap-2 rounded-[1.5rem] bg-paper-raised p-3 text-left shadow-lift md:grid-cols-[1fr_12rem_12rem_auto]">
             <label className="sr-only" htmlFor="q">{t.home.searchPlaceholder}</label>
             <input id="q" name="q" placeholder={t.home.searchPlaceholder} className="h-12 rounded-full border border-sand-200 px-4 text-ink-900" />
             <label className="sr-only" htmlFor="area">{t.home.area}</label>

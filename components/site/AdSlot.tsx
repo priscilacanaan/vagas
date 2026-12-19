@@ -86,7 +86,7 @@ function CardAd({ house, adsense, size }: { house?: HouseAd; adsense?: { client:
           target="_blank"
           rel="sponsored noopener noreferrer"
           onClick={() => countClick(house.id)}
-          className={`${box} bg-brand-50 shadow-soft transition hover:shadow-lift`}
+          className={`${box} bg-brand-50 shadow-soft card-hover`}
         >
           {label}
           {house.image ? (
@@ -120,7 +120,7 @@ function VerticalAd({ house, adsense, size }: { house?: HouseAd; adsense?: { cli
     <aside aria-label={t.ads.label} className="mx-auto w-full max-w-[300px]">
       <p className="mb-1 text-center text-[10px] uppercase tracking-[0.2em] text-ink-500">{t.ads.label}</p>
       {house ? (
-        <a href={house.link} target="_blank" rel="sponsored noopener noreferrer" onClick={() => countClick(house.id)} className={`${box} bg-brand-50 shadow-soft transition hover:shadow-lift`}>
+        <a href={house.link} target="_blank" rel="sponsored noopener noreferrer" onClick={() => countClick(house.id)} className={`${box} bg-brand-50 shadow-soft card-hover`}>
           {house.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={house.image} alt={`${house.advertiser}: ${house.text}`} className="size-full object-cover" />

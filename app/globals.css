@@ -44,8 +44,10 @@
   /* Raios e sombras */
   --radius-card: 1.25rem;
   --radius-control: 0.75rem;
-  --shadow-soft: 0 1px 2px rgb(28 27 25 / 0.06), 0 8px 24px -12px rgb(28 27 25 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(28 27 25 / 0.06), 0 24px 48px -20px rgb(28 27 25 / 0.28);
+  /* soft: contorno de 1px quase invisível + sombra curta + sombra difusa (cards em repouso)
+     lift: mesma família, mais alta (hover e elementos flutuantes) */
+  --shadow-soft: 0 0 0 1px rgb(28 27 25 / 0.04), 0 1px 3px rgb(28 27 25 / 0.07), 0 10px 28px -12px rgb(28 27 25 / 0.22);
+  --shadow-lift: 0 0 0 1px rgb(28 27 25 / 0.05), 0 4px 10px rgb(28 27 25 / 0.07), 0 24px 48px -18px rgb(28 27 25 / 0.32);
 
   /* Movimento */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -124,6 +126,19 @@
 }
 .leaflet-container {
   font-family: var(--font-sans);
+}
+
+/* Card clicável: sobe 2px e ganha a sombra "lift" ao passar o mouse ou focar pelo teclado */
+@utility card-hover {
+  transition:
+    box-shadow 250ms var(--ease-out-soft),
+    transform 250ms var(--ease-out-soft);
+  &:hover,
+  &:focus-visible,
+  &:has(:focus-visible) {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+  }
 }
 
 @keyframes fade-in {
