@@ -6,6 +6,7 @@ import { demoUsers, type AdminUser } from "@/content/admin";
 import { seedJobs, type Job } from "@/content/data";
 import { intlLocale, type Locale } from "@/lib/i18n";
 import { createLocalStore } from "@/lib/localStore";
+import { receiveNewJob } from "@/lib/pipeline";
 
 export const jobsStore = createLocalStore<Job[]>("vb-vagas-v3", seedJobs);
 export const teamStore = createLocalStore<AdminUser[]>("vb-equipe-v1", demoUsers);
@@ -15,7 +16,8 @@ export function useJobs() {
   const upsert = useCallback(
     (job: Job) => {
       const list = jobsStore.read();
-      save(list.some((j) => j.id === job.id) ? list.map((j) => (j.id === job.id ? job : j)) : [job, ...list]);
+      // Vaga nova cadastrada à mão vai para o kanban do recrutador (etapa "Nova") antes de ir ao site.
+      save(list.some((j) => j.id === job.id) ? list.map((j) => (j.id === job.id ? job : j)) : [receiveNewJob(job), ...list]);
     },
     [save],
   );

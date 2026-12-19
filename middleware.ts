@@ -17,6 +17,6 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  // Fora: painel, arquivos do Next e qualquer caminho com extensão (sitemap.xml, robots.txt, llms.txt, imagens).
-  matcher: ["/((?!admin|_next|api|.*\\..*).*)"],
+  // Fora: painel, área do recrutador, arquivos do Next e qualquer caminho com extensão (sitemap.xml, robots.txt, llms.txt, imagens).
+  matcher: ["/((?!admin|recrutador|_next|api|.*\\..*).*)"],
 };
