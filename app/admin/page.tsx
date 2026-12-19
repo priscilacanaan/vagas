@@ -5,7 +5,7 @@ import { AdminShell, Dialog, PageTitle, card, field, ghost, primary } from "@/co
 import { can } from "@/content/admin";
 import { areas, contracts, jobStatusLabels, levels, modes, type Job, type JobStatus } from "@/content/data";
 import { clicksLabel, useJobClicks } from "@/lib/jobClicks";
-import { ARCHIVE_AFTER_DAYS, formatSalary, isArchived, jobHasPage, jobSiteApply, nextJobCode, useJobs, type Session } from "@/lib/stores";
+import { ARCHIVE_AFTER_DAYS, formatSalary, isArchived, isPublic, jobHasPage, jobSiteApply, nextJobCode, useJobs, type Session } from "@/lib/stores";
 
 const formatStamp = (t: number) =>
   new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
@@ -45,7 +45,16 @@ function Board({ session }: { session: Session }) {
           <li key={j.id} className={`${card} flex flex-wrap items-center gap-3`}>
             <div className="min-w-0 flex-1">
               <p className="text-xs text-ink-500">{j.code} · {j.company} · incluída em {formatStamp(j.createdAt)}</p>
-              <p className="font-display text-lg text-ink-900">{j.title}</p>
+              <p className="font-display text-lg text-ink-900">
+                {jobHasPage(j) && isPublic(j) ? (
+                  <a href={`/vaga?id=${j.id}`} target="_blank" rel="noopener noreferrer" title="Abrir a página da vaga em nova aba" className="underline decoration-sand-200 underline-offset-4 hover:text-brand-600 hover:decoration-brand-600">
+                    {j.title}
+                    <span className="sr-only"> (abre a página da vaga em nova aba)</span>
+                  </a>
+                ) : (
+                  j.title
+                )}
+              </p>
               <p className="text-sm text-ink-700">
                 {formatSalary(j.salary)} · {jobHasPage(j) ? `Card abre a página da vaga · candidatura ${jobSiteApply(j) ? "pelo site" : "pelo link"}` : j.link ? "Card abre o anúncio original" : "Sem página e sem link"}
               </p>
