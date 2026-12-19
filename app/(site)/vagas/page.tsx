@@ -4,7 +4,7 @@ import { Fragment, useEffect, useState } from "react";
 import { AdSlot } from "@/components/site/AdSlot";
 import { JobCard } from "@/components/site/JobCard";
 import { areas, contracts, levels, modes, type Job } from "@/content/data";
-import { useJobs } from "@/lib/stores";
+import { useJobs, isPublic } from "@/lib/stores";
 
 const fields = [
   { key: "area", label: "Área", options: areas },
@@ -40,7 +40,7 @@ export default function JobsPage() {
 
   const q = plain(filters.q ?? "");
   const list = jobs
-    .filter((j) => j.status === "aberta")
+    .filter((j) => isPublic(j))
     .filter((j) => !q || plain(`${j.title} ${j.company} ${j.area}`).includes(q))
     .filter(
       (j) =>

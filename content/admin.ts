@@ -9,6 +9,7 @@ export type AdminUser = { id: string; name: string; email: string; password: str
 export type Permission =
   | "vagas.editar"
   | "vagas.excluir"
+  | "vagas.arquivo"
   | "candidatos.distribuir"
   | "candidatos.arquivados"
   | "metas.ver"
@@ -21,6 +22,7 @@ export type Permission =
 export const permissionInfo: { key: Permission; label: string }[] = [
   { key: "vagas.editar", label: "Cadastrar e editar vagas" },
   { key: "vagas.excluir", label: "Excluir vagas" },
+  { key: "vagas.arquivo", label: "Analisar o arquivo de vagas (mais de 30 dias)" },
   { key: "candidatos.distribuir", label: "Ver todos os candidatos e distribuir entre recrutadores" },
   { key: "candidatos.arquivados", label: "Ver e reativar candidatos arquivados" },
   { key: "metas.ver", label: "Ver metas e ranking da equipe" },
@@ -40,7 +42,7 @@ export const defaultRolePermissions: Record<Role, Permission[]> = {
 };
 
 /** Só o superadmin tem estas: perfis personalizados nunca as recebem. */
-export const superadminOnly: Permission[] = ["equipe", "permissoes"];
+export const superadminOnly: Permission[] = ["equipe", "permissoes", "vagas.arquivo"];
 export const PERMISSIONS_KEY = "vb-permissoes-v1";
 
 function readCustom(): Partial<Record<Role, Permission[]>> {

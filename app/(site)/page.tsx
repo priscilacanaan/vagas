@@ -5,11 +5,11 @@ import { Search } from "lucide-react";
 import { AdSlot } from "@/components/site/AdSlot";
 import { JobCard } from "@/components/site/JobCard";
 import { areas } from "@/content/data";
-import { useJobs } from "@/lib/stores";
+import { useJobs, isPublic } from "@/lib/stores";
 
 export default function Home() {
   const { jobs } = useJobs();
-  const open = jobs.filter((j) => j.status === "aberta");
+  const open = jobs.filter((j) => isPublic(j));
   const featured = open.filter((j) => j.highlight).slice(0, 6);
 
   return (

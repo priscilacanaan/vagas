@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { BarChart3, Bell, Briefcase, ChevronLeft, ChevronRight, ExternalLink, KeyRound, LogOut, Megaphone, Target, UserCheck, Users } from "lucide-react";
+import { Archive, BarChart3, Bell, Briefcase, ChevronLeft, ChevronRight, ExternalLink, KeyRound, LogOut, Megaphone, Target, UserCheck, Users } from "lucide-react";
 import { can, type Permission } from "@/content/admin";
 import { site } from "@/content/data";
 import { getSession, signOut, useNotices, type Session } from "@/lib/stores";
 
-type NavKey = "vagas" | "candidatos" | "metas" | "relatorios" | "publicidade" | "equipe" | "permissoes";
+type NavKey = "vagas" | "arquivo" | "candidatos" | "metas" | "relatorios" | "publicidade" | "equipe" | "permissoes";
 
 const nav: { key: NavKey; href: string; label: string; icon: typeof Bell; needs?: Permission }[] = [
   { key: "vagas", href: "/admin", label: "Vagas", icon: Briefcase },
+  { key: "arquivo", href: "/admin/arquivo", label: "Arquivo", icon: Archive, needs: "vagas.arquivo" },
   { key: "relatorios", href: "/admin/relatorios", label: "Relatórios", icon: BarChart3, needs: "relatorios" },
   { key: "publicidade", href: "/admin/publicidade", label: "Publicidade", icon: Megaphone, needs: "publicidade" },
   { key: "equipe", href: "/admin/equipe", label: "Equipe", icon: Users, needs: "equipe" },

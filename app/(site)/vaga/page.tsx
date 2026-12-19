@@ -6,7 +6,7 @@ import { AdSlot } from "@/components/site/AdSlot";
 import { JobCard } from "@/components/site/JobCard";
 import type { Job } from "@/content/data";
 import { addApplication } from "@/lib/crm";
-import { formatSalary, useFavorites, useJobs } from "@/lib/stores";
+import { formatSalary, useFavorites, useJobs, isPublic } from "@/lib/stores";
 
 export default function JobPage() {
   const { jobs, ready } = useJobs();
@@ -15,7 +15,7 @@ export default function JobPage() {
   useEffect(() => setId(new URLSearchParams(window.location.search).get("id") ?? ""), []);
   const job = jobs.find((j) => j.id === id);
 
-  if (!job || job.status !== "aberta") {
+  if (!job || !isPublic(job)) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <p className="text-ink-700">{ready && id ? "Esta vaga não está mais aberta." : "Carregando vaga…"}</p>
@@ -23,7 +23,7 @@ export default function JobPage() {
       </div>
     );
   }
-  const similar = jobs.filter((j) => j.id !== job.id && j.status === "aberta" && j.area === job.area).slice(0, 3);
+  const similar = jobs.filter((j) => j.id !== job.id && isPublic(j) && j.area === job.area).slice(0, 3);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
