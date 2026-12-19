@@ -75,7 +75,7 @@ export const pt = {
     saveAria: (title: string) => `Salvar ${title}`,
     unsaveAria: (title: string) => `Remover ${title} das salvas`,
     shareWhatsApp: "Compartilhar no WhatsApp",
-    shareText: (title: string, company: string) => `Vaga: ${title} na ${company}`,
+    shareText: (title: string, code: string, link: string) => `Vi a vaga no Vagas Remotas Online: ${title} (${code}) — ${link}`,
     about: "Sobre a vaga",
     requirements: "Requisitos",
     benefits: "Benefícios",
