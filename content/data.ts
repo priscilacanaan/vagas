@@ -39,8 +39,14 @@ export type Job = {
   /** Onde a vaga aceita candidatos (país, província ou cidade). */
   location?: string;
   contract: string;
-  /** Salário mensal em reais. 0 = a combinar. */
+  /** Salário mensal em reais. 0 = a combinar. Com faixa salarial, é o valor inicial. */
   salary: number;
+  /** Fim da faixa salarial (ex.: R$ 1.200 - R$ 1.800). Sem valor = salário único. */
+  salaryMax?: number;
+  /** Jornada, quando informada (ex.: "Meio período · 4h por dia"). */
+  schedule?: string;
+  /** Marcada como "Contratação urgente". */
+  urgent?: boolean;
   description: string;
   /** Link do anúncio original (onde a pessoa se candidata). */
   link?: string;

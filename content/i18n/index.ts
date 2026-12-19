@@ -35,6 +35,7 @@ const valueLabels: Record<Exclude<Locale, "pt">, Record<string, string>> = {
     "Jovem Aprendiz": "Apprentice",
     Temporário: "Temporary",
     "Tempo integral": "Full-time",
+    "Meio período · 4h por dia": "Part-time · 4 hours a day",
   },
   es: {
     Atendimento: "Atención al cliente",
@@ -56,6 +57,7 @@ const valueLabels: Record<Exclude<Locale, "pt">, Record<string, string>> = {
     "Jovem Aprendiz": "Aprendiz",
     Temporário: "Temporal",
     "Tempo integral": "Tiempo completo",
+    "Meio período · 4h por dia": "Medio tiempo · 4 h al día",
   },
 };
 
