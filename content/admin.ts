@@ -27,7 +27,7 @@ export const permissionInfo: { key: Permission; label: string }[] = [
   { key: "candidatos.arquivados", label: "Ver e reativar candidatos arquivados" },
   { key: "metas.ver", label: "Ver metas e ranking da equipe" },
   { key: "metas.editar", label: "Definir metas da equipe" },
-  { key: "relatorios", label: "Ver relatórios mensais" },
+  { key: "relatorios", label: "Ver relatórios (vagas, prazos, cliques e candidaturas)" },
   { key: "publicidade", label: "Gerir publicidade (banners e AdSense)" },
   { key: "equipe", label: "Gerir equipe (usuários)" },
   { key: "permissoes", label: "Definir permissões" },
