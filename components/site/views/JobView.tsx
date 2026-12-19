@@ -7,7 +7,7 @@ import { JobCard } from "@/components/site/JobCard";
 import { useLocale } from "@/components/site/LocaleProvider";
 import type { Job } from "@/content/data";
 import { addApplication } from "@/lib/crm";
-import { formatSalary, useFavorites, useJobs, isPublic } from "@/lib/stores";
+import { formatSalary, isPublic, jobHasPage, jobSiteApply, useFavorites, useJobs } from "@/lib/stores";
 
 export function JobView() {
   const { t, href, value, place, locale } = useLocale();
@@ -22,6 +22,16 @@ export function JobView() {
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <p className="text-ink-700">{ready && id ? t.job.closed : t.job.loading}</p>
         <a href={href("/vagas")} className="mt-4 inline-block text-brand-600 underline">{t.job.seeOpen}</a>
+      </div>
+    );
+  }
+  // Vaga sem página própria: leva direto ao anúncio original.
+  if (!jobHasPage(job) && job.link) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-24 text-center">
+        <h1 className="font-display text-3xl text-ink-900">{job.title}</h1>
+        <p className="mt-2 text-ink-700">{job.company}</p>
+        <a href={job.link} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-11 items-center rounded-full bg-brand-500 px-6 text-sm font-semibold text-white hover:bg-brand-600">{t.job.applyOriginal}</a>
       </div>
     );
   }
@@ -55,7 +65,7 @@ export function JobView() {
           {job.description && (
             <>
               <h2 className="font-display mt-8 text-2xl">{t.job.about}</h2>
-              <p className="mt-2 text-ink-700">{job.description}</p>
+              <p className="mt-2 whitespace-pre-line text-ink-700">{job.description}</p>
             </>
           )}
           <List title={t.job.requirements} items={job.requirements} />
@@ -88,6 +98,15 @@ function ApplyForm({ job }: { job: Job }) {
   const { t, href } = useLocale();
   const [sent, setSent] = useState("");
   const [error, setError] = useState("");
+  if (!jobSiteApply(job) && job.link) {
+    return (
+      <aside className="h-fit rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft lg:sticky lg:top-20">
+        <h2 className="font-display text-2xl">{t.apply.title}</h2>
+        <p className="mt-3 text-sm text-ink-700">{t.job.applyOriginalText}</p>
+        <a href={job.link} target="_blank" rel="noopener noreferrer" className="mt-4 flex h-11 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-white hover:bg-brand-600">{t.job.applyOriginal}</a>
+      </aside>
+    );
+  }
   const input = "mt-1 h-11 w-full rounded-[var(--radius-control)] border border-sand-200 bg-paper-raised px-3 text-sm text-ink-900";
 
   function submit(e: FormEvent<HTMLFormElement>) {
