@@ -7,6 +7,7 @@ import { companyJobs } from "@/content/empresa";
 import { intlLocale, type Locale } from "@/lib/i18n";
 import { withUtm } from "@/lib/jobClicks";
 import { createLocalStore } from "@/lib/localStore";
+import { createRemoteStore, sendJson } from "@/lib/remoteStore";
 
 // ---------------------------------------------------------------- vagas
 /** "site" = só as vagas no ar (visitantes); "todas" = todas, para a equipe logada. */
@@ -44,12 +45,7 @@ function refresh(scope: JobScope): Promise<void> {
   return c.loading;
 }
 
-async function send(url: string, method: string, body?: unknown) {
-  const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error ?? "Não foi possível salvar.");
-  return data;
-}
+const send = (url: string, method: string, body?: unknown) => sendJson<{ job?: Job }>(url, method, body);
 
 /** Atualiza a vaga na tela na hora e grava no servidor; se der erro, recarrega e avisa. */
 function applyLocal(change: (list: Job[]) => Job[]) {
@@ -121,20 +117,17 @@ export function nextJobCode(list: Job[]): string {
 export { getSession, type Session } from "@/lib/session";
 
 // ---------------------------------------------------------------- avisos
+// Gerados no servidor (ex. nova candidatura) para o e-mail da conta; o sino do painel lê daqui.
 export type Notice = { id: string; to: string; text: string; at: number; read: boolean };
-const noticeStore = createLocalStore<Notice[]>("vb-avisos-v1", []);
+const noticeStore = createRemoteStore<Notice[]>("/api/notices", "notices", []);
 
-export function notify(to: string | undefined, text: string) {
-  if (!to) return;
-  const id = `n${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
-  noticeStore.write([{ id, to, text, at: Date.now(), read: false }, ...noticeStore.read()].slice(0, 200));
-}
-
-export function useNotices(email: string | undefined) {
-  const { value, save } = noticeStore.useValue();
-  const mine = value.filter((n) => n.to === email);
-  const markAllRead = useCallback(() => save(noticeStore.read().map((n) => (n.to === email ? { ...n, read: true } : n))), [email, save]);
-  return { notices: mine, unread: mine.filter((n) => !n.read).length, markAllRead };
+export function useNotices(_email: string | undefined) {
+  const { value } = noticeStore.useValue();
+  const markAllRead = useCallback(() => {
+    if (!value.some((n) => !n.read)) return;
+    sendJson("/api/notices", "POST", {}).then(() => noticeStore.refresh()).catch(() => undefined);
+  }, [value]);
+  return { notices: value, unread: value.filter((n) => !n.read).length, markAllRead };
 }
 
 // ---------------------------------------------------------------- favoritos

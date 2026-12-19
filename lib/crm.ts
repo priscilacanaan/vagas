@@ -1,10 +1,8 @@
 "use client";
 
-// Candidaturas (o "funil de leads" das vagas) — modo demonstração.
+// Candidaturas (o "funil de leads" das vagas), guardadas no banco.
 import { useCallback, useMemo } from "react";
-import { createLocalStore } from "@/lib/localStore";
-import { getSession } from "@/lib/session";
-import { notify } from "@/lib/stores";
+import { createRemoteStore, sendJson } from "@/lib/remoteStore";
 
 export type Stage = "nova" | "triagem" | "entrevista" | "proposta" | "contratado";
 export const stages: { key: Stage; label: string }[] = [
@@ -43,63 +41,42 @@ export type Application = {
   history: HistoryEvent[];
 };
 
-const ticket = (n: number) => `#${String(n).padStart(4, "0")}`;
+// Guardadas no banco. A equipe logada lê todas; o formulário do site só envia.
+const store = createRemoteStore<Application[]>("/api/applications", "applications", []);
+export const readApplications = () => store.read();
 
-// Começa vazio: só entram candidaturas de verdade, feitas pelo formulário do site.
-// Versões antigas guardavam 64 exemplos inventados (ids "ex…"); eles são ignorados.
-const isExample = (a: Application) => a.id.startsWith("ex");
-const store = createLocalStore<Application[]>("vb-candidaturas-v2", []);
-export const readApplications = () => store.read().filter((a) => !isExample(a));
-
-const nextTicket = (list: Application[]) => ticket(list.reduce((m, a) => Math.max(m, Number(a.ticket.slice(1)) || 0), 0) + 1);
-const who = () => getSession()?.name ?? "Sistema";
-
-export function addApplication(
+/** Envia a candidatura ao servidor. Devolve a candidatura gravada (com o número do atendimento) ou o erro. */
+export async function addApplication(
   input: Omit<Application, "id" | "ticket" | "status" | "createdAt" | "history" | "archivedAt">,
-) {
-  const list = readApplications();
-  const now = Date.now();
-  const text = input.source === "site" ? "Candidatura recebida pelo site" : `Cadastrada pela equipe (${sourceLabel[input.source]})`;
-  const item: Application = {
-    ...input,
-    id: `c${now}`,
-    ticket: nextTicket(list),
-    status: "nova",
-    createdAt: now,
-    history: [{ at: now, by: input.source === "site" ? "Site" : who(), text }],
-  };
-  store.write([item, ...list]);
-  notify(input.recruiterEmail, `Nova candidatura: ${input.name} (${input.jobCode})`);
-  return item;
+): Promise<{ application: Application } | { error: string }> {
+  try {
+    const data = await sendJson<{ application: Application }>("/api/applications", "POST", input);
+    if (store.read().length) store.refresh();
+    return data;
+  } catch (e) {
+    return { error: (e as Error).message };
+  }
 }
 
 export function useApplications() {
-  const { value, save } = store.useValue();
-  const change = useCallback(
-    (id: string, patch: Partial<Application>, text: string, stage?: Stage) => {
-      save(
-        readApplications().map((a) =>
-          a.id === id ? { ...a, ...patch, history: [...a.history, { at: Date.now(), by: who(), text, stage }] } : a,
-        ),
-      );
-    },
-    [save],
-  );
+  const { value } = store.useValue();
+  const change = useCallback(async (id: string, action: string, value?: string) => {
+    try {
+      await sendJson("/api/applications", "PATCH", { id, action, value });
+    } catch (e) {
+      window.alert((e as Error).message);
+    }
+    await store.refresh();
+  }, []);
   const api = useMemo(
     () => ({
-      move(a: Application, status: Stage) {
-        if (a.status !== status) change(a.id, { status }, `Etapa: ${stageLabel(a.status)} → ${stageLabel(status)}`, status);
-      },
-      assign(a: Application, email: string | undefined) {
-        if (a.recruiterEmail === email) return;
-        change(a.id, { recruiterEmail: email }, email ? `Recrutador: ${email.split("@")[0]}` : "Recrutador removido");
-        notify(email, `Candidatura para você: ${a.name} (${a.jobCode})`);
-      },
-      archive: (a: Application) => change(a.id, { archivedAt: Date.now() }, "Arquivada"),
-      restore: (a: Application) => change(a.id, { archivedAt: undefined }, "Voltou ao funil"),
-      setNotes: (a: Application, notes: string) => change(a.id, { notes }, "Observação atualizada"),
+      move: (a: Application, status: Stage) => (a.status !== status ? change(a.id, "move", status) : undefined),
+      assign: (a: Application, email: string | undefined) => (a.recruiterEmail !== email ? change(a.id, "assign", email ?? "") : undefined),
+      archive: (a: Application) => change(a.id, "archive"),
+      restore: (a: Application) => change(a.id, "restore"),
+      setNotes: (a: Application, notes: string) => change(a.id, "notes", notes),
     }),
     [change],
   );
-  return { applications: value.filter((a) => !isExample(a)), ...api };
+  return { applications: value, ...api };
 }

@@ -2,15 +2,15 @@ import type { ReactNode } from "react";
 import { Info } from "lucide-react";
 import { card } from "@/components/admin/AdminShell";
 
-/** Aviso fixo dos relatórios: sem servidor, cliques e candidaturas são do navegador. */
+/** Aviso fixo dos relatórios: de onde vêm os números. */
 export function LocalCountNote({ children }: { children?: ReactNode }) {
   return (
     <p className="mt-4 flex gap-2 rounded-[var(--radius-control)] border border-sand-200 bg-sand-100 p-3 text-xs text-ink-700">
       <Info className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
       <span>
-        <strong className="text-ink-900">Contagem local deste navegador.</strong> O site ainda não tem servidor: cliques e candidaturas
-        mostram só o que aconteceu neste navegador, não o total de visitantes. Para números reais, use o analytics do site de
-        destino (os links levam UTM com o id da vaga) ou ligue um banco de dados. {children}
+        <strong className="text-ink-900">Contagem de todos os visitantes.</strong> Cliques e candidaturas vêm do banco do site e contam
+        desde que o banco entrou no ar. O que acontece depois do clique no LinkedIn ou ATS aparece no analytics do site de destino
+        (os links levam UTM com o id da vaga). {children}
       </span>
     </p>
   );

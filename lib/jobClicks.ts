@@ -1,20 +1,19 @@
 "use client";
 
-// Cliques nas vagas (modo demonstração, guardado no navegador) e UTM dos links de saída.
-import { createLocalStore } from "@/lib/localStore";
+// Cliques nas vagas (contados no servidor, de todos os visitantes) e UTM dos links de saída.
+import { createRemoteStore } from "@/lib/remoteStore";
 
 /** Por vaga: cliques no card da lista e cliques no botão que leva ao LinkedIn, ATS ou site da empresa. */
 export type JobClicks = { card: number; saida: number; ultimo?: number };
 export type ClickKind = "card" | "saida";
 
-export const jobClicksStore = createLocalStore<Record<string, JobClicks>>("vr-cliques-vagas-v1", {});
+/** Totais por vaga (só a equipe logada lê). */
+export const jobClicksStore = createRemoteStore<Record<string, JobClicks>>("/api/clicks", "clicks", {});
 
 const empty: JobClicks = { card: 0, saida: 0 };
 
 export function countJobClick(jobId: string, kind: ClickKind) {
-  const all = jobClicksStore.read();
-  const cur = all[jobId] ?? empty;
-  jobClicksStore.write({ ...all, [jobId]: { ...cur, [kind]: cur[kind] + 1, ultimo: Date.now() } });
+  fetch("/api/clicks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "job", id: jobId, kind }), keepalive: true }).catch(() => undefined);
 }
 
 export function useJobClicks() {

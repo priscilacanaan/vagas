@@ -63,7 +63,7 @@ function Board() {
       <PageTitle title="Relatórios" text="Vagas remotas no site, prazos de 30 dias, cliques e candidaturas, calculados na hora.">
         <button type="button" onClick={csv} className={primary}>Baixar CSV</button>
       </PageTitle>
-      <LocalCountNote>As vagas e os prazos são os cadastrados neste painel.</LocalCountNote>
+      <LocalCountNote />
 
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         <Stat label="Vagas no site" value={live.length} hint={`Abertas e com até ${ARCHIVE_AFTER_DAYS} dias no ar.`} />

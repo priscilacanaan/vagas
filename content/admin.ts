@@ -39,20 +39,15 @@ export const defaultRolePermissions: Record<Role, Permission[]> = {
 
 /** Só o superadmin tem estas: perfis personalizados nunca as recebem. */
 export const superadminOnly: Permission[] = ["equipe", "permissoes", "vagas.arquivo"];
-export const PERMISSIONS_KEY = "vb-permissoes-v1";
+export type CustomPermissions = Partial<Record<Role, Permission[]>>;
 
-function readCustom(): Partial<Record<Role, Permission[]>> {
-  if (typeof window === "undefined") return {};
-  try {
-    return JSON.parse(localStorage.getItem(PERMISSIONS_KEY) ?? "{}") ?? {};
-  } catch {
-    return {};
-  }
-}
+/** Personalizações do superadmin (vêm do banco; o painel carrega ao abrir). */
+let customPermissions: CustomPermissions = {};
+export const setCustomPermissions = (value: CustomPermissions) => void (customPermissions = value ?? {});
 
 export function can(role: string | undefined, permission: Permission): boolean {
   if (!role || !(role in defaultRolePermissions)) return false;
   if (role === "Superadmin") return true;
   if (superadminOnly.includes(permission)) return false;
-  return (readCustom()[role as Role] ?? defaultRolePermissions[role as Role]).includes(permission);
+  return (customPermissions[role as Role] ?? defaultRolePermissions[role as Role]).includes(permission);
 }
