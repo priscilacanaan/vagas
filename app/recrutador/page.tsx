@@ -8,9 +8,9 @@ import { LocalCountNote, Stat } from "@/components/admin/Reports";
 import { useApplications } from "@/lib/crm";
 import { clicksLabel, useJobClicks, type JobClicks } from "@/lib/jobClicks";
 import { isManualJob, stageLabel, stageOf, stages, statusForStage, usePipeline, type Stage } from "@/lib/pipeline";
-import { getRecruiterSession, recruiterSignOut } from "@/lib/recrutador";
+import { loadSession, signOut, type Session } from "@/lib/session";
 import { EXPIRING_DAYS, daysLeft, isExpiring, leftLabel, percent } from "@/lib/relatorios";
-import { isArchived, jobSalary, isPublic, useJobs, type Session } from "@/lib/stores";
+import { isArchived, jobSalary, isPublic, useJobs } from "@/lib/stores";
 
 const formatStamp = (t: number) =>
   new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
@@ -18,9 +18,10 @@ const formatStamp = (t: number) =>
 export default function RecruiterPage() {
   const [session, setSession] = useState<Session | null>(null);
   useEffect(() => {
-    const s = getRecruiterSession();
-    if (!s) window.location.replace("/recrutador/login");
-    else setSession(s);
+    loadSession("recrutador").then((s) => {
+      if (!s) window.location.replace("/recrutador/login");
+      else setSession(s);
+    });
   }, []);
   if (!session) return <div className="grid min-h-screen place-items-center text-sm text-ink-500">Carregando…</div>;
 
@@ -38,7 +39,7 @@ export default function RecruiterPage() {
             type="button"
             aria-label="Sair"
             title="Sair"
-            onClick={() => { recruiterSignOut(); window.location.href = "/recrutador/login"; }}
+            onClick={async () => { await signOut("recrutador"); window.location.href = "/recrutador/login"; }}
             className="grid size-9 place-items-center rounded-lg text-white/65 hover:bg-white/10"
           >
             <LogOut className="size-4" />

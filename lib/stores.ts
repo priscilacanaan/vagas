@@ -1,8 +1,7 @@
 "use client";
 
-// Vagas, equipe, sessão, avisos e favoritos — modo demonstração (guardado no navegador).
+// Vagas, avisos e favoritos — modo demonstração (guardado no navegador).
 import { useCallback } from "react";
-import { demoUsers, type AdminUser } from "@/content/admin";
 import { seedJobs, type Job } from "@/content/data";
 import { companyJobs } from "@/content/empresa";
 import { intlLocale, type Locale } from "@/lib/i18n";
@@ -12,7 +11,6 @@ import { receiveNewJob } from "@/lib/pipeline";
 
 // v4: entram as vagas da empresa (content/empresa.ts) antes das vagas iniciais.
 export const jobsStore = createLocalStore<Job[]>("vb-vagas-v4", [...companyJobs, ...seedJobs]);
-export const teamStore = createLocalStore<AdminUser[]>("vb-equipe-v1", demoUsers);
 
 export function useJobs() {
   const { value, ready, save } = jobsStore.useValue();
@@ -55,35 +53,9 @@ export function nextJobCode(list: Job[]): string {
   return `VR-${max + 1}`;
 }
 
-export function useTeam() {
-  const { value, save } = teamStore.useValue();
-  return { users: value, save };
-}
-
 // ---------------------------------------------------------------- sessão
-export type Session = { name: string; email: string; role: string; expiresAt: number };
-const SESSION_KEY = "vb-sessao";
-
-export function signIn(email: string, password: string): { session: Session } | { error: string } {
-  const u = teamStore.read().find((x) => x.email.toLowerCase() === email.trim().toLowerCase() && x.password === password);
-  if (!u) return { error: "E-mail ou senha incorretos." };
-  if (!u.active) return { error: "Este acesso está desativado." };
-  const session = { name: u.name, email: u.email, role: u.role, expiresAt: Date.now() + 8 * 3_600_000 };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-  return { session };
-}
-
-export function getSession(): Session | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const s = JSON.parse(localStorage.getItem(SESSION_KEY) ?? "null") as Session | null;
-    return s && s.expiresAt > Date.now() ? s : null;
-  } catch {
-    return null;
-  }
-}
-
-export const signOut = () => localStorage.removeItem(SESSION_KEY);
+// O login agora é feito no servidor (lib/session.ts). Reexportado aqui para quem já importava daqui.
+export { getSession, type Session } from "@/lib/session";
 
 // ---------------------------------------------------------------- avisos
 export type Notice = { id: string; to: string; text: string; at: number; read: boolean };
