@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { adPositions, adSenseStore, countClick, houseAdsStore, isRunning, validPublisher, validSlot, type Position } from "@/lib/ads";
+import { adPositions, adSenseStore, countClick, houseAdsStore, isRunning, validPublisher, validSlot, type HouseAd, type Position } from "@/lib/ads";
 
 const sessionStart = Math.floor(Math.random() * 1000);
 
@@ -31,6 +31,10 @@ export function AdSlot({ position, index = 0 }: { position: Position; index?: nu
   const useAdSense = !house && consent && validPublisher(adsense.publisherId) && validSlot(slot);
   const size = adPositions.find((p) => p.key === position)!.size;
 
+  if (position === "cartao") {
+    return <CardAd house={house} adsense={useAdSense ? { client: adsense.publisherId, slot } : undefined} size={size} />;
+  }
+
   return (
     <aside aria-label="Publicidade" className="mx-auto w-full max-w-5xl">
       <p className="mb-1 text-center text-[10px] uppercase tracking-[0.2em] text-ink-500">Publicidade</p>
@@ -58,6 +62,44 @@ export function AdSlot({ position, index = 0 }: { position: Position; index?: nu
         <a href="/anuncie" className="flex min-h-24 flex-col items-center justify-center rounded-[var(--radius-card)] border-2 border-dashed border-sand-200 px-4 text-center text-sm text-ink-500 hover:border-brand-500">
           <span className="font-medium text-ink-700">Anuncie aqui</span>
           <span className="text-xs">Espaço de {size}</span>
+        </a>
+      )}
+    </aside>
+  );
+}
+
+/** Anúncio visual do tamanho de um cartão de vaga, para ficar dentro da grade de vagas. */
+function CardAd({ house, adsense, size }: { house?: HouseAd; adsense?: { client: string; slot: string }; size: string }) {
+  const label = <span className="absolute left-3 top-3 z-10 rounded-full bg-paper-raised/90 px-2 py-0.5 text-[10px] uppercase tracking-[0.2em] text-ink-500">Publicidade</span>;
+  const box = "relative flex h-full min-h-56 overflow-hidden rounded-[var(--radius-card)]";
+  return (
+    <aside aria-label="Publicidade" className="h-full">
+      {house ? (
+        <a
+          href={house.link}
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          onClick={() => countClick(house.id)}
+          className={`${box} bg-brand-50 shadow-soft transition hover:shadow-lift`}
+        >
+          {label}
+          {house.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={house.image} alt={`${house.advertiser}: ${house.text}`} className="absolute inset-0 size-full object-cover" />
+          ) : (
+            <span className="flex w-full flex-col items-center justify-center px-6 py-10 text-center">
+              <span className="font-display block text-2xl text-brand-700">{house.text}</span>
+              <span className="mt-2 block text-sm text-ink-700">{house.advertiser}</span>
+            </span>
+          )}
+        </a>
+      ) : adsense ? (
+        <div className={`${box} bg-paper-raised shadow-soft`}>{label}<AdSenseUnit client={adsense.client} slot={adsense.slot} /></div>
+      ) : (
+        <a href="/anuncie" className={`${box} flex-col items-center justify-center border-2 border-dashed border-sand-200 px-4 text-center text-sm text-ink-500 hover:border-brand-500`}>
+          {label}
+          <span className="font-medium text-ink-700">Anuncie aqui</span>
+          <span className="text-xs">Anúncio visual de {size}</span>
         </a>
       )}
     </aside>
