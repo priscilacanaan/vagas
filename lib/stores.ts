@@ -61,29 +61,40 @@ export function useTeam() {
 }
 
 // ---------------------------------------------------------------- sessão
+// Painel /admin (superadmin): só entra o login especial da Priscila.
+// ATENÇÃO: o site não tem servidor, então este login e esta senha ficam no código
+// que vai para o navegador e podem ser lidos por quem abrir o código-fonte.
+// Não é proteção forte; para proteção real é preciso um backend com autenticação.
 export type Session = { name: string; email: string; role: string; expiresAt: number };
 const SESSION_KEY = "vb-sessao";
+const SUPERADMIN_LOGIN = "priscila";
+const SUPERADMIN_PASSWORD = "1986";
+/** E-mail da conta superadmin da equipe, para os avisos do painel continuarem chegando. */
+const SUPERADMIN_EMAIL = "superadmin@demo.vagasbelem.com";
 
-export function signIn(email: string, password: string): { session: Session } | { error: string } {
-  const u = teamStore.read().find((x) => x.email.toLowerCase() === email.trim().toLowerCase() && x.password === password);
-  if (!u) return { error: "E-mail ou senha incorretos." };
-  if (!u.active) return { error: "Este acesso está desativado." };
-  const session = { name: u.name, email: u.email, role: u.role, expiresAt: Date.now() + 8 * 3_600_000 };
-  localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+export function signIn(login: string, password: string): { session: Session } | { error: string } {
+  if (login.trim().toLowerCase() !== SUPERADMIN_LOGIN || password !== SUPERADMIN_PASSWORD) return { error: "Login ou senha incorretos." };
+  const session = { name: "Priscila", email: SUPERADMIN_EMAIL, role: "Superadmin", expiresAt: Date.now() + 8 * 3_600_000 };
+  // sessionStorage: a sessão acaba ao fechar a aba.
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  localStorage.removeItem(SESSION_KEY); // apaga sessões antigas guardadas no localStorage
   return { session };
 }
 
 export function getSession(): Session | null {
   if (typeof window === "undefined") return null;
   try {
-    const s = JSON.parse(localStorage.getItem(SESSION_KEY) ?? "null") as Session | null;
-    return s && s.expiresAt > Date.now() ? s : null;
+    const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "null") as Session | null;
+    return s && s.role === "Superadmin" && s.expiresAt > Date.now() ? s : null;
   } catch {
     return null;
   }
 }
 
-export const signOut = () => localStorage.removeItem(SESSION_KEY);
+export const signOut = () => {
+  sessionStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem(SESSION_KEY);
+};
 
 // ---------------------------------------------------------------- avisos
 export type Notice = { id: string; to: string; text: string; at: number; read: boolean };
