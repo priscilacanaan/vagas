@@ -161,7 +161,8 @@ function VerticalAd({ house, adsense, size }: { house?: HouseAd; adsense?: { cli
 
 function AdSenseUnit({ client, slot, fixed }: { client: string; slot: string; fixed?: { width: number; height: number } }) {
   useEffect(() => {
-    if (!document.querySelector("script[data-adsense]")) {
+    // O layout já põe o script no <head>; só cria outro se ele não existir.
+    if (!document.querySelector('script[data-adsense], script[src*="adsbygoogle.js"]')) {
       const script = document.createElement("script");
       script.async = true;
       script.crossOrigin = "anonymous";
