@@ -11,7 +11,7 @@ export default function ArchivePage() {
 }
 
 function ArchiveList() {
-  const { jobs, upsert, remove } = useJobs();
+  const { jobs, upsert, remove } = useJobs("todas");
   const [search, setSearch] = useState("");
   const archived = jobs
     .filter((j) => isArchived(j) && `${j.title} ${j.code} ${j.company}`.toLowerCase().includes(search.toLowerCase()))

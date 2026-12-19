@@ -15,7 +15,7 @@ export default function JobsAdminPage() {
 }
 
 function Board({ session }: { session: Session }) {
-  const { jobs, upsert, remove } = useJobs();
+  const { jobs, error, upsert, remove } = useJobs("todas");
   const { of: clicksOf, total: clicksTotal } = useJobClicks();
   const [editing, setEditing] = useState<Job | "nova" | null>(null);
   const [search, setSearch] = useState("");
@@ -29,6 +29,7 @@ function Board({ session }: { session: Session }) {
       <PageTitle title="Vagas" text="Cadastre, destaque e acompanhe as vagas publicadas no site.">
         {editable && <button type="button" onClick={() => setEditing("nova")} className={primary}>Nova vaga</button>}
       </PageTitle>
+      {error && <p role="alert" className="mt-4 rounded-[var(--radius-control)] bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p>}
       {archived > 0 && (
         <p className="mt-4 text-sm text-ink-700">
           {archived} vaga(s) com mais de {ARCHIVE_AFTER_DAYS} dias saíram do site e estão no arquivo

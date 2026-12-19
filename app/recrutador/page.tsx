@@ -7,7 +7,7 @@ import { site, type Job } from "@/content/data";
 import { LocalCountNote, Stat } from "@/components/admin/Reports";
 import { useApplications } from "@/lib/crm";
 import { clicksLabel, useJobClicks, type JobClicks } from "@/lib/jobClicks";
-import { isManualJob, stageLabel, stageOf, stages, statusForStage, usePipeline, type Stage } from "@/lib/pipeline";
+import { isManualJob, stageAt, stageLabel, stageOf, stages, type Stage } from "@/lib/pipeline";
 import { loadSession, signOut, type Session } from "@/lib/session";
 import { EXPIRING_DAYS, daysLeft, isExpiring, leftLabel, percent } from "@/lib/relatorios";
 import { isArchived, jobSalary, isPublic, useJobs } from "@/lib/stores";
@@ -60,17 +60,16 @@ export default function RecruiterPage() {
 }
 
 function Summary() {
-  const { jobs, ready } = useJobs();
-  const { entries } = usePipeline();
+  const { jobs, ready } = useJobs("todas");
   const { total } = useJobClicks();
   const { applications } = useApplications();
   const manual = jobs.filter(isManualJob);
   if (!ready || !manual.length) return null;
   const now = Date.now();
   const ids = new Set(manual.map((j) => j.id));
-  const published = manual.filter((j) => stageOf(j, entries) === "publicada");
+  const published = manual.filter((j) => stageOf(j) === "publicada");
   const live = published.filter((j) => isPublic(j, now));
-  const waiting = manual.filter((j) => ["nova", "analise", "aprovada"].includes(stageOf(j, entries))).length;
+  const waiting = manual.filter((j) => ["nova", "analise", "aprovada"].includes(stageOf(j))).length;
   const expiring = live.filter((j) => isExpiring(j, now)).length;
   const expired = published.filter((j) => isArchived(j, now)).length;
   const clicks = total(manual.map((j) => j.id));
@@ -91,17 +90,14 @@ function Summary() {
 }
 
 function Kanban({ session }: { session: Session }) {
-  const { jobs, ready, upsert } = useJobs();
-  const { entries, setStage } = usePipeline();
+  const { jobs, ready, error, setStage } = useJobs("todas");
   const [over, setOver] = useState<Stage | null>(null);
   const manual = jobs.filter(isManualJob);
   const { of: clicksOf } = useJobClicks();
 
   function move(job: Job, stage: Stage) {
-    if (stageOf(job, entries) === stage) return;
-    setStage(job.id, stage, session.name);
-    const status = statusForStage(stage);
-    if (job.status !== status) upsert({ ...job, status });
+    if (stageOf(job) === stage) return;
+    setStage(job.id, stage);
   }
 
   function drop(e: DragEvent<HTMLElement>, stage: Stage) {
@@ -112,6 +108,7 @@ function Kanban({ session }: { session: Session }) {
   }
 
   if (!ready) return null;
+  if (error) return <p role="alert" className="mt-6 text-sm text-danger">{error}</p>;
   if (!manual.length)
     return (
       <div className={`${card} mt-6 max-w-xl text-sm text-ink-700`}>
@@ -122,7 +119,7 @@ function Kanban({ session }: { session: Session }) {
   return (
     <div className="mt-6 flex gap-4 overflow-x-auto pb-4">
       {stages.map((s, i) => {
-        const list = manual.filter((j) => stageOf(j, entries) === s.key).sort((a, b) => (entries[b.id]?.at ?? b.createdAt) - (entries[a.id]?.at ?? a.createdAt));
+        const list = manual.filter((j) => stageOf(j) === s.key).sort((a, b) => stageAt(b) - stageAt(a));
         return (
           <section
             key={s.key}
@@ -140,7 +137,7 @@ function Kanban({ session }: { session: Session }) {
             </header>
             <ul className="grid min-h-24 content-start gap-3">
               {list.map((j) => (
-                <JobCard key={j.id} job={j} stage={s.key} index={i} entry={entries[j.id]} clicks={clicksOf(j.id)} onMove={(to) => move(j, to)} />
+                <JobCard key={j.id} job={j} stage={s.key} index={i} entry={j.stageAt ? { at: j.stageAt, by: j.stageBy } : undefined} clicks={clicksOf(j.id)} onMove={(to) => move(j, to)} />
               ))}
             </ul>
           </section>

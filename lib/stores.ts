@@ -1,42 +1,105 @@
 "use client";
 
-// Vagas, avisos e favoritos — modo demonstração (guardado no navegador).
-import { useCallback } from "react";
+// Vagas (no banco, pelo servidor), avisos e favoritos (no navegador).
+import { useCallback, useEffect, useState } from "react";
 import { seedJobs, type Job } from "@/content/data";
 import { companyJobs } from "@/content/empresa";
 import { intlLocale, type Locale } from "@/lib/i18n";
 import { withUtm } from "@/lib/jobClicks";
 import { createLocalStore } from "@/lib/localStore";
-import { receiveNewJob } from "@/lib/pipeline";
 
-// v4: entram as vagas da empresa (content/empresa.ts) antes das vagas iniciais.
-export const jobsStore = createLocalStore<Job[]>("vb-vagas-v4", [...companyJobs, ...seedJobs]);
+// ---------------------------------------------------------------- vagas
+/** "site" = só as vagas no ar (visitantes); "todas" = todas, para a equipe logada. */
+export type JobScope = "site" | "todas";
 
-export function useJobs() {
-  const { value, ready, save } = jobsStore.useValue();
-  const upsert = useCallback(
-    (job: Job) => {
-      const list = jobsStore.read();
-      // Vaga nova cadastrada à mão vai para o kanban do recrutador (etapa "Nova") antes de ir ao site.
-      save(list.some((j) => j.id === job.id) ? list.map((j) => (j.id === job.id ? job : j)) : [receiveNewJob(job), ...list]);
-    },
-    [save],
-  );
-  const remove = useCallback((id: string) => save(jobsStore.read().filter((j) => j.id !== id)), [save]);
-  return { jobs: value, ready, upsert, remove };
+/** Vagas do código: aparecem no HTML estático e ficam no ar se o banco não responder. */
+const fallbackJobs = [...companyJobs, ...seedJobs];
+
+type Cache = { jobs: Job[] | null; error: string; listeners: Set<() => void>; loading: Promise<void> | null };
+const caches: Record<JobScope, Cache> = {
+  site: { jobs: null, error: "", listeners: new Set(), loading: null },
+  todas: { jobs: null, error: "", listeners: new Set(), loading: null },
+};
+const emit = (scope: JobScope) => caches[scope].listeners.forEach((f) => f());
+
+function refresh(scope: JobScope): Promise<void> {
+  const c = caches[scope];
+  c.loading ??= fetch(scope === "todas" ? "/api/jobs?todas=1" : "/api/jobs", { cache: "no-store", credentials: "same-origin" })
+    .then(async (res) => {
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error ?? "Não foi possível carregar as vagas.");
+      c.jobs = data.jobs as Job[];
+      c.error = "";
+    })
+    .catch((e: Error) => {
+      // O site público continua com as vagas do código; o painel mostra o erro.
+      if (scope === "site") c.jobs ??= fallbackJobs;
+      else c.jobs ??= [];
+      c.error = e.message;
+    })
+    .finally(() => {
+      c.loading = null;
+      emit(scope);
+    });
+  return c.loading;
+}
+
+async function send(url: string, method: string, body?: unknown) {
+  const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error ?? "Não foi possível salvar.");
+  return data;
+}
+
+/** Atualiza a vaga na tela na hora e grava no servidor; se der erro, recarrega e avisa. */
+function applyLocal(change: (list: Job[]) => Job[]) {
+  for (const scope of ["site", "todas"] as const) {
+    const c = caches[scope];
+    if (c.jobs) c.jobs = change(c.jobs);
+    emit(scope);
+  }
+}
+
+async function persist(run: () => Promise<{ job?: Job }>) {
+  try {
+    const data = await run();
+    if (data.job) applyLocal((list) => list.map((j) => (j.id === data.job!.id ? data.job! : j)));
+  } catch (e) {
+    window.alert((e as Error).message);
+  }
+  refresh("todas");
+  refresh("site");
+}
+
+export function useJobs(scope: JobScope = "site") {
+  const c = caches[scope];
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const f = () => setTick((t) => t + 1);
+    c.listeners.add(f);
+    if (!c.jobs) refresh(scope);
+    return () => void c.listeners.delete(f);
+  }, [c, scope]);
+
+  const upsert = useCallback((job: Job) => {
+    applyLocal((list) => (list.some((j) => j.id === job.id) ? list.map((j) => (j.id === job.id ? job : j)) : [job, ...list]));
+    return persist(() => send("/api/jobs", "PUT", job));
+  }, []);
+  const remove = useCallback((id: string) => {
+    applyLocal((list) => list.filter((j) => j.id !== id));
+    return persist(() => send(`/api/jobs?id=${encodeURIComponent(id)}`, "DELETE"));
+  }, []);
+  const setStage = useCallback((id: string, stage: NonNullable<Job["stage"]>) => {
+    applyLocal((list) => list.map((j) => (j.id === id ? { ...j, stage, stageAt: Date.now(), status: stage === "publicada" ? "aberta" : "pausada" } : j)));
+    return persist(() => send("/api/jobs/stage", "POST", { id, stage }));
+  }, []);
+
+  return { jobs: c.jobs ?? (scope === "site" ? fallbackJobs : []), ready: c.jobs !== null, error: c.error, upsert, remove, setStage };
 }
 
 // ---------------------------------------------------------------- arquivo de vagas
-/** Vagas com mais de 30 dias no site saem do ar e vão para o arquivo, para o superadmin analisar. */
-export const ARCHIVE_AFTER_DAYS = 30;
-const DAY = 86_400_000;
-
-/** Desde quando a vaga está no ar: a inclusão, ou a última vez que foi republicada no arquivo. */
-export const liveSince = (j: Job) => j.republishedAt ?? j.createdAt;
-export const daysLive = (j: Job, now = Date.now()) => Math.floor((now - liveSince(j)) / DAY);
-export const isArchived = (j: Job, now = Date.now()) => now - liveSince(j) > ARCHIVE_AFTER_DAYS * DAY;
-/** Aparece no site: aberta e com até 30 dias. */
-export const isPublic = (j: Job, now = Date.now()) => j.status === "aberta" && !isArchived(j, now);
+export { ARCHIVE_AFTER_DAYS, liveSince, daysLive, isArchived, isPublic } from "@/lib/jobRules";
+import { isPublic } from "@/lib/jobRules";
 
 /** A vaga tem página própria no site? Ligado no painel; vagas antigas sem a opção só têm página quando não há link. */
 export const jobHasPage = (j: Job) => j.hasPage ?? !j.link;

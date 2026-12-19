@@ -17,7 +17,7 @@ export default function ReportsPage() {
 type Filter = Situation | "todas";
 
 function Board() {
-  const { jobs, ready } = useJobs();
+  const { jobs, ready } = useJobs("todas");
   const { applications } = useApplications();
   const { of: clicksOf } = useJobClicks();
   const [filter, setFilter] = useState<Filter>("site");
