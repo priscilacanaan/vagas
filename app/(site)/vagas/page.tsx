@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useState } from "react";
 import { AdSlot } from "@/components/site/AdSlot";
 import { JobCard } from "@/components/site/JobCard";
-import { areas, contracts, levels, modes } from "@/content/data";
+import { areas, contracts, levels, modes, type Job } from "@/content/data";
 import { useJobs } from "@/lib/stores";
 
 const fields = [
@@ -12,6 +12,19 @@ const fields = [
   { key: "contrato", label: "Contrato", options: contracts },
   { key: "nivel", label: "Nível", options: levels },
 ] as const;
+
+type Cell = { kind: "vaga"; job: Job } | { kind: "anuncio"; index: number };
+
+/** Põe um anúncio visual no lugar do 5º cartão e depois a cada 9 cartões. */
+function withCardAds(jobs: Job[]): Cell[] {
+  const cells: Cell[] = [];
+  let ads = 0;
+  for (const job of jobs) {
+    if (cells.length === 4 + ads * 9) cells.push({ kind: "anuncio", index: ads++ });
+    cells.push({ kind: "vaga", job });
+  }
+  return cells;
+}
 
 const plain = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -75,11 +88,11 @@ export default function JobsPage() {
         <p className="mt-10 text-ink-500">Nenhuma vaga com esses filtros. Tente limpar a busca.</p>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((j, i) => (
-            <Fragment key={j.id}>
-              <JobCard job={j} />
-              {/* anúncio a cada 3 vagas; com menos de 3, um no fim */}
-              {(i % 3 === 2 || (list.length < 3 && i === list.length - 1)) && (
+          {withCardAds(list).map((cell, i, cells) => (
+            <Fragment key={cell.kind === "vaga" ? cell.job.id : `anuncio-${cell.index}`}>
+              {cell.kind === "vaga" ? <JobCard job={cell.job} /> : <AdSlot position="cartao" index={cell.index} />}
+              {/* banner largo a cada 3 cartões; com menos de 3, um no fim */}
+              {(i % 3 === 2 || (cells.length < 3 && i === cells.length - 1)) && (
                 <div className="py-2 sm:col-span-2 lg:col-span-3"><AdSlot position="lista" index={Math.floor(i / 3)} /></div>
               )}
             </Fragment>
