@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AdminShell, Dialog, PageTitle, card, field, ghost, primary } from "@/components/admin/AdminShell";
 import { can } from "@/content/admin";
 import { areas, contracts, jobStatusLabels, levels, modes, type Job, type JobStatus } from "@/content/data";
+import { ImportLocalData } from "@/components/admin/ImportLocalData";
 import { clicksLabel, useJobClicks } from "@/lib/jobClicks";
 import { ARCHIVE_AFTER_DAYS, isArchived, isPublic, jobHasPage, jobSalary, jobSiteApply, nextJobCode, useJobs, type Session } from "@/lib/stores";
 
@@ -29,6 +30,7 @@ function Board({ session }: { session: Session }) {
       <PageTitle title="Vagas" text="Cadastre, destaque e acompanhe as vagas publicadas no site.">
         {editable && <button type="button" onClick={() => setEditing("nova")} className={primary}>Nova vaga</button>}
       </PageTitle>
+      {session.role === "Superadmin" && <ImportLocalData />}
       {error && <p role="alert" className="mt-4 rounded-[var(--radius-control)] bg-danger/10 px-3 py-2 text-sm text-danger">{error}</p>}
       {archived > 0 && (
         <p className="mt-4 text-sm text-ink-700">
