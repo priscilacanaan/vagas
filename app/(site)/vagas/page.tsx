@@ -15,14 +15,15 @@ const fields = [
 
 type Cell = { kind: "vaga"; job: Job } | { kind: "anuncio"; index: number };
 
-/** Põe um anúncio visual no lugar do 5º cartão e depois a cada 9 cartões. */
+/** Põe um anúncio visual depois de cada 7 vagas. */
+const VAGAS_POR_ANUNCIO = 7;
+
 function withCardAds(jobs: Job[]): Cell[] {
   const cells: Cell[] = [];
-  let ads = 0;
-  for (const job of jobs) {
-    if (cells.length === 4 + ads * 9) cells.push({ kind: "anuncio", index: ads++ });
+  jobs.forEach((job, i) => {
     cells.push({ kind: "vaga", job });
-  }
+    if ((i + 1) % VAGAS_POR_ANUNCIO === 0) cells.push({ kind: "anuncio", index: (i + 1) / VAGAS_POR_ANUNCIO - 1 });
+  });
   return cells;
 }
 
