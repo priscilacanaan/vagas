@@ -3,7 +3,8 @@
 // Candidaturas (o "funil de leads" das vagas) — modo demonstração.
 import { useCallback, useMemo } from "react";
 import { createLocalStore } from "@/lib/localStore";
-import { getSession, notify } from "@/lib/stores";
+import { getSession } from "@/lib/session";
+import { notify } from "@/lib/stores";
 
 export type Stage = "nova" | "triagem" | "entrevista" | "proposta" | "contratado";
 export const stages: { key: Stage; label: string }[] = [

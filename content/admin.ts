@@ -1,10 +1,6 @@
-// Contas e permissões do painel — MODO DEMONSTRAÇÃO.
-// Estas contas ficam visíveis no código do navegador, então NÃO são segurança de verdade.
-// Na fase de backend o login passa para um serviço com senha protegida no servidor.
+// Perfis e permissões do painel. As contas e senhas ficam no banco (tabela users), nunca no código.
 
 export type Role = "Superadmin" | "Gestor" | "Recrutador";
-
-export type AdminUser = { id: string; name: string; email: string; password: string; role: Role; active: boolean };
 
 export type Permission =
   | "vagas.editar"
@@ -60,21 +56,3 @@ export function can(role: string | undefined, permission: Permission): boolean {
   if (superadminOnly.includes(permission)) return false;
   return (readCustom()[role as Role] ?? defaultRolePermissions[role as Role]).includes(permission);
 }
-
-const user = (n: number, name: string, email: string, role: Role): AdminUser => ({
-  id: `u${n}`,
-  name,
-  email: `${email}@demo.vagasbelem.com`,
-  password: "belem2026",
-  role,
-  active: true,
-});
-
-export const demoUsers: AdminUser[] = [
-  user(1, "Diretoria (Superadmin)", "superadmin", "Superadmin"),
-  user(2, "Gestão de Talentos", "gestor", "Gestor"),
-  user(3, "Ana Recrutadora", "recrutador", "Recrutador"),
-  user(4, "Bruno Recrutador", "recrutador2", "Recrutador"),
-  user(5, "Carla Souza", "recrutador3", "Recrutador"),
-  user(6, "Diego Ramos", "recrutador4", "Recrutador"),
-];

@@ -4,7 +4,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Archive, BarChart3, Bell, Briefcase, ChevronLeft, ChevronRight, ExternalLink, KeyRound, LogOut, Megaphone, Target, UserCheck, Users } from "lucide-react";
 import { can, type Permission } from "@/content/admin";
 import { site } from "@/content/data";
-import { getSession, signOut, useNotices, type Session } from "@/lib/stores";
+import { loadSession, signOut, type Session } from "@/lib/session";
+import { useNotices } from "@/lib/stores";
 
 type NavKey = "vagas" | "arquivo" | "candidatos" | "metas" | "relatorios" | "publicidade" | "equipe" | "permissoes";
 
@@ -29,10 +30,11 @@ export function AdminShell({ active, requires, children }: { active: NavKey; req
 
   useEffect(() => {
     setCollapsed(localStorage.getItem("vb-menu") === "recolhido");
-    const s = getSession();
-    if (!s) window.location.replace("/admin/login");
-    else if (requires && !can(s.role, requires)) window.location.replace("/admin");
-    else setSession(s);
+    loadSession("admin").then((s) => {
+      if (!s) window.location.replace("/admin/login");
+      else if (requires && !can(s.role, requires)) window.location.replace("/admin");
+      else setSession(s);
+    });
   }, [requires]);
 
   if (!session) return <div className="grid min-h-screen place-items-center text-sm text-ink-500">Carregando painel…</div>;
@@ -67,7 +69,7 @@ export function AdminShell({ active, requires, children }: { active: NavKey; req
             <p className="text-xs text-white/50">{session.role}</p>
           </div>
           <NoticeBell email={session.email} />
-          <button type="button" aria-label="Sair" title="Sair" onClick={() => { signOut(); window.location.href = "/admin/login"; }} className="grid size-9 place-items-center rounded-lg text-white/65 hover:bg-white/10">
+          <button type="button" aria-label="Sair" title="Sair" onClick={async () => { await signOut("admin"); window.location.href = "/admin/login"; }} className="grid size-9 place-items-center rounded-lg text-white/65 hover:bg-white/10">
             <LogOut className="size-4" />
           </button>
         </div>
