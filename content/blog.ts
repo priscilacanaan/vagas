@@ -3,6 +3,12 @@
 // títulos em forma de pergunta, tabela comparativa, FAQ e links internos.
 //
 // Texto com links e negrito: use [texto](/caminho) e **negrito**.
+// Nas traduções, os links internos levam o prefixo do idioma (/en/vagas, /es/blog/...).
+
+import { postsEn } from "@/content/blog.en";
+import { postsEs } from "@/content/blog.es";
+import { blogSlugs, type BlogKey } from "@/content/blogSlugs";
+import type { Locale } from "@/lib/i18n";
 
 export type BlogBlock =
   | { type: "p"; text: string }
@@ -14,6 +20,8 @@ export type BlogBlock =
 export type BlogSection = { id: string; heading: string; blocks: BlogBlock[] };
 
 export type BlogPost = {
+  /** Liga as traduções do mesmo artigo (ver content/blogSlugs.ts). */
+  key: BlogKey;
   slug: string;
   /** Título da página (H1). */
   title: string;
@@ -35,17 +43,31 @@ export type BlogPost = {
   keyPoints: string[];
   sections: BlogSection[];
   faq: { q: string; a: string }[];
-  related: string[];
+  /** Chaves dos artigos relacionados. */
+  related: BlogKey[];
 };
 
-export const blogAuthor = {
-  name: "Equipe Vagas Remotas",
-  description: "Equipe editorial do Vagas Remotas, que seleciona vagas de trabalho remoto e escreve guias de carreira para quem mora no Brasil.",
+export const blogAuthors: Record<Locale, { name: string; description: string }> = {
+  pt: {
+    name: "Equipe Vagas Remotas",
+    description: "Equipe editorial do Vagas Remotas, que seleciona vagas de trabalho remoto e escreve guias de carreira para quem mora no Brasil.",
+  },
+  en: {
+    name: "Vagas Remotas Team",
+    description: "The Vagas Remotas editorial team, which hand-picks remote job openings and writes career guides for people living in Brazil.",
+  },
+  es: {
+    name: "Equipo Vagas Remotas",
+    description: "El equipo editorial de Vagas Remotas, que selecciona ofertas de trabajo remoto y escribe guías de carrera para quienes viven en Brasil.",
+  },
 };
+export const blogAuthor = blogAuthors.pt;
 
-export const posts: BlogPost[] = [
+/** Artigos em português (idioma principal). As traduções ficam em blog.en.ts e blog.es.ts. */
+const postsPt: BlogPost[] = [
   {
-    slug: "como-encontrar-vagas-de-emprego-remoto",
+    key: "guia",
+    slug: blogSlugs.guia.pt,
     title: "Como encontrar vagas de emprego remoto no Brasil: guia completo",
     seoTitle: "Vagas de emprego remoto: como encontrar no Brasil (guia)",
     description:
@@ -232,10 +254,11 @@ export const posts: BlogPost[] = [
         a: "Não necessariamente. O salário depende do cargo, da empresa e do tipo de contrato. Vagas de empresas estrangeiras costumam pagar mais, mas exigem inglês.",
       },
     ],
-    related: ["curriculo-para-vaga-remota", "trabalho-remoto-clt-ou-pj"],
+    related: ["curriculo", "clt-pj"],
   },
   {
-    slug: "curriculo-para-vaga-remota",
+    key: "curriculo",
+    slug: blogSlugs.curriculo.pt,
     title: "Currículo para vaga remota: como montar e o que os recrutadores procuram",
     seoTitle: "Currículo para vaga remota: modelo e dicas que funcionam",
     description:
@@ -391,10 +414,11 @@ export const posts: BlogPost[] = [
         a: "Em PDF, a não ser que o anúncio peça outro formato. O PDF mantém a formatação em qualquer computador.",
       },
     ],
-    related: ["como-encontrar-vagas-de-emprego-remoto", "trabalho-remoto-clt-ou-pj"],
+    related: ["guia", "clt-pj"],
   },
   {
-    slug: "trabalho-remoto-clt-ou-pj",
+    key: "clt-pj",
+    slug: blogSlugs["clt-pj"].pt,
     title: "Trabalho remoto CLT ou PJ: direitos, diferenças e como escolher",
     seoTitle: "Trabalho remoto CLT ou PJ: diferenças, direitos e cálculo",
     description:
@@ -556,13 +580,31 @@ export const posts: BlogPost[] = [
         a: "Depende da atividade e do faturamento. Muitas profissões não podem ser MEI, e o limite anual de faturamento é baixo para salários em dólar. Consulte um contador.",
       },
     ],
-    related: ["como-encontrar-vagas-de-emprego-remoto", "curriculo-para-vaga-remota"],
+    related: ["guia", "curriculo"],
   },
 ];
 
-export function getPost(slug: string) {
-  return posts.find((p) => p.slug === slug);
+const postsByLocale: Record<Locale, BlogPost[]> = { pt: postsPt, en: postsEn, es: postsEs };
+
+/** Artigos do idioma pedido. */
+export const getPosts = (locale: Locale) => postsByLocale[locale];
+/** Artigos em português (padrão). */
+export const posts = postsPt;
+
+export function getPost(locale: Locale, slug: string) {
+  return getPosts(locale).find((p) => p.slug === slug);
 }
+
+export function getPostByKey(locale: Locale, key: BlogKey) {
+  return getPosts(locale).find((p) => p.key === key);
+}
+
+/** Endereço do artigo em cada idioma, para o hreflang. */
+export const postPaths = (key: BlogKey): Record<Locale, string> => ({
+  pt: `/blog/${blogSlugs[key].pt}`,
+  en: `/blog/${blogSlugs[key].en}`,
+  es: `/blog/${blogSlugs[key].es}`,
+});
 
 /** Tira a marcação [texto](link) e **negrito** para uso em texto puro (JSON-LD, llms.txt). */
 export function plainText(text: string) {

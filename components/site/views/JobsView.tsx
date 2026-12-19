@@ -2,19 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { JobGrid } from "@/components/site/JobGrid";
+import { useLocale } from "@/components/site/LocaleProvider";
 import { areas, contracts, levels, modes } from "@/content/data";
 import { useJobs, isPublic } from "@/lib/stores";
 
 const fields = [
-  { key: "area", label: "Área", options: areas },
-  { key: "modalidade", label: "Modalidade", options: modes },
-  { key: "contrato", label: "Contrato", options: contracts },
-  { key: "nivel", label: "Nível", options: levels },
+  { key: "area", label: "area", options: areas },
+  { key: "modalidade", label: "mode", options: modes },
+  { key: "contrato", label: "contract", options: contracts },
+  { key: "nivel", label: "level", options: levels },
 ] as const;
 
 const plain = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-export default function JobsPage() {
+export function JobsView() {
+  const { t, value } = useLocale();
   const { jobs } = useJobs();
   const [filters, setFilters] = useState<Record<string, string>>({});
   const [order, setOrder] = useState("recentes");
@@ -41,37 +43,37 @@ export default function JobsPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="font-display text-3xl text-ink-900">Vagas abertas</h1>
+      <h1 className="font-display text-3xl text-ink-900">{t.jobs.title}</h1>
       <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <label className="text-xs text-ink-700">
-          Cargo ou empresa
+          {t.jobs.query}
           <input value={filters.q ?? ""} onChange={(e) => set("q", e.target.value)} className={`${control} mt-1`} />
         </label>
         {fields.map((f) => (
           <label key={f.key} className="text-xs text-ink-700">
-            {f.label}
+            {t.jobs[f.label]}
             <select value={filters[f.key] ?? ""} onChange={(e) => set(f.key, e.target.value)} className={`${control} mt-1`}>
-              <option value="">Todas</option>
-              {f.options.map((o) => <option key={o}>{o}</option>)}
+              <option value="">{t.jobs.all}</option>
+              {f.options.map((o) => <option key={o} value={o}>{value(o)}</option>)}
             </select>
           </label>
         ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm">
-        <p role="status" className="text-ink-700">{list.length} vaga(s) encontrada(s)</p>
+        <p role="status" className="text-ink-700">{t.jobs.found(list.length)}</p>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => setFilters({})} className="text-brand-600 underline">Limpar filtros</button>
+          <button type="button" onClick={() => setFilters({})} className="text-brand-600 underline">{t.jobs.clear}</button>
           <label className="text-ink-700">
-            Ordenar{" "}
+            {t.jobs.sort}{" "}
             <select value={order} onChange={(e) => setOrder(e.target.value)} className="h-9 rounded-full border border-sand-200 bg-paper-raised px-3">
-              <option value="recentes">Mais recentes</option>
-              <option value="salario">Maior salário</option>
+              <option value="recentes">{t.jobs.newest}</option>
+              <option value="salario">{t.jobs.highestSalary}</option>
             </select>
           </label>
         </div>
       </div>
       {list.length === 0 ? (
-        <p className="mt-10 text-ink-500">Nenhuma vaga com esses filtros. Tente limpar a busca.</p>
+        <p className="mt-10 text-ink-500">{t.jobs.empty}</p>
       ) : (
         <JobGrid jobs={list} />
       )}

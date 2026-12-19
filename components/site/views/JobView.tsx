@@ -4,11 +4,13 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Heart } from "lucide-react";
 import { AdSlot } from "@/components/site/AdSlot";
 import { JobCard } from "@/components/site/JobCard";
+import { useLocale } from "@/components/site/LocaleProvider";
 import type { Job } from "@/content/data";
 import { addApplication } from "@/lib/crm";
 import { formatSalary, useFavorites, useJobs, isPublic } from "@/lib/stores";
 
-export default function JobPage() {
+export function JobView() {
+  const { t, href, value, place, locale } = useLocale();
   const { jobs, ready } = useJobs();
   const { favorites, toggle } = useFavorites();
   const [id, setId] = useState("");
@@ -18,8 +20,8 @@ export default function JobPage() {
   if (!job || !isPublic(job)) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
-        <p className="text-ink-700">{ready && id ? "Esta vaga não está mais aberta." : "Carregando vaga…"}</p>
-        <a href="/vagas" className="mt-4 inline-block text-brand-600 underline">Ver vagas abertas</a>
+        <p className="text-ink-700">{ready && id ? t.job.closed : t.job.loading}</p>
+        <a href={href("/vagas")} className="mt-4 inline-block text-brand-600 underline">{t.job.seeOpen}</a>
       </div>
     );
   }
@@ -29,42 +31,42 @@ export default function JobPage() {
     <div className="mx-auto max-w-6xl px-4 py-10">
       <div className="grid gap-8 lg:grid-cols-[1fr_24rem]">
         <article>
-          <p className="text-xs uppercase tracking-[0.14em] text-ink-500">{job.code} · {job.area}</p>
+          <p className="text-xs uppercase tracking-[0.14em] text-ink-500">{job.code} · {value(job.area)}</p>
           <h1 className="font-display mt-2 text-4xl text-ink-900">{job.title}</h1>
-          <p className="mt-2 text-ink-700">{job.company} · {job.mode}</p>
-          <p className="mt-4 text-2xl font-semibold text-brand-600">{formatSalary(job.salary)}</p>
+          <p className="mt-2 text-ink-700">{job.company} · {value(job.mode)}{job.location ? ` · ${place(job.location)}` : ""}</p>
+          <p className="mt-4 text-2xl font-semibold text-brand-600">{formatSalary(job.salary, locale)}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            {[job.mode, job.contract, job.level].map((t, i) => <span key={i} className="rounded-full bg-sand-100 px-3 py-1 text-sm text-ink-700">{t}</span>)}
+            {[job.mode, job.contract, job.level].map((v, i) => <span key={i} className="rounded-full bg-sand-100 px-3 py-1 text-sm text-ink-700">{value(v)}</span>)}
           </div>
           <div className="mt-5 flex flex-wrap gap-2">
             <button type="button" onClick={() => toggle(job.id)} aria-pressed={favorites.includes(job.id)} className="inline-flex h-10 items-center gap-2 rounded-full border border-sand-200 px-4 text-sm">
               <Heart className={`size-4 ${favorites.includes(job.id) ? "fill-current text-brand-500" : ""}`} />
-              {favorites.includes(job.id) ? "Vaga salva" : "Salvar vaga"}
+              {favorites.includes(job.id) ? t.job.saved : t.job.save}
             </button>
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(`Vaga: ${job.title} na ${job.company}`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(t.job.shareText(job.title, job.company))}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-10 items-center rounded-full border border-sand-200 px-4 text-sm"
             >
-              Compartilhar no WhatsApp
+              {t.job.shareWhatsApp}
             </a>
           </div>
           {job.description && (
             <>
-              <h2 className="font-display mt-8 text-2xl">Sobre a vaga</h2>
+              <h2 className="font-display mt-8 text-2xl">{t.job.about}</h2>
               <p className="mt-2 text-ink-700">{job.description}</p>
             </>
           )}
-          <List title="Requisitos" items={job.requirements} />
-          <List title="Benefícios" items={job.benefits} />
+          <List title={t.job.requirements} items={job.requirements} />
+          <List title={t.job.benefits} items={job.benefits} />
           <div className="mt-8"><AdSlot position="vaga" /></div>
         </article>
         <ApplyForm job={job} />
       </div>
       {similar.length > 0 && (
         <section className="mt-14">
-          <h2 className="font-display text-2xl">Vagas parecidas</h2>
+          <h2 className="font-display text-2xl">{t.job.similar}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">{similar.map((j) => <JobCard key={j.id} job={j} />)}</div>
         </section>
       )}
@@ -83,6 +85,7 @@ function List({ title, items }: { title: string; items: string[] }) {
 }
 
 function ApplyForm({ job }: { job: Job }) {
+  const { t, href } = useLocale();
   const [sent, setSent] = useState("");
   const [error, setError] = useState("");
   const input = "mt-1 h-11 w-full rounded-[var(--radius-control)] border border-sand-200 bg-paper-raised px-3 text-sm text-ink-900";
@@ -91,10 +94,10 @@ function ApplyForm({ job }: { job: Job }) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     if (data.site) return; // campo-isca contra robôs
-    if (!data.name?.trim()) return setError("Informe seu nome.");
-    if ((data.phone ?? "").replace(/\D/g, "").length < 10) return setError("Informe um telefone com DDD.");
-    if (data.resumeUrl && !/^https?:\/\//i.test(data.resumeUrl)) return setError("O link do currículo precisa começar com http.");
-    if (!data.consent) return setError("Marque o consentimento para enviar.");
+    if (!data.name?.trim()) return setError(t.apply.errName);
+    if ((data.phone ?? "").replace(/\D/g, "").length < 10) return setError(t.apply.errPhone);
+    if (data.resumeUrl && !/^https?:\/\//i.test(data.resumeUrl)) return setError(t.apply.errResume);
+    if (!data.consent) return setError(t.apply.errConsent);
     const a = addApplication({
       jobId: job.id,
       jobCode: job.code,
@@ -113,28 +116,28 @@ function ApplyForm({ job }: { job: Job }) {
 
   return (
     <aside className="h-fit rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft lg:sticky lg:top-20">
-      <h2 className="font-display text-2xl">Candidatar-se</h2>
+      <h2 className="font-display text-2xl">{t.apply.title}</h2>
       {sent ? (
         <p role="status" className="mt-4 rounded-[var(--radius-control)] bg-brand-50 p-4 text-sm text-brand-700">
-          Candidatura enviada. Seu número de atendimento é <strong>{sent}</strong>.
+          {t.apply.sent} <strong>{sent}</strong>.
         </p>
       ) : (
         <form onSubmit={submit} noValidate className="mt-4 grid gap-3 text-xs text-ink-700">
-          <label>Nome completo<input name="name" className={input} /></label>
-          <label>Telefone / WhatsApp<input name="phone" className={input} placeholder="(91) 90000-0000" /></label>
-          <label>E-mail (opcional)<input name="email" type="email" className={input} /></label>
-          <label>Link do currículo ou perfil (opcional)<input name="resumeUrl" type="url" className={input} placeholder="https://" /></label>
+          <label>{t.apply.name}<input name="name" className={input} /></label>
+          <label>{t.apply.phone}<input name="phone" className={input} placeholder={t.apply.phonePlaceholder} /></label>
+          <label>{t.apply.email}<input name="email" type="email" className={input} /></label>
+          <label>{t.apply.resume}<input name="resumeUrl" type="url" className={input} placeholder="https://" /></label>
           <label>
-            Por que esta vaga? (opcional)
+            {t.apply.message}
             <textarea name="message" rows={3} className="mt-1 w-full rounded-[var(--radius-control)] border border-sand-200 p-3 text-sm" />
           </label>
           <input name="site" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
           <label className="flex gap-2">
             <input type="checkbox" name="consent" className="mt-0.5 size-4" />
-            <span>Autorizo o uso destes dados para o processo seletivo, conforme a <a href="/privacidade" className="underline">política de privacidade</a>.</span>
+            <span>{t.apply.consentBefore} <a href={href("/privacidade")} className="underline">{t.apply.consentLink}</a>.</span>
           </label>
           {error && <p role="alert" className="rounded-[var(--radius-control)] bg-danger/10 px-3 py-2 text-danger">{error}</p>}
-          <button className="h-11 rounded-full bg-brand-500 text-sm font-semibold text-white hover:bg-brand-600">Enviar candidatura</button>
+          <button className="h-11 rounded-full bg-brand-500 text-sm font-semibold text-white hover:bg-brand-600">{t.apply.submit}</button>
         </form>
       )}
     </aside>

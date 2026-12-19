@@ -4,6 +4,7 @@
 import { useCallback } from "react";
 import { demoUsers, type AdminUser } from "@/content/admin";
 import { seedJobs, type Job } from "@/content/data";
+import { intlLocale, type Locale } from "@/lib/i18n";
 import { createLocalStore } from "@/lib/localStore";
 
 export const jobsStore = createLocalStore<Job[]>("vb-vagas-v3", seedJobs);
@@ -101,5 +102,8 @@ export function useFavorites() {
   return { favorites: value, toggle };
 }
 
-export const formatSalary = (v: number) =>
-  v ? v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) : "A combinar";
+const salaryOpen: Record<Locale, string> = { pt: "A combinar", en: "Negotiable", es: "A convenir" };
+
+/** Salário mensal em reais, no formato do idioma da página. */
+export const formatSalary = (v: number, locale: Locale = "pt") =>
+  v ? v.toLocaleString(intlLocale[locale], { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) : salaryOpen[locale];
