@@ -18,6 +18,11 @@ export const blogSlugs = {
     en: "remote-work-in-brazil-clt-or-pj",
     es: "trabajo-remoto-en-brasil-clt-o-pj",
   },
+  checklist: {
+    pt: "checklist-preparo-vaga-remota",
+    en: "remote-job-prep-checklist",
+    es: "checklist-preparacion-empleo-remoto",
+  },
 } satisfies Record<string, Record<Locale, string>>;
 
 export type BlogKey = keyof typeof blogSlugs;

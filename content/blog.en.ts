@@ -192,7 +192,7 @@ export const postsEn: BlogPost[] = [
         a: "Not necessarily. Pay depends on the role, the company and the contract type. Jobs at foreign companies tend to pay more but require English.",
       },
     ],
-    related: ["curriculo", "clt-pj"],
+    related: ["curriculo", "clt-pj", "checklist"],
   },
   {
     key: "curriculo",
@@ -352,7 +352,7 @@ export const postsEn: BlogPost[] = [
         a: "As a PDF, unless the posting asks for another format. A PDF keeps its formatting on any computer.",
       },
     ],
-    related: ["guia", "clt-pj"],
+    related: ["guia", "clt-pj", "checklist"],
   },
   {
     key: "clt-pj",
@@ -518,6 +518,164 @@ export const postsEn: BlogPost[] = [
         a: "It depends on the activity and revenue. Many professions cannot be MEI, and the yearly revenue cap is low for salaries in dollars. Talk to an accountant.",
       },
     ],
-    related: ["guia", "curriculo"],
+    related: ["guia", "curriculo", "checklist"],
+  },
+  {
+    key: "checklist",
+    slug: blogSlugs.checklist.en,
+    title: "Remote job prep checklist: from résumé to interview",
+    seoTitle: "Remote job checklist: résumé, LinkedIn and video interview",
+    description:
+      "A practical checklist to get ready for a remote job: résumé, LinkedIn, portfolio, equipment, video interview and follow-up after you apply.",
+    category: "Checklist",
+    keywords: [
+      "remote job checklist",
+      "how to prepare for a remote job",
+      "video interview tips",
+      "remote interview preparation",
+      "linkedin for remote jobs",
+    ],
+    datePublished: "2026-12-19",
+    dateModified: "2026-12-19",
+    readingMinutes: 8,
+    answer:
+      "To get ready for a remote job, follow six steps: check that the job accepts people living in Brazil, tailor your résumé to the posting, update LinkedIn, gather proof of your work (portfolio or results), test your internet, camera and microphone, and practice your video interview answers. After applying, write down the date and send a polite follow-up if you hear nothing within a week.",
+    keyPoints: [
+      "First, check the accepted location: it is the most common reason remote applications get rejected.",
+      "One résumé tailored to each job is worth more than ten generic ones.",
+      "Remote companies want to see autonomy and clear written communication.",
+      "Test your equipment the day before the interview, not five minutes before.",
+    ],
+    sections: [
+      {
+        id: "before-you-apply",
+        heading: "What should you check before applying?",
+        blocks: [
+          {
+            type: "p",
+            text: "Spending ten minutes reading the posting carefully saves you from applications that will never get a reply. Tick each item:",
+          },
+          {
+            type: "ul",
+            items: [
+              "**Accepted location:** does the job accept people living in Brazil? On [Vagas Remotas](/en/vagas) it shows on every card.",
+              "**Time zone:** do the working hours fit your routine?",
+              "**Contract type:** CLT, PJ or contractor for a foreign company. See the guide [Remote work in Brazil: CLT or PJ](/en/blog/remote-work-in-brazil-clt-or-pj).",
+              "**Language:** is the posting in English? Then the interview probably will be too.",
+              "**Must-have requirements:** do you meet most of them?",
+            ],
+          },
+        ],
+      },
+      {
+        id: "resume-and-linkedin",
+        heading: "How do you get your résumé and LinkedIn ready?",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Tailor your résumé to the posting.** Use the job's own words to describe experience you really have. See [how to write a résumé for remote jobs](/en/blog/resume-for-remote-jobs).",
+              "**Put results in numbers.** \"Handled 60 customers a day with a 4.8 rating\" says more than \"did customer service\".",
+              "**Mention remote experience.** Projects done from home, work with teams in other cities and tools like Slack, Teams, Trello or Google Drive.",
+              "**Update LinkedIn.** Photo, a headline with the role you want, a short summary and the same experience as your résumé.",
+              "**Turn on \"Open to work\"** with remote selected.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "proof-of-work",
+        heading: "How do you show you deliver from a distance?",
+        blocks: [
+          {
+            type: "p",
+            text: "In remote work nobody sees you working, only what you deliver. So keep proof ready to show:",
+          },
+          {
+            type: "ul",
+            items: [
+              "A portfolio, GitHub or folder with samples (texts, campaigns, spreadsheets, presentations).",
+              "Two or three short stories about problems you solved on your own.",
+              "Recommendations from former colleagues or managers on LinkedIn.",
+              "Certificates for courses related to the job, without overdoing the list.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "equipment",
+        heading: "What equipment should you test before the interview?",
+        blocks: [
+          {
+            type: "table",
+            caption: "Equipment checklist for a video interview",
+            head: ["Item", "How to test", "Plan B"],
+            rows: [
+              ["Internet", "Run a speed test and a video call with a friend", "Phone 4G hotspot"],
+              ["Camera", "Open the camera and check framing and light on your face", "Phone camera on a stand"],
+              ["Microphone and headset", "Record a short audio clip and listen", "Phone headset with mic"],
+              ["Platform", "Install it and join the test room (Zoom, Meet or Teams)", "Browser version"],
+              ["Room", "Check the background and noise at interview time", "The platform's blurred background"],
+            ],
+          },
+          {
+            type: "tip",
+            title: "Tip",
+            text: "Do the full test the day before, at the same time as the interview. That way you find noise, bad light or slow internet with time to fix it.",
+          },
+        ],
+      },
+      {
+        id: "interview",
+        heading: "How do you prepare for the video interview?",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Research the company:** what it does, who its customers are and how remote work runs there.",
+              "**Prepare a one-minute introduction:** who you are, what you have done and why you want this job.",
+              "**Practice answers about remote work:** how you plan your day, how you talk to the team and how you handle deadlines.",
+              "**Use real examples:** the situation, what you did and the result.",
+              "**Have two or three questions for the company,** such as \"How does the team communicate day to day?\".",
+              "**Join five minutes early,** with the camera on, your phone on silent and water nearby.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "after-applying",
+        heading: "What should you do after applying?",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "Log the job, the date, the link and the contact in a spreadsheet.",
+              "If you hear nothing within a week, send the recruiter a short, polite message.",
+              "After the interview, send a thank-you email the same day.",
+              "Keep applying: don't pause your search waiting for a single reply.",
+            ],
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How long does it take to prepare for a remote job?",
+        a: "With a base résumé ready, tailoring it to one job takes 20 to 30 minutes. Interview prep takes one to two hours.",
+      },
+      {
+        q: "Do I need expensive equipment for a video interview?",
+        a: "No. A phone with a good camera, a headset with a mic and stable internet are enough. Light on your face and a quiet room matter most.",
+      },
+      {
+        q: "What do remote companies look for most in an interview?",
+        a: "Autonomy, organization and clear communication, especially in writing, on top of the skills the job needs.",
+      },
+      {
+        q: "Can I use the same résumé for every job?",
+        a: "You can keep a base résumé, but tailor the summary and keywords to each job. It greatly increases replies.",
+      },
+    ],
+    related: ["guia", "curriculo", "clt-pj"],
   },
 ];
