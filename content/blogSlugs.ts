@@ -5,8 +5,8 @@ import type { Locale } from "@/lib/i18n";
 export const blogSlugs = {
   guia: {
     pt: "como-encontrar-vagas-de-emprego-remoto",
-    en: "how-to-find-remote-jobs-in-brazil",
-    es: "como-encontrar-empleo-remoto-en-brasil",
+    en: "how-to-find-remote-jobs",
+    es: "como-encontrar-empleo-remoto",
   },
   curriculo: {
     pt: "curriculo-para-vaga-remota",

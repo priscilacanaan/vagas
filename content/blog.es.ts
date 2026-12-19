@@ -6,13 +6,13 @@ export const postsEs: BlogPost[] = [
   {
     key: "guia",
     slug: blogSlugs.guia.es,
-    title: "Cómo encontrar empleo remoto en Brasil: guía completa",
-    seoTitle: "Empleo remoto en Brasil: cómo encontrarlo (guía completa)",
+    title: "Cómo encontrar empleo remoto en cualquier país: guía completa",
+    seoTitle: "Empleo remoto en cualquier país: cómo encontrarlo (guía completa)",
     description:
-      "Dónde buscar ofertas remotas, qué áreas contratan más, cómo evitar estafas y cómo postularse con opciones reales. Guía paso a paso para quienes viven en Brasil.",
+      "Dónde buscar ofertas remotas, qué áreas contratan más, cómo evitar estafas y cómo postularse con opciones reales. Guía paso a paso para quienes quieren trabajar desde cualquier lugar.",
     category: "Guía completa",
     keywords: [
-      "empleo remoto en Brasil",
+      "empleo remoto internacional",
       "trabajo remoto",
       "trabajo desde casa",
       "cómo conseguir empleo remoto",
@@ -23,7 +23,7 @@ export const postsEs: BlogPost[] = [
     readingMinutes: 11,
     cornerstone: true,
     answer:
-      "Para encontrar empleo remoto en Brasil, busca en sitios que filtran por modalidad remota, como [Vagas Remotas](/es/vagas), en LinkedIn con el filtro \"Remoto\" y en las páginas de empleo de las empresas. Elige un área en la que ya tengas experiencia, adapta tu currículum a cada oferta y revisa siempre el lugar donde la oferta acepta candidatos, porque muchas ofertas remotas solo contratan a quienes viven en un país o estado específico.",
+      "Para encontrar empleo remoto, busca en sitios que filtran por modalidad remota, como [Vagas Remotas](/es/vagas), en LinkedIn con el filtro \"Remoto\" y en las páginas de empleo de las empresas. Elige un área en la que ya tengas experiencia, adapta tu currículum a cada oferta y revisa siempre el lugar donde la oferta acepta candidatos, porque muchas ofertas remotas solo contratan a quienes viven en un país o región específicos.",
     keyPoints: [
       "Remoto no significa \"desde cualquier lugar\": lee siempre el lugar aceptado.",
       "Tecnología, atención al cliente, ventas, marketing, finanzas y educación son las áreas con más ofertas remotas.",
@@ -38,14 +38,15 @@ export const postsEs: BlogPost[] = [
           {
             type: "p",
             text:
-              "Un empleo remoto es aquel en el que el trabajo se hace fuera de la oficina de la empresa, normalmente desde casa, con computadora e internet. En la ley laboral brasileña (CLT), el nombre oficial es **teletrabalho** (teletrabajo). Hay tres modelos principales, y el anuncio debe decir cuál es el de la oferta:",
+              "Un empleo remoto es aquel en el que el trabajo se hace fuera de la oficina de la empresa, normalmente desde casa, con computadora e internet. Hay cuatro modelos principales, y el anuncio debe decir cuál es el de la oferta:",
           },
           {
             type: "ul",
             items: [
               "**100% remoto:** nunca necesitas ir a la oficina. Puede haber encuentros presenciales poco frecuentes, avisados con antelación.",
               "**Híbrido:** parte de la semana en casa y parte en la oficina. Exige vivir cerca de la empresa.",
-              "**Remoto con restricción de lugar:** trabajas desde casa, pero la empresa solo contrata a quienes viven en un país, estado o zona horaria específicos.",
+              "**Remoto con restricción de lugar:** trabajas desde casa, pero la empresa solo contrata a quienes viven en un país, región o zona horaria específicos.",
+              "**Remoto desde cualquier lugar (anywhere):** la empresa acepta candidatos de cualquier país, siempre que cumplas el horario y las reuniones acordadas.",
             ],
           },
           {
@@ -107,8 +108,8 @@ export const postsEs: BlogPost[] = [
           {
             type: "ol",
             items: [
-              "**Lee el lugar aceptado y la zona horaria.** Si la oferta solo acepta a quienes viven en Canadá, por ejemplo, no sirve postularse viviendo en Brasil.",
-              "**Revisa el tipo de contrato.** CLT, PJ o un contrato con una empresa extranjera cambian mucho el valor neto. Mira la guía [Trabajo remoto en Brasil: CLT o PJ](/es/blog/trabajo-remoto-en-brasil-clt-o-pj).",
+              "**Lee el lugar aceptado y la zona horaria.** Si la oferta solo acepta a quienes viven en Canadá, por ejemplo, no sirve postularse viviendo en otro país.",
+              "**Revisa el tipo de contrato.** Empleado, contratista (contractor) o contratación por una empresa intermediaria (EOR) cambian mucho el valor neto. Si vives en Brasil, mira la guía [Trabajo remoto en Brasil: CLT o PJ](/es/blog/trabajo-remoto-en-brasil-clt-o-pj).",
               "**Adapta el currículum.** Usa las mismas palabras del anuncio para describir tu experiencia real. Mira [cómo armar el currículum para empleo remoto](/es/blog/curriculum-para-empleo-remoto).",
               "**Demuestra que trabajas bien por tu cuenta.** Menciona proyectos que llevaste con autonomía, plazos cumplidos y herramientas en línea que usas.",
               "**Postúlate por el enlace oficial.** Abre el anuncio original de la empresa y sigue sus instrucciones.",
@@ -132,7 +133,7 @@ export const postsEs: BlogPost[] = [
               "Salario muy por encima del mercado para un trabajo simple, como dar \"me gusta\" o evaluar productos.",
               "Contacto solo por WhatsApp o Telegram, sin correo de la empresa y sin entrevista.",
               "Piden datos bancarios, contraseñas o foto de documentos antes de cualquier contrato.",
-              "La empresa no tiene sitio web, CNPJ (registro de empresas de Brasil) ni perfil profesional que puedas verificar.",
+              "La empresa no tiene sitio web, registro de empresa ni perfil profesional que puedas verificar.",
             ],
           },
           {
@@ -144,12 +145,12 @@ export const postsEs: BlogPost[] = [
       },
       {
         id: "empresas-extranjeras",
-        heading: "¿Se puede trabajar en remoto para una empresa extranjera viviendo en Brasil?",
+        heading: "¿Se puede trabajar en remoto para una empresa de otro país?",
         blocks: [
           {
             type: "p",
             text:
-              "Sí, pero solo cuando la oferta acepta candidatos en Brasil o en América Latina. En esos casos, la contratación suele ser como prestador de servicios (contractor), con pago en dólares o euros, o por medio de una empresa intermediaria que te contrata en Brasil. Casi siempre se exige inglés. Antes de aceptar, entiende los impuestos y el tipo de cambio, como se explica en la guía [Trabajo remoto en Brasil: CLT o PJ](/es/blog/trabajo-remoto-en-brasil-clt-o-pj).",
+              "Sí, cuando la oferta acepta candidatos del país o la región donde vives, como \"América Latina\", \"Europa\" o \"anywhere\". En esos casos, la contratación suele ser como prestador de servicios (contractor), con pago en dólares o euros, o por medio de una empresa intermediaria (EOR) que te contrata en tu país. Casi siempre se exige inglés. Antes de aceptar, entiende los impuestos y el tipo de cambio de donde vives. Si vives en Brasil, mira la guía [Trabajo remoto en Brasil: CLT o PJ](/es/blog/trabajo-remoto-en-brasil-clt-o-pj).",
           },
         ],
       },
@@ -329,7 +330,7 @@ export const postsEs: BlogPost[] = [
           {
             type: "tip",
             title: "Siguiente paso",
-            text: "Con el currículum listo, mira las [ofertas remotas abiertas](/es/vagas) y la [guía completa para encontrar empleo remoto](/es/blog/como-encontrar-empleo-remoto-en-brasil).",
+            text: "Con el currículum listo, mira las [ofertas remotas abiertas](/es/vagas) y la [guía completa para encontrar empleo remoto](/es/blog/como-encontrar-empleo-remoto).",
           },
         ],
       },
@@ -337,7 +338,7 @@ export const postsEs: BlogPost[] = [
     faq: [
       {
         q: "¿El currículum para empleo remoto necesita foto?",
-        a: "No. En Brasil la foto es opcional y, para ofertas de empresas extranjeras, lo común es no ponerla.",
+        a: "No. En la mayoría de los países la foto es opcional y, en ofertas internacionales, lo común es no ponerla.",
       },
       {
         q: "¿Cuál es el largo ideal del currículum?",
@@ -491,7 +492,7 @@ export const postsEs: BlogPost[] = [
           {
             type: "p",
             text:
-              "Antes de aceptar, confirma que la oferta acepta candidatos en Brasil, en qué moneda y en qué fecha cobras, y habla con un contador sobre los impuestos. Mira también [cómo encontrar empleo remoto](/es/blog/como-encontrar-empleo-remoto-en-brasil).",
+              "Antes de aceptar, confirma que la oferta acepta candidatos en Brasil, en qué moneda y en qué fecha cobras, y habla con un contador sobre los impuestos. Mira también [cómo encontrar empleo remoto](/es/blog/como-encontrar-empleo-remoto).",
           },
         ],
       },
@@ -539,7 +540,7 @@ export const postsEs: BlogPost[] = [
     dateModified: "2026-12-19",
     readingMinutes: 8,
     answer:
-      "Para prepararte para un empleo remoto, sigue seis pasos: revisa si la oferta acepta a quien vive en Brasil, adapta el currículum al anuncio, actualiza LinkedIn, reúne pruebas de tu trabajo (portafolio o resultados), prueba internet, cámara y micrófono, y practica las respuestas de la entrevista por video. Después de postularte, anota la fecha y haz un seguimiento amable si no hay respuesta en una semana.",
+      "Para prepararte para un empleo remoto, sigue seis pasos: revisa si la oferta acepta a quien vive en tu país, adapta el currículum al anuncio, actualiza LinkedIn, reúne pruebas de tu trabajo (portafolio o resultados), prueba internet, cámara y micrófono, y practica las respuestas de la entrevista por video. Después de postularte, anota la fecha y haz un seguimiento amable si no hay respuesta en una semana.",
     keyPoints: [
       "Antes que nada, revisa el lugar aceptado: es el motivo más común de rechazo en empleos remotos.",
       "Un currículum adaptado a cada oferta vale más que diez currículums genéricos.",
@@ -558,9 +559,9 @@ export const postsEs: BlogPost[] = [
           {
             type: "ul",
             items: [
-              "**Lugar aceptado:** ¿la oferta acepta a quien vive en Brasil? En [Vagas Remotas](/es/vagas) aparece en cada tarjeta.",
+              "**Lugar aceptado:** ¿la oferta acepta a quien vive en tu país? En [Vagas Remotas](/es/vagas) aparece en cada tarjeta, en \"Acepta candidatos de\".",
               "**Zona horaria:** ¿el horario de trabajo encaja en tu rutina?",
-              "**Tipo de contrato:** CLT, PJ o contratista para empresa extranjera. Lee la guía [Trabajo remoto en Brasil: CLT o PJ](/es/blog/trabajo-remoto-en-brasil-clt-o-pj).",
+              "**Tipo de contrato:** empleado, contratista o empresa intermediaria (EOR). Si vives en Brasil, lee la guía [Trabajo remoto en Brasil: CLT o PJ](/es/blog/trabajo-remoto-en-brasil-clt-o-pj).",
               "**Idioma:** ¿el anuncio está en inglés? Entonces la entrevista probablemente también.",
               "**Requisitos obligatorios:** ¿cumples al menos la mayoría?",
             ],
