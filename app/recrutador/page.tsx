@@ -4,6 +4,7 @@ import { useEffect, useState, type DragEvent } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, LogOut } from "lucide-react";
 import { card } from "@/components/admin/AdminShell";
 import { site, type Job } from "@/content/data";
+import { clicksLabel, useJobClicks, type JobClicks } from "@/lib/jobClicks";
 import { isManualJob, stageLabel, stageOf, stages, statusForStage, usePipeline, type Stage } from "@/lib/pipeline";
 import { getRecruiterSession, recruiterSignOut } from "@/lib/recrutador";
 import { formatSalary, isArchived, useJobs, type Session } from "@/lib/stores";
@@ -47,9 +48,22 @@ export default function RecruiterPage() {
           Aqui chegam as vagas cadastradas à mão no painel. Arraste o card para outra coluna ou use as setas. Só as vagas em
           “Publicada” aparecem no site.
         </p>
+        <ClicksSummary />
         <Kanban session={session} />
       </main>
     </div>
+  );
+}
+
+function ClicksSummary() {
+  const { jobs, ready } = useJobs();
+  const { total } = useJobClicks();
+  const manual = jobs.filter(isManualJob);
+  if (!ready || !manual.length) return null;
+  return (
+    <p className="mt-4 text-sm text-ink-700">
+      <span className="font-semibold text-ink-900">Cliques nas suas vagas:</span> {clicksLabel(total(manual.map((j) => j.id)))}.
+    </p>
   );
 }
 
@@ -58,6 +72,7 @@ function Kanban({ session }: { session: Session }) {
   const { entries, setStage } = usePipeline();
   const [over, setOver] = useState<Stage | null>(null);
   const manual = jobs.filter(isManualJob);
+  const { of: clicksOf } = useJobClicks();
 
   function move(job: Job, stage: Stage) {
     if (stageOf(job, entries) === stage) return;
@@ -102,7 +117,7 @@ function Kanban({ session }: { session: Session }) {
             </header>
             <ul className="grid min-h-24 content-start gap-3">
               {list.map((j) => (
-                <JobCard key={j.id} job={j} stage={s.key} index={i} entry={entries[j.id]} onMove={(to) => move(j, to)} />
+                <JobCard key={j.id} job={j} stage={s.key} index={i} entry={entries[j.id]} clicks={clicksOf(j.id)} onMove={(to) => move(j, to)} />
               ))}
             </ul>
           </section>
@@ -112,8 +127,8 @@ function Kanban({ session }: { session: Session }) {
   );
 }
 
-function JobCard({ job, stage, index, entry, onMove }: {
-  job: Job; stage: Stage; index: number; entry?: { at: number; by?: string }; onMove: (s: Stage) => void;
+function JobCard({ job, stage, index, entry, clicks, onMove }: {
+  job: Job; stage: Stage; index: number; entry?: { at: number; by?: string }; clicks: JobClicks; onMove: (s: Stage) => void;
 }) {
   const prev = stages[index - 1]?.key;
   const next = stages[index + 1]?.key;
@@ -130,7 +145,8 @@ function JobCard({ job, stage, index, entry, onMove }: {
       {stage === "publicada" && isArchived(job) && (
         <p className="mt-2 rounded bg-danger/10 px-2 py-1 text-xs text-danger">Mais de 30 dias: saiu do site e está no arquivo do superadmin.</p>
       )}
-      <p className="mt-2 text-[11px] text-ink-500">
+      <p className="mt-2 text-[11px] text-ink-700">{clicksLabel(clicks)}</p>
+      <p className="mt-1 text-[11px] text-ink-500">
         {entry ? `Em ${stageLabel(stage)} desde ${formatStamp(entry.at)}${entry.by ? ` · ${entry.by}` : ""}` : `Cadastrada em ${formatStamp(job.createdAt)}`}
       </p>
       <div className="mt-2 flex items-center gap-2">

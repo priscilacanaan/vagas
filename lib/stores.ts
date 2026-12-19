@@ -5,6 +5,7 @@ import { useCallback } from "react";
 import { demoUsers, type AdminUser } from "@/content/admin";
 import { seedJobs, type Job } from "@/content/data";
 import { intlLocale, type Locale } from "@/lib/i18n";
+import { withUtm } from "@/lib/jobClicks";
 import { createLocalStore } from "@/lib/localStore";
 import { receiveNewJob } from "@/lib/pipeline";
 
@@ -43,9 +44,9 @@ export const jobHasPage = (j: Job) => j.hasPage ?? !j.link;
 /** A candidatura é feita pelo formulário do site? Desligado, a página leva ao link (LinkedIn, ATS ou site da empresa). */
 export const jobSiteApply = (j: Job) => j.siteApply ?? !j.link;
 
-/** Para onde o card da vaga leva: a página da vaga no site ou o anúncio original. */
+/** Para onde o card da vaga leva: a página da vaga no site ou o anúncio original (com UTM de origem). */
 export const jobTarget = (j: Job, pagePath: string) =>
-  jobHasPage(j) || !j.link ? { href: `${pagePath}?id=${j.id}`, external: false } : { href: j.link, external: true };
+  jobHasPage(j) || !j.link ? { href: `${pagePath}?id=${j.id}`, external: false } : { href: withUtm(j.link, j.id), external: true };
 
 export function nextJobCode(list: Job[]): string {
   const max = list.reduce((m, j) => Math.max(m, Number(j.code.replace(/\D/g, "")) || 0), 1000);

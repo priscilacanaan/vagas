@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AdminShell, Dialog, PageTitle, card, field, ghost, primary } from "@/components/admin/AdminShell";
 import { can } from "@/content/admin";
 import { areas, contracts, jobStatusLabels, levels, modes, type Job, type JobStatus } from "@/content/data";
+import { clicksLabel, useJobClicks } from "@/lib/jobClicks";
 import { ARCHIVE_AFTER_DAYS, formatSalary, isArchived, jobHasPage, jobSiteApply, nextJobCode, useJobs, type Session } from "@/lib/stores";
 
 const formatStamp = (t: number) =>
@@ -15,11 +16,13 @@ export default function JobsAdminPage() {
 
 function Board({ session }: { session: Session }) {
   const { jobs, upsert, remove } = useJobs();
+  const { of: clicksOf, total: clicksTotal } = useJobClicks();
   const [editing, setEditing] = useState<Job | "nova" | null>(null);
   const [search, setSearch] = useState("");
   const editable = can(session.role, "vagas.editar");
   const archived = jobs.filter((j) => isArchived(j)).length;
   const list = jobs.filter((j) => !isArchived(j) && `${j.title} ${j.code} ${j.company}`.toLowerCase().includes(search.toLowerCase()));
+  const allClicks = clicksTotal(jobs.map((j) => j.id));
 
   return (
     <>
@@ -32,6 +35,10 @@ function Board({ session }: { session: Session }) {
           {can(session.role, "vagas.arquivo") ? <> · <a href="/admin/arquivo" className="font-semibold text-brand-600 underline">Analisar no arquivo</a></> : ", aguardando análise do superadmin"}.
         </p>
       )}
+      <p className="mt-4 text-sm text-ink-700">
+        <span className="font-semibold text-ink-900">Cliques nas vagas:</span> {clicksLabel(allClicks)}.{" "}
+        <span className="text-ink-500">Links de saída levam UTM utm_source=vagas_remotas_online, utm_medium=card_vaga e utm_campaign com o id da vaga.</span>
+      </p>
       <input aria-label="Buscar vaga" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por cargo, código ou empresa" className={`${field} mt-6 max-w-md`} />
       <ul className="mt-5 space-y-3">
         {list.map((j) => (
@@ -42,6 +49,7 @@ function Board({ session }: { session: Session }) {
               <p className="text-sm text-ink-700">
                 {formatSalary(j.salary)} · {jobHasPage(j) ? `Card abre a página da vaga · candidatura ${jobSiteApply(j) ? "pelo site" : "pelo link"}` : j.link ? "Card abre o anúncio original" : "Sem página e sem link"}
               </p>
+              <p className="text-xs text-ink-500">{clicksLabel(clicksOf(j.id))}</p>
             </div>
             {editable && (
               <>
