@@ -125,6 +125,7 @@ function ApplyForm({ job }: { job: Job }) {
   const { t, href } = useLocale();
   const [sent, setSent] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   if (!jobSiteApply(job) && job.link) {
     return (
       <aside className="h-fit rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft lg:sticky lg:top-20">
@@ -136,7 +137,7 @@ function ApplyForm({ job }: { job: Job }) {
   }
   const input = "mt-1 h-11 w-full rounded-[var(--radius-control)] border border-sand-200 bg-paper-raised px-3 text-sm text-ink-900";
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     if (data.site) return; // campo-isca contra robôs
@@ -144,7 +145,8 @@ function ApplyForm({ job }: { job: Job }) {
     if ((data.phone ?? "").replace(/\D/g, "").length < 10) return setError(t.apply.errPhone);
     if (data.resumeUrl && !/^https?:\/\//i.test(data.resumeUrl)) return setError(t.apply.errResume);
     if (!data.consent) return setError(t.apply.errConsent);
-    const a = addApplication({
+    setBusy(true);
+    const result = await addApplication({
       jobId: job.id,
       jobCode: job.code,
       jobTitle: job.title,
@@ -156,8 +158,10 @@ function ApplyForm({ job }: { job: Job }) {
       source: "site",
       recruiterEmail: job.recruiterEmail,
     });
+    setBusy(false);
+    if ("error" in result) return setError(result.error);
     setError("");
-    setSent(a.ticket);
+    setSent(result.application.ticket);
   }
 
   return (
@@ -183,7 +187,7 @@ function ApplyForm({ job }: { job: Job }) {
             <span>{t.apply.consentBefore} <a href={href("/privacidade")} className="underline">{t.apply.consentLink}</a>.</span>
           </label>
           {error && <p role="alert" className="rounded-[var(--radius-control)] bg-danger/10 px-3 py-2 text-danger">{error}</p>}
-          <button className="h-11 rounded-full bg-brand-500 text-sm font-semibold text-white hover:bg-brand-600">{t.apply.submit}</button>
+          <button disabled={busy} className="h-11 rounded-full bg-brand-500 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-60">{t.apply.submit}</button>
         </form>
       )}
     </aside>

@@ -1,7 +1,7 @@
 "use client";
 
-// Publicidade: banners próprios (vendidos por nós) e Google AdSense — modo demonstração.
-import { createLocalStore } from "@/lib/localStore";
+// Publicidade: banners próprios (vendidos por nós) e Google AdSense, guardados no banco.
+import { createRemoteStore } from "@/lib/remoteStore";
 import { adPositions, type Position } from "@/content/ads";
 
 export { adPositions, type Position };
@@ -23,8 +23,8 @@ export type HouseAd = {
 
 export type AdSenseConfig = { publisherId: string; slots: Partial<Record<Position, string>> };
 
-export const houseAdsStore = createLocalStore<HouseAd[]>("vb-anuncios-v3", []);
-export const adSenseStore = createLocalStore<AdSenseConfig>("vb-adsense-v1", { publisherId: "", slots: {} });
+export const houseAdsStore = createRemoteStore<HouseAd[]>("/api/ads", "ads", []);
+export const adSenseStore = createRemoteStore<AdSenseConfig>("/api/settings/adsense", "adsense", { publisherId: "", slots: {} });
 
 export const validPublisher = (id: string) => /^ca-pub-\d{16}$/.test(id);
 export const validSlot = (id: string) => /^\d{6,20}$/.test(id);
@@ -38,11 +38,12 @@ export function today(): string {
 
 export const isRunning = (a: HouseAd, day = today()) => a.active && (!a.start || a.start <= day) && (!a.end || a.end >= day);
 
+/** Conta o clique no banner (no servidor; keepalive para não se perder quando a página muda). */
 export function countClick(id: string) {
-  houseAdsStore.write(houseAdsStore.read().map((a) => (a.id === id ? { ...a, clicks: a.clicks + 1 } : a)));
+  fetch("/api/clicks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "ad", id }), keepalive: true }).catch(() => undefined);
 }
 
-/** Reduz a imagem enviada (largura até 1200 px, WebP) para caber no navegador. */
+/** Reduz a imagem enviada (largura até 1200 px, WebP) para ficar leve no banco. */
 export async function imageToDataUrl(file: File): Promise<string> {
   if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) throw new Error("Use uma imagem PNG, JPG ou WebP.");
   const bitmap = await createImageBitmap(file);

@@ -2,7 +2,8 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { Archive, BarChart3, Bell, Briefcase, ChevronLeft, ChevronRight, ExternalLink, KeyRound, LogOut, Megaphone, Target, UserCheck, Users } from "lucide-react";
-import { can, type Permission } from "@/content/admin";
+import { can, setCustomPermissions, type Permission } from "@/content/admin";
+import { permissionsStore } from "@/lib/permissions";
 import { site } from "@/content/data";
 import { loadSession, signOut, type Session } from "@/lib/session";
 import { useNotices } from "@/lib/stores";
@@ -30,7 +31,11 @@ export function AdminShell({ active, requires, children }: { active: NavKey; req
 
   useEffect(() => {
     setCollapsed(localStorage.getItem("vb-menu") === "recolhido");
-    loadSession("admin").then((s) => {
+    loadSession("admin").then(async (s) => {
+      if (s) {
+        await permissionsStore.refresh();
+        setCustomPermissions(permissionsStore.read());
+      }
       if (!s) window.location.replace("/admin/login");
       else if (requires && !can(s.role, requires)) window.location.replace("/admin");
       else setSession(s);
