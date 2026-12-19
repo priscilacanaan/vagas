@@ -14,7 +14,8 @@ export const pt = {
     privacyTitle: "Política de privacidade",
   },
   nav: {
-    jobs: "Vagas",
+    myJob: "Minha vaga",
+    companyAdvertise: "Empresa anuncia",
     blog: "Blog",
     saved: (n: number) => `Vagas salvas (${n})`,
     restricted: "Área restrita",
@@ -22,7 +23,6 @@ export const pt = {
   },
   footer: {
     tagline: "vagas reais com link para o anúncio original.",
-    advertise: "Anuncie",
     privacy: "Privacidade",
     cookies: "Cookies",
     terms: "Termos de uso",

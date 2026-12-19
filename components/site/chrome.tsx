@@ -14,21 +14,25 @@ export function Header() {
   const { t, href } = useLocale();
   return (
     <header className="sticky top-0 z-40 border-b border-sand-200 bg-paper/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 sm:flex-nowrap sm:gap-3 sm:px-4 sm:py-3">
         <a href={href("/")} className="font-display flex items-center gap-1 whitespace-nowrap text-[15px] text-ink-900 sm:gap-2 sm:text-lg">
           <Briefcase className="size-5 text-brand-500" aria-hidden /> {site.brandName}
         </a>
-        <nav className="flex items-center gap-0.5 text-sm sm:gap-2">
-          <a href={href("/vagas")} className="rounded-full px-1.5 py-2 sm:px-3 text-ink-700 hover:bg-sand-100">{t.nav.jobs}</a>
-          <a href={href("/blog")} className="rounded-full px-1.5 py-2 sm:px-3 text-ink-700 hover:bg-sand-100">{t.nav.blog}</a>
-          <a href={href("/favoritas")} aria-label={t.nav.saved(favorites.length)} className="inline-flex items-center gap-1 rounded-full px-1.5 py-2 text-ink-700 hover:bg-sand-100 sm:px-3">
+        {/* No celular os links descem para uma segunda linha; no computador ficam ao lado dos ícones. */}
+        <nav className="order-last -mx-1.5 flex w-full items-center gap-1 overflow-x-auto whitespace-nowrap text-sm sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:gap-2">
+          <a href={href("/vagas")} className="rounded-full px-2.5 py-1.5 font-medium text-ink-900 hover:bg-sand-100 sm:px-3 sm:py-2">{t.nav.myJob}</a>
+          <a href={href("/anuncie")} className="rounded-full px-2.5 py-1.5 font-medium text-ink-900 hover:bg-sand-100 sm:px-3 sm:py-2">{t.nav.companyAdvertise}</a>
+          <a href={href("/blog")} className="rounded-full px-2.5 py-1.5 text-ink-700 hover:bg-sand-100 sm:px-3 sm:py-2">{t.nav.blog}</a>
+        </nav>
+        <div className="ml-auto flex items-center gap-1 text-sm sm:ml-0 sm:gap-2">
+          <a href={href("/favoritas")} aria-label={t.nav.saved(favorites.length)} className="inline-flex items-center gap-1 rounded-full px-2 py-2 text-ink-700 hover:bg-sand-100 sm:px-3">
             <Heart className="size-4" /> {favorites.length > 0 && favorites.length}
           </a>
           <LanguageSwitcher />
-          <a href="/admin/login" aria-label={t.nav.restricted} className="inline-flex items-center gap-1.5 rounded-full border border-sand-200 bg-paper-raised px-2 py-2 font-medium sm:px-4 text-ink-900 hover:border-ink-500">
-            <CircleUserRound className="size-4" /> <span className="hidden md:inline">{t.nav.restricted}</span>
+          <a href="/admin/login" aria-label={t.nav.restricted} className="inline-flex items-center gap-1.5 rounded-full border border-sand-200 bg-paper-raised px-2.5 py-2 font-medium text-ink-900 hover:border-ink-500 sm:px-4">
+            <CircleUserRound className="size-4" /> <span className="hidden lg:inline">{t.nav.restricted}</span>
           </a>
-        </nav>
+        </div>
       </div>
     </header>
   );
@@ -78,8 +82,9 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-10 text-sm">
         <p>{site.brandName} · {t.footer.tagline}</p>
         <p className="flex flex-wrap gap-4">
+          <a href={href("/vagas")} className="hover:text-white">{t.nav.myJob}</a>
+          <a href={href("/anuncie")} className="hover:text-white">{t.nav.companyAdvertise}</a>
           <a href={href("/blog")} className="hover:text-white">{t.nav.blog}</a>
-          <a href={href("/anuncie")} className="hover:text-white">{t.footer.advertise}</a>
           <a href={href("/privacidade")} className="hover:text-white">{t.footer.privacy}</a>
           <button type="button" onClick={() => { localStorage.removeItem("vb-cookies"); window.location.reload(); }} className="hover:text-white">{t.footer.cookies}</button>
           <a href={href("/termos")} className="hover:text-white">{t.footer.terms}</a>

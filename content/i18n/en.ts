@@ -15,7 +15,8 @@ export const en: Messages = {
     privacyTitle: "Privacy policy",
   },
   nav: {
-    jobs: "Jobs",
+    myJob: "My job",
+    companyAdvertise: "Companies advertise",
     blog: "Blog",
     saved: (n) => `Saved jobs (${n})`,
     restricted: "Staff login",
@@ -23,7 +24,6 @@ export const en: Messages = {
   },
   footer: {
     tagline: "real jobs linking to the original posting.",
-    advertise: "Advertise",
     privacy: "Privacy",
     cookies: "Cookies",
     terms: "Terms of use",

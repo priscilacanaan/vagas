@@ -15,7 +15,8 @@ export const es: Messages = {
     privacyTitle: "Política de privacidad",
   },
   nav: {
-    jobs: "Empleos",
+    myJob: "Mi empleo",
+    companyAdvertise: "Empresas anuncian",
     blog: "Blog",
     saved: (n) => `Ofertas guardadas (${n})`,
     restricted: "Área restringida",
@@ -23,7 +24,6 @@ export const es: Messages = {
   },
   footer: {
     tagline: "ofertas reales con enlace al anuncio original.",
-    advertise: "Anúnciate",
     privacy: "Privacidad",
     cookies: "Cookies",
     terms: "Términos de uso",
