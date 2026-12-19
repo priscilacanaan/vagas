@@ -7,7 +7,7 @@ import { JobCard } from "@/components/site/JobCard";
 import { useLocale } from "@/components/site/LocaleProvider";
 import type { Job } from "@/content/data";
 import { addApplication } from "@/lib/crm";
-import { formatSalary, isPublic, jobHasPage, useFavorites, useJobs } from "@/lib/stores";
+import { formatSalary, isPublic, jobHasPage, jobSiteApply, useFavorites, useJobs } from "@/lib/stores";
 
 export function JobView() {
   const { t, href, value, place, locale } = useLocale();
@@ -98,7 +98,7 @@ function ApplyForm({ job }: { job: Job }) {
   const { t, href } = useLocale();
   const [sent, setSent] = useState("");
   const [error, setError] = useState("");
-  if (job.link) {
+  if (!jobSiteApply(job) && job.link) {
     return (
       <aside className="h-fit rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft lg:sticky lg:top-20">
         <h2 className="font-display text-2xl">{t.apply.title}</h2>

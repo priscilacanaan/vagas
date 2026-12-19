@@ -46,6 +46,8 @@ export type Job = {
   link?: string;
   /** Página própria da vaga no site: o card abre a página com a descrição. Sem valor = só quando não há link. */
   hasPage?: boolean;
+  /** Recrutamento pelo site: a página mostra o formulário de candidatura. Desligado = o botão leva ao link (LinkedIn/ATS). Sem valor = só quando não há link. */
+  siteApply?: boolean;
   requirements: string[];
   benefits: string[];
   status: JobStatus;

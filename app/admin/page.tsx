@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AdminShell, Dialog, PageTitle, card, field, ghost, primary } from "@/components/admin/AdminShell";
 import { can } from "@/content/admin";
 import { areas, contracts, jobStatusLabels, levels, modes, type Job, type JobStatus } from "@/content/data";
-import { ARCHIVE_AFTER_DAYS, formatSalary, isArchived, jobHasPage, nextJobCode, useJobs, type Session } from "@/lib/stores";
+import { ARCHIVE_AFTER_DAYS, formatSalary, isArchived, jobHasPage, jobSiteApply, nextJobCode, useJobs, type Session } from "@/lib/stores";
 
 const formatStamp = (t: number) =>
   new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
@@ -40,7 +40,7 @@ function Board({ session }: { session: Session }) {
               <p className="text-xs text-ink-500">{j.code} · {j.company} · incluída em {formatStamp(j.createdAt)}</p>
               <p className="font-display text-lg text-ink-900">{j.title}</p>
               <p className="text-sm text-ink-700">
-                {formatSalary(j.salary)} · {jobHasPage(j) ? "Card abre a página da vaga" : j.link ? "Card abre o anúncio original" : "Sem página e sem link"}
+                {formatSalary(j.salary)} · {jobHasPage(j) ? `Card abre a página da vaga · candidatura ${jobSiteApply(j) ? "pelo site" : "pelo link"}` : j.link ? "Card abre o anúncio original" : "Sem página e sem link"}
               </p>
             </div>
             {editable && (
@@ -84,6 +84,7 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
   const [error, setError] = useState("");
   // Vaga nova cadastrada à mão: com página própria por padrão.
   const [hasPage, setHasPage] = useState(job ? jobHasPage(job) : true);
+  const [siteApply, setSiteApply] = useState(job ? jobSiteApply(job) : true);
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -92,6 +93,7 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
     const link = (d.link ?? "").trim();
     if (link && !/^https?:\/\//i.test(link)) return setError("O link de destino precisa começar com http:// ou https://.");
     if (!hasPage && !link) return setError("Sem página da vaga, informe o link de destino para o card abrir.");
+    if (hasPage && !siteApply && !link) return setError("Sem recrutamento pelo site, informe o link do LinkedIn, ATS ou site da empresa.");
     if (hasPage && !(d.description ?? "").trim()) return setError("Com página da vaga, escreva a descrição que vai aparecer nela.");
     const lines = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
     onSave({
@@ -104,7 +106,7 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
       recruiterEmail: job?.recruiterEmail,
       title: d.title.trim(), company: d.company.trim(), area: d.area, level: d.level, mode: d.mode, contract: d.contract,
       location: (d.location ?? "").trim() || undefined,
-      salary: Math.max(0, Number(d.salary) || 0), description: (d.description ?? "").trim(), link: link || undefined, hasPage,
+      salary: Math.max(0, Number(d.salary) || 0), description: (d.description ?? "").trim(), link: link || undefined, hasPage, siteApply: hasPage ? siteApply : false,
       requirements: lines(d.requirements), benefits: lines(d.benefits),
     });
   }
@@ -131,24 +133,21 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
         {text("title", "Cargo", job?.title)}
         {text("company", "Empresa", job?.company)}
         {text("location", "Local (ex.: Brasil, São Paulo)", job?.location)}
-        <div className="flex items-center justify-between gap-4 rounded-[var(--radius-control)] border border-sand-200 p-3 sm:col-span-2">
-          <div className="text-xs text-ink-700">
-            <p className="font-semibold text-ink-900">Página da vaga no site</p>
-            <p className="mt-0.5">{hasPage ? "Sim: o card abre uma página com a descrição, requisitos e benefícios." : "Não: o card abre direto o link de destino."}</p>
-          </div>
-          <span className="ml-auto text-sm font-semibold text-ink-900">{hasPage ? "Sim" : "Não"}</span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={hasPage}
-            aria-label="Página da vaga no site"
-            onClick={() => setHasPage(!hasPage)}
-            className={`relative h-7 w-12 shrink-0 rounded-full transition ${hasPage ? "bg-brand-500" : "bg-sand-200"}`}
-          >
-            <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all ${hasPage ? "left-6" : "left-1"}`} />
-          </button>
-        </div>
-        {text("link", hasPage ? "Link do anúncio original (opcional: vira o botão de candidatura)" : "Link de destino (obrigatório sem página)", job?.link, "url")}
+        <Toggle
+          label="Página da vaga no site"
+          on={hasPage}
+          onChange={setHasPage}
+          hint={hasPage ? "Sim: o card abre uma página com a descrição, requisitos e benefícios." : "Não: o card abre direto o link de destino."}
+        />
+        {hasPage && (
+          <Toggle
+            label="Recrutamento pelo site"
+            on={siteApply}
+            onChange={setSiteApply}
+            hint={siteApply ? "Sim: a página mostra o formulário de candidatura do site." : "Não: a página descreve a vaga e o botão leva ao link (LinkedIn, ATS ou site da empresa)."}
+          />
+        )}
+        {text("link", !hasPage ? "Link de destino (obrigatório sem página)" : siteApply ? "Link do anúncio original (opcional)" : "Link de candidatura: LinkedIn, ATS ou site (obrigatório)", job?.link, "url")}
         {select("area", "Área", areas, job?.area)}
         {select("level", "Nível", levels, job?.level)}
         {select("mode", "Modalidade", modes, job?.mode)}
@@ -161,5 +160,27 @@ function Editor({ job, code, onClose, onSave }: { job?: Job; code: string; onClo
         <button className={`${primary} sm:col-span-2`}>Salvar vaga</button>
       </form>
     </Dialog>
+  );
+}
+
+function Toggle({ label, hint, on, onChange }: { label: string; hint: string; on: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <div className="flex items-center justify-between gap-4 rounded-[var(--radius-control)] border border-sand-200 p-3 sm:col-span-2">
+      <div className="text-xs text-ink-700">
+        <p className="font-semibold text-ink-900">{label}</p>
+        <p className="mt-0.5">{hint}</p>
+      </div>
+      <span className="ml-auto text-sm font-semibold text-ink-900">{on ? "Sim" : "Não"}</span>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={on}
+        aria-label={label}
+        onClick={() => onChange(!on)}
+        className={`relative h-7 w-12 shrink-0 rounded-full transition ${on ? "bg-brand-500" : "bg-sand-200"}`}
+      >
+        <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all ${on ? "left-6" : "left-1"}`} />
+      </button>
+    </div>
   );
 }

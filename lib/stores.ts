@@ -38,6 +38,9 @@ export const isPublic = (j: Job, now = Date.now()) => j.status === "aberta" && !
 /** A vaga tem página própria no site? Ligado no painel; vagas antigas sem a opção só têm página quando não há link. */
 export const jobHasPage = (j: Job) => j.hasPage ?? !j.link;
 
+/** A candidatura é feita pelo formulário do site? Desligado, a página leva ao link (LinkedIn, ATS ou site da empresa). */
+export const jobSiteApply = (j: Job) => j.siteApply ?? !j.link;
+
 /** Para onde o card da vaga leva: a página da vaga no site ou o anúncio original. */
 export const jobTarget = (j: Job, pagePath: string) =>
   jobHasPage(j) || !j.link ? { href: `${pagePath}?id=${j.id}`, external: false } : { href: j.link, external: true };
