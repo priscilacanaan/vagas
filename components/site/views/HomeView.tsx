@@ -1,6 +1,6 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { AdSlot } from "@/components/site/AdSlot";
 import { JobGrid } from "@/components/site/JobGrid";
 import { useLocale } from "@/components/site/LocaleProvider";
@@ -21,7 +21,11 @@ export function HomeView() {
           <h1 className="font-display text-4xl md:text-6xl">
             {t.home.heroBefore}<em className="text-accent-300">{t.home.heroEm}</em>{t.home.heroAfter}
           </h1>
-          <p className="mt-4 text-white/70">{t.home.openCount(open.length)}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">{t.home.heroSubtitle}</p>
+          <a href={href("/blog")} className="mt-6 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent-300 px-7 font-semibold text-night-900 hover:bg-white">
+            {t.home.heroCta} <ArrowRight className="size-4" />
+          </a>
+          <p className="mt-6 text-sm text-white/60">{t.home.openCount(open.length)}</p>
           <form action={href("/vagas")} className="mt-8 grid gap-2 rounded-[1.5rem] bg-paper-raised p-3 text-left md:grid-cols-[1fr_12rem_12rem_auto]">
             <label className="sr-only" htmlFor="q">{t.home.searchPlaceholder}</label>
             <input id="q" name="q" placeholder={t.home.searchPlaceholder} className="h-12 rounded-full border border-sand-200 px-4 text-ink-900" />

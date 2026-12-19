@@ -35,9 +35,11 @@ export const pt = {
     accept: "Aceitar",
   },
   home: {
-    heroBefore: "Seu próximo trabalho ",
-    heroEm: "remoto",
+    heroBefore: "Sua vaga certa ",
+    heroEm: "+ preparo para conquistá-la!",
     heroAfter: "",
+    heroSubtitle: "Vagas remotas abertas para quem está no Brasil e guias práticos de currículo, entrevista e inglês para você chegar pronto.",
+    heroCta: "Comece a se preparar",
     openCount: (n: number) => `${n} vagas abertas, cada uma com o local onde aceita candidatos`,
     searchPlaceholder: "Cargo ou empresa",
     area: "Área",
