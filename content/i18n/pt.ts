@@ -77,6 +77,8 @@ export const pt = {
     benefits: "Benefícios",
     similar: "Vagas parecidas",
     salaryOpen: "A combinar",
+    applyOriginal: "Candidatar-se no anúncio original",
+    applyOriginalText: "A candidatura é feita no site da empresa ou no anúncio original.",
   },
   apply: {
     title: "Candidatar-se",

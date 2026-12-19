@@ -42,8 +42,10 @@ export type Job = {
   /** Salário mensal em reais. 0 = a combinar. */
   salary: number;
   description: string;
-  /** Link de destino: quando preenchido, a vaga abre esta página em vez dos detalhes. */
+  /** Link do anúncio original (onde a pessoa se candidata). */
   link?: string;
+  /** Página própria da vaga no site: o card abre a página com a descrição. Sem valor = só quando não há link. */
+  hasPage?: boolean;
   requirements: string[];
   benefits: string[];
   status: JobStatus;

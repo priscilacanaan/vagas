@@ -78,6 +78,8 @@ export const es: Messages = {
     benefits: "Beneficios",
     similar: "Ofertas similares",
     salaryOpen: "A convenir",
+    applyOriginal: "Postularse en el anuncio original",
+    applyOriginalText: "La postulación se hace en el sitio de la empresa o en el anuncio original.",
   },
   apply: {
     title: "Postularse",

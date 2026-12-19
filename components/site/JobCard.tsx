@@ -3,12 +3,13 @@
 import { Heart } from "lucide-react";
 import type { Job } from "@/content/data";
 import { useLocale } from "@/components/site/LocaleProvider";
-import { formatSalary, useFavorites } from "@/lib/stores";
+import { formatSalary, jobTarget, useFavorites } from "@/lib/stores";
 
 export function JobCard({ job }: { job: Job }) {
   const { favorites, toggle } = useFavorites();
   const saved = favorites.includes(job.id);
   const { t, href, value, place, locale } = useLocale();
+  const target = jobTarget(job, href("/vaga"));
   return (
     <article className="relative flex flex-col rounded-[var(--radius-card)] bg-paper-raised p-5 shadow-soft transition hover:shadow-lift">
       <button
@@ -22,7 +23,7 @@ export function JobCard({ job }: { job: Job }) {
       </button>
       <p className="pr-10 text-xs uppercase tracking-[0.14em] text-ink-500">{value(job.area)}</p>
       <h3 className="font-display mt-1 pr-10 text-xl text-ink-900">
-        <a href={job.link || `${href("/vaga")}?id=${job.id}`} target={job.link ? "_blank" : undefined} rel={job.link ? "noopener noreferrer" : undefined} className="after:absolute after:inset-0">{job.title}</a>
+        <a href={target.href} target={target.external ? "_blank" : undefined} rel={target.external ? "noopener noreferrer" : undefined} className="after:absolute after:inset-0">{job.title}</a>
       </h3>
       <p className="mt-1 text-sm text-ink-700">{job.company}</p>
       {job.location && <p className="mt-2 text-sm text-ink-500">{place(job.location)}</p>}
