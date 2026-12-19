@@ -36,9 +36,11 @@ export const es: Messages = {
     accept: "Aceptar",
   },
   home: {
-    heroBefore: "Tu próximo trabajo ",
-    heroEm: "remoto",
+    heroBefore: "Tu vacante ideal ",
+    heroEm: "+ ¡la preparación para conseguirla!",
     heroAfter: "",
+    heroSubtitle: "Vacantes remotas abiertas para quien está en Brasil y guías prácticas de currículum, entrevista e inglés para que llegues preparado.",
+    heroCta: "Empieza a prepararte",
     openCount: (n) => `${n} ofertas abiertas, cada una con el lugar donde acepta candidatos`,
     searchPlaceholder: "Puesto o empresa",
     area: "Área",
