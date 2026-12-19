@@ -7,6 +7,7 @@ import { JobCard } from "@/components/site/JobCard";
 import { useLocale } from "@/components/site/LocaleProvider";
 import type { Job } from "@/content/data";
 import { addApplication } from "@/lib/crm";
+import { countJobClick, withUtm } from "@/lib/jobClicks";
 import { formatSalary, isPublic, jobHasPage, jobSiteApply, useFavorites, useJobs } from "@/lib/stores";
 
 export function JobView() {
@@ -31,7 +32,7 @@ export function JobView() {
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <h1 className="font-display text-3xl text-ink-900">{job.title}</h1>
         <p className="mt-2 text-ink-700">{job.company}</p>
-        <a href={job.link} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-11 items-center rounded-full bg-brand-500 px-6 text-sm font-semibold text-white hover:bg-brand-600">{t.job.applyOriginal}</a>
+        <a href={withUtm(job.link, job.id)} target="_blank" rel="noopener noreferrer" onClick={() => countJobClick(job.id, "saida")} className="mt-6 inline-flex h-11 items-center rounded-full bg-brand-500 px-6 text-sm font-semibold text-white hover:bg-brand-600">{t.job.applyOriginal}</a>
       </div>
     );
   }
@@ -103,7 +104,7 @@ function ApplyForm({ job }: { job: Job }) {
       <aside className="h-fit rounded-[var(--radius-card)] bg-paper-raised p-6 shadow-soft lg:sticky lg:top-20">
         <h2 className="font-display text-2xl">{t.apply.title}</h2>
         <p className="mt-3 text-sm text-ink-700">{t.job.applyOriginalText}</p>
-        <a href={job.link} target="_blank" rel="noopener noreferrer" className="mt-4 flex h-11 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-white hover:bg-brand-600">{t.job.applyOriginal}</a>
+        <a href={withUtm(job.link, job.id)} target="_blank" rel="noopener noreferrer" onClick={() => countJobClick(job.id, "saida")} className="mt-4 flex h-11 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-white hover:bg-brand-600">{t.job.applyOriginal}</a>
       </aside>
     );
   }

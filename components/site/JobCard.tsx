@@ -3,6 +3,7 @@
 import { Heart } from "lucide-react";
 import type { Job } from "@/content/data";
 import { useLocale } from "@/components/site/LocaleProvider";
+import { countJobClick } from "@/lib/jobClicks";
 import { formatSalary, jobTarget, useFavorites } from "@/lib/stores";
 
 export function JobCard({ job }: { job: Job }) {
@@ -23,7 +24,16 @@ export function JobCard({ job }: { job: Job }) {
       </button>
       <p className="pr-10 text-xs uppercase tracking-[0.14em] text-ink-500">{value(job.area)}</p>
       <h3 className="font-display mt-1 pr-10 text-xl text-ink-900">
-        <a href={target.href} target={target.external ? "_blank" : undefined} rel={target.external ? "noopener noreferrer" : undefined} className="after:absolute after:inset-0">{job.title}</a>
+        <a
+          href={target.href}
+          target={target.external ? "_blank" : undefined}
+          rel={target.external ? "noopener noreferrer" : undefined}
+          onClick={() => countJobClick(job.id, "card")}
+          onAuxClick={(e) => e.button === 1 && countJobClick(job.id, "card")}
+          className="after:absolute after:inset-0"
+        >
+          {job.title}
+        </a>
       </h3>
       <p className="mt-1 text-sm text-ink-700">{job.company}</p>
       {job.location && <p className="mt-2 text-sm text-ink-500">{place(job.location)}</p>}
