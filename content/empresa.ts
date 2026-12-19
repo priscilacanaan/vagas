@@ -1,11 +1,11 @@
-// Vagas da empresa enviadas pela Priscila em 19/12/2026, cadastradas como estão
+// Vagas da Contabilizei enviadas pela Priscila em 19/12/2026, cadastradas como estão
 // (mesmos cargos, textos, faixas salariais e cópias "Equipe 2–5").
 // Entram como vagas manuais do painel: página própria no site ("Página: Sim"),
 // candidatura pelo formulário do site e sem link externo (nenhum link foi enviado).
 import type { Job } from "@/content/data";
 
-/** Nome da empresa: não foi informado na lista. Trocar aqui quando a Priscila confirmar. */
-export const COMPANY_NAME = "Confidencial";
+/** Nome da empresa, informado pela Priscila em 19/12/2026. */
+export const COMPANY_NAME = "Contabilizei";
 
 type Row = {
   title: string;
