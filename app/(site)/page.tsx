@@ -1,16 +1,16 @@
 "use client";
 
-import { Fragment } from "react";
 import { Search } from "lucide-react";
 import { AdSlot } from "@/components/site/AdSlot";
-import { JobCard } from "@/components/site/JobCard";
+import { JobGrid } from "@/components/site/JobGrid";
 import { areas } from "@/content/data";
 import { useJobs, isPublic } from "@/lib/stores";
 
 export default function Home() {
   const { jobs } = useJobs();
   const open = jobs.filter((j) => isPublic(j));
-  const featured = open.filter((j) => j.highlight).slice(0, 6);
+  // 12 destaques: primeiro as vagas marcadas como destaque, depois as mais recentes.
+  const featured = [...open.filter((j) => j.highlight), ...open.filter((j) => !j.highlight).sort((a, b) => b.createdAt - a.createdAt)].slice(0, 12);
 
   return (
     <>
@@ -42,16 +42,8 @@ export default function Home() {
           <h2 id="destaques" className="font-display text-3xl text-ink-900">Vagas em destaque</h2>
           <a href="/vagas" className="text-sm font-medium text-brand-600 underline">Ver todas</a>
         </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((j, i) => (
-            <Fragment key={j.id}>
-              <JobCard job={j} />
-              {i === 2 && featured.length > 3 && (
-                <div className="py-2 sm:col-span-2 lg:col-span-3"><AdSlot position="lista" index={1} /></div>
-              )}
-            </Fragment>
-          ))}
-        </div>
+        {/* 12 vagas, com um anúncio visual a cada 4 (fecha 5 linhas certinhas) e banner a cada 2 linhas */}
+        <JobGrid jobs={featured} jobsPerCardAd={4} />
       </section>
 
       <section className="mx-auto max-w-6xl px-4" aria-labelledby="areas">
