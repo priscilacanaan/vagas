@@ -2,8 +2,8 @@ import type { Messages } from "./pt";
 
 export const es: Messages = {
   meta: {
-    tagline: "Empleos remotos abiertos a personas en todo Brasil",
-    homeTitle: "Vagas Remotas: empleos remotos abiertos a personas en todo Brasil",
+    tagline: "Empleos remotos para trabajar desde cualquier lugar",
+    homeTitle: "Vagas Remotas: empleos remotos para trabajar desde cualquier lugar",
     homeDescription: "Ofertas de empleo remoto seleccionadas, cada una con el lugar donde acepta candidatos y el enlace al anuncio original.",
     jobsTitle: "Empleos remotos abiertos",
     jobsDescription: "Ofertas de empleo remoto con filtros por área, modalidad, contrato y nivel.",
@@ -39,7 +39,7 @@ export const es: Messages = {
     heroBefore: "Tu vacante ideal ",
     heroEm: "+ ¡la preparación para conseguirla!",
     heroAfter: "",
-    heroSubtitle: "Vacantes remotas abiertas para quien está en Brasil y guías prácticas de currículum, entrevista e inglés para que llegues preparado.",
+    heroSubtitle: "Vacantes remotas de empresas de varios países y guías prácticas de currículum, entrevista e inglés para que llegues preparado.",
     heroCta: "Empieza a prepararte",
     openCount: (n) => `${n} ofertas abiertas, cada una con el lugar donde acepta candidatos`,
     searchPlaceholder: "Puesto o empresa",
@@ -66,6 +66,7 @@ export const es: Messages = {
     empty: "No hay ofertas con estos filtros. Prueba a limpiar la búsqueda.",
   },
   job: {
+    acceptsFrom: "Acepta candidatos de",
     closed: "Esta oferta ya no está abierta.",
     loading: "Cargando oferta…",
     seeOpen: "Ver ofertas abiertas",
@@ -143,7 +144,7 @@ export const es: Messages = {
   },
   blog: {
     title: "Blog de carrera y trabajo remoto",
-    description: "Guías prácticas para conseguir empleo remoto desde Brasil: dónde encontrar ofertas, cómo armar el currículum, CLT o PJ y cómo trabajar para empresas extranjeras.",
+    description: "Guías prácticas para conseguir empleo remoto: dónde encontrar ofertas, cómo armar el currículum, cómo elegir el tipo de contrato y cómo trabajar para empresas de otros países.",
     breadcrumb: "Ruta de navegación",
     home: "Inicio",
     startHere: "Empieza aquí",

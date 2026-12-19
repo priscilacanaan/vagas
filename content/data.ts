@@ -2,7 +2,7 @@
 
 export const site = {
   brandName: "Vagas Remotas",
-  tagline: "Vagas de emprego remoto para todo o Brasil",
+  tagline: "Vagas de emprego remoto em qualquer lugar do mundo",
 };
 
 export const areas = [

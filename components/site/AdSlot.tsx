@@ -6,12 +6,27 @@ import { adPositions, adSenseStore, countClick, houseAdsStore, isRunning, validP
 
 const sessionStart = Math.floor(Math.random() * 1000);
 
+/** Diz se a posição tem algo para mostrar (banner próprio ativo ou AdSense configurado e aceito). */
+export function useHasAd(position: Position) {
+  const { value: ads } = houseAdsStore.useValue();
+  const { value: adsense } = adSenseStore.useValue();
+  const [consent, setConsent] = useState(false);
+  useEffect(() => {
+    const read = () => setConsent(localStorage.getItem("vb-cookies") === "aceito");
+    read();
+    window.addEventListener("vb-cookies-change", read);
+    return () => window.removeEventListener("vb-cookies-change", read);
+  }, []);
+  if (ads.some((a) => a.position === position && isRunning(a))) return true;
+  return consent && validPublisher(adsense.publisherId) && validSlot(adsense.slots[position] ?? "");
+}
+
 /**
  * Espaço publicitário. Ordem de prioridade:
  * 1. banner próprio ativo para a posição; 2. Google AdSense (só com consentimento);
- * 3. aviso de espaço disponível.
+ * 3. aviso de espaço disponível (só se `placeholder` for verdadeiro; senão o espaço some).
  */
-export function AdSlot({ position, index = 0 }: { position: Position; index?: number }) {
+export function AdSlot({ position, index = 0, placeholder = true }: { position: Position; index?: number; placeholder?: boolean }) {
   const { t, href } = useLocale();
   const { value: ads, ready } = houseAdsStore.useValue();
   const { value: adsense } = adSenseStore.useValue();
@@ -32,6 +47,7 @@ export function AdSlot({ position, index = 0 }: { position: Position; index?: nu
   const slot = adsense.slots[position] ?? "";
   const useAdSense = !house && consent && validPublisher(adsense.publisherId) && validSlot(slot);
   const size = adPositions.find((p) => p.key === position)!.size;
+  if (!house && !useAdSense && !placeholder) return null;
 
   if (position === "cartao") {
     return <CardAd house={house} adsense={useAdSense ? { client: adsense.publisherId, slot } : undefined} size={size} />;

@@ -12,7 +12,7 @@ export function GET() {
   const body = [
     `# ${site.brandName}`,
     "",
-    `> ${site.tagline}. Cada vaga mostra o local onde aceita candidatos e o link para o anúncio original. O blog tem guias de carreira para quem busca trabalho remoto morando no Brasil. O site está em português, inglês (/en) e espanhol (/es).`,
+    `> ${site.tagline}. Cada vaga mostra o local onde aceita candidatos e o link para o anúncio original. O blog tem guias de carreira para quem busca trabalho remoto. O site está em português, inglês (/en) e espanhol (/es).`,
     "",
     "## Páginas principais",
     "",
