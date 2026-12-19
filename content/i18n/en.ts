@@ -110,19 +110,12 @@ export const en: Messages = {
   advertise: {
     title: "Advertise on Vagas Remotas",
     intro: "Put your company, course or service in front of people looking for remote work.",
-    price: "Price on request",
-    options: [
-      { name: "Featured job", items: ["Your job shows at the top of the list", "Featured badge on the card", "Runs for 15 days"] },
-      { name: "Job bundle", items: ["Several jobs posted at once", "All jobs in the bundle featured", "Report on views and applications"] },
+    plans: [
+      { name: "Featured job", price: "R$ 49", period: "for 30 days", items: ["Your job at the top of the list", "Featured badge on the card", "Stays live for 30 days"] },
+      { name: "Job-card-sized ad", price: "R$ 150", period: "per month", items: ["600 x 400 px image", "Shown among the jobs, every 7 jobs", "Links straight to your site"] },
+      { name: "Full-width banner", price: "R$ 250", period: "per month", items: ["728 x 90 px on desktop", "320 x 100 px on mobile", "Shown between rows of jobs"] },
+      { name: "Company bundle", price: "R$ 390", period: "per month", items: ["3 featured jobs", "1 full-width banner", "Best price if you hire often"] },
     ],
-    bannerName: "Page banner",
-    positions: {
-      home: "Home page, below the search",
-      lista: "Between jobs (every 2 rows on the list; after the 1st row on featured jobs)",
-      vaga: "Job page, below the description",
-      cartao: "In the job list, every 7 jobs, the size of a job card (visual ad)",
-      rodape: "Footer of every page",
-    },
     rulesTitle: "Rules",
     rules: "To book, contact our team. Ads that charge candidates or that discriminate are not accepted.",
   },

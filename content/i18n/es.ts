@@ -110,19 +110,12 @@ export const es: Messages = {
   advertise: {
     title: "Anúnciate en Vagas Remotas",
     intro: "Pon tu empresa, curso o servicio frente a quienes buscan trabajo remoto.",
-    price: "Precio a consultar",
-    options: [
-      { name: "Oferta destacada", items: ["Tu oferta aparece arriba en la lista", "Sello de destacada en la tarjeta", "Válida por 15 días"] },
-      { name: "Paquete de ofertas", items: ["Varias ofertas publicadas a la vez", "Todas las ofertas del paquete destacadas", "Informe de visitas y postulaciones"] },
+    plans: [
+      { name: "Oferta destacada", price: "R$ 49", period: "por 30 días", items: ["Tu oferta arriba en la lista", "Sello de destacada en la tarjeta", "Se mantiene 30 días publicada"] },
+      { name: "Anuncio del tamaño de una tarjeta", price: "R$ 150", period: "al mes", items: ["Imagen de 600 x 400 px", "Aparece entre las ofertas, cada 7 ofertas", "Enlace directo a tu sitio"] },
+      { name: "Banner de ancho completo", price: "R$ 250", period: "al mes", items: ["728 x 90 px en computadora", "320 x 100 px en celular", "Aparece entre las filas de ofertas"] },
+      { name: "Paquete para empresas", price: "R$ 390", period: "al mes", items: ["3 ofertas destacadas", "1 banner de ancho completo", "El mejor precio si contratas seguido"] },
     ],
-    bannerName: "Banner en la página",
-    positions: {
-      home: "Página de inicio, debajo del buscador",
-      lista: "Entre las ofertas (cada 2 filas en la lista; en destacadas, después de la 1.ª fila)",
-      vaga: "Página de la oferta, debajo de la descripción",
-      cartao: "En la lista de ofertas, cada 7 ofertas, del tamaño de una tarjeta (anuncio visual)",
-      rodape: "Pie de todas las páginas del sitio",
-    },
     rulesTitle: "Reglas",
     rules: "Para contratar, habla con nuestro equipo. No se aceptan anuncios que cobren al candidato o que sean discriminatorios.",
   },

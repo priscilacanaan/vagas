@@ -109,19 +109,12 @@ export const pt = {
   advertise: {
     title: "Anuncie no Vagas Remotas",
     intro: "Coloque sua empresa, curso ou serviço na frente de quem procura trabalho remoto.",
-    price: "Valor sob consulta",
-    options: [
-      { name: "Vaga em destaque", items: ["Sua vaga aparece no topo da lista", "Selo de destaque no cartão", "Vale por 15 dias"] },
-      { name: "Pacote de vagas", items: ["Várias vagas publicadas de uma vez", "Destaque em todas as vagas do pacote", "Relatório de visualizações e candidaturas"] },
+    plans: [
+      { name: "Vaga em destaque", price: "R$ 49", period: "por 30 dias", items: ["Sua vaga no topo da lista", "Selo de destaque no cartão", "Fica 30 dias no ar"] },
+      { name: "Anúncio do tamanho de um cartão", price: "R$ 150", period: "por mês", items: ["Imagem de 600 x 400 px", "Aparece no meio das vagas, a cada 7 vagas", "Link direto para o seu site"] },
+      { name: "Banner de linha inteira", price: "R$ 250", period: "por mês", items: ["728 x 90 px no computador", "320 x 100 px no celular", "Aparece entre as linhas de vagas"] },
+      { name: "Pacote para empresa", price: "R$ 390", period: "por mês", items: ["3 vagas em destaque", "1 banner de linha inteira", "Melhor preço para quem contrata sempre"] },
     ],
-    bannerName: "Banner na página",
-    positions: {
-      home: "Página inicial, abaixo da busca",
-      lista: "Entre as vagas (a cada 2 linhas na lista; nos destaques, depois da 1ª linha)",
-      vaga: "Página da vaga, abaixo da descrição",
-      cartao: "Na lista de vagas, a cada 7 vagas, no tamanho de um cartão de vaga (anúncio visual)",
-      rodape: "Rodapé de todas as páginas do site",
-    },
     rulesTitle: "Regras",
     rules: "Para contratar, fale com a nossa equipe. Anúncios que cobram do candidato ou sejam discriminatórios não são aceitos.",
   },
