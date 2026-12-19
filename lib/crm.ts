@@ -2,7 +2,6 @@
 
 // Candidaturas (o "funil de leads" das vagas) — modo demonstração.
 import { useCallback, useMemo } from "react";
-import { seedJobs } from "@/content/data";
 import { createLocalStore } from "@/lib/localStore";
 import { getSession, notify } from "@/lib/stores";
 
@@ -43,46 +42,13 @@ export type Application = {
   history: HistoryEvent[];
 };
 
-const DAY = 86_400_000;
 const ticket = (n: number) => `#${String(n).padStart(4, "0")}`;
 
-function examples(): Application[] {
-  const names = [
-    "Larissa Costa", "Carlos Eduardo", "Camila Rocha", "Diego Farias", "Patrícia Melo", "André Pinheiro", "Júlia Nunes", "Marcos Vinícius",
-    "Beatriz Lima", "Rafael Souza", "Fernanda Alves", "Thiago Barros", "Aline Castro", "Lucas Moraes", "Vanessa Reis", "Gustavo Pires",
-  ];
-  return Array.from({ length: 64 }, (_, i) => {
-    const job = seedJobs[(i * 5) % seedJobs.length];
-    const ago = Math.round((i * 88) / 64);
-    const createdAt = Date.now() - ago * DAY - (i % 7) * 3_600_000;
-    // algumas contratações recentes, para o mês atual ter números
-    const wanted = i % 7 === 3 ? 4 : Math.min(ago > 40 ? 4 : ago > 15 ? 3 : ago > 5 ? 2 : 1, (i * 7) % 5);
-    const history: HistoryEvent[] = [{ at: createdAt, by: "Site", text: "Candidatura recebida" }];
-    let at = createdAt;
-    for (let s = 1; s <= wanted; s++) {
-      at = Math.min(Date.now(), at + (2 + ((i * s) % 40)) * 3_600_000);
-      history.push({ at, by: "Equipe", text: `Etapa: ${stages[s - 1].label} → ${stages[s].label}`, stage: stages[s].key });
-    }
-    return {
-      id: `ex${i}`,
-      ticket: ticket(64 - i),
-      jobId: job.id,
-      jobCode: job.code,
-      jobTitle: job.title,
-      name: `${names[i % names.length]}${i >= names.length ? ` ${Math.floor(i / names.length) + 1}` : ""}`,
-      phone: `(91) 90000-${String(1000 + i)}`,
-      source: (i % 6 === 0 ? "indicacao" : i % 9 === 0 ? "manual" : "site") as Source,
-      status: stages[wanted].key,
-      recruiterEmail: i % 13 === 0 ? undefined : job.recruiterEmail,
-      createdAt,
-      archivedAt: ago > 60 && wanted < 4 && i % 2 === 0 ? createdAt + 20 * DAY : undefined,
-      history,
-    };
-  });
-}
-
-const store = createLocalStore<Application[]>("vb-candidaturas-v2", examples());
-export const readApplications = () => store.read();
+// Começa vazio: só entram candidaturas de verdade, feitas pelo formulário do site.
+// Versões antigas guardavam 64 exemplos inventados (ids "ex…"); eles são ignorados.
+const isExample = (a: Application) => a.id.startsWith("ex");
+const store = createLocalStore<Application[]>("vb-candidaturas-v2", []);
+export const readApplications = () => store.read().filter((a) => !isExample(a));
 
 const nextTicket = (list: Application[]) => ticket(list.reduce((m, a) => Math.max(m, Number(a.ticket.slice(1)) || 0), 0) + 1);
 const who = () => getSession()?.name ?? "Sistema";
@@ -90,7 +56,7 @@ const who = () => getSession()?.name ?? "Sistema";
 export function addApplication(
   input: Omit<Application, "id" | "ticket" | "status" | "createdAt" | "history" | "archivedAt">,
 ) {
-  const list = store.read();
+  const list = readApplications();
   const now = Date.now();
   const text = input.source === "site" ? "Candidatura recebida pelo site" : `Cadastrada pela equipe (${sourceLabel[input.source]})`;
   const item: Application = {
@@ -111,7 +77,7 @@ export function useApplications() {
   const change = useCallback(
     (id: string, patch: Partial<Application>, text: string, stage?: Stage) => {
       save(
-        store.read().map((a) =>
+        readApplications().map((a) =>
           a.id === id ? { ...a, ...patch, history: [...a.history, { at: Date.now(), by: who(), text, stage }] } : a,
         ),
       );
@@ -134,5 +100,5 @@ export function useApplications() {
     }),
     [change],
   );
-  return { applications: value, ...api };
+  return { applications: value.filter((a) => !isExample(a)), ...api };
 }

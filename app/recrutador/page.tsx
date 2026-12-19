@@ -4,10 +4,13 @@ import { useEffect, useState, type DragEvent } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, LogOut } from "lucide-react";
 import { card } from "@/components/admin/AdminShell";
 import { site, type Job } from "@/content/data";
+import { LocalCountNote, Stat } from "@/components/admin/Reports";
+import { useApplications } from "@/lib/crm";
 import { clicksLabel, useJobClicks, type JobClicks } from "@/lib/jobClicks";
 import { isManualJob, stageLabel, stageOf, stages, statusForStage, usePipeline, type Stage } from "@/lib/pipeline";
 import { getRecruiterSession, recruiterSignOut } from "@/lib/recrutador";
-import { formatSalary, isArchived, useJobs, type Session } from "@/lib/stores";
+import { EXPIRING_DAYS, daysLeft, isExpiring, leftLabel, percent } from "@/lib/relatorios";
+import { formatSalary, isArchived, isPublic, useJobs, type Session } from "@/lib/stores";
 
 const formatStamp = (t: number) =>
   new Date(t).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
@@ -48,22 +51,41 @@ export default function RecruiterPage() {
           Aqui chegam as vagas cadastradas à mão no painel. Arraste o card para outra coluna ou use as setas. Só as vagas em
           “Publicada” aparecem no site.
         </p>
-        <ClicksSummary />
+        <Summary />
         <Kanban session={session} />
       </main>
     </div>
   );
 }
 
-function ClicksSummary() {
+function Summary() {
   const { jobs, ready } = useJobs();
+  const { entries } = usePipeline();
   const { total } = useJobClicks();
+  const { applications } = useApplications();
   const manual = jobs.filter(isManualJob);
   if (!ready || !manual.length) return null;
+  const now = Date.now();
+  const ids = new Set(manual.map((j) => j.id));
+  const published = manual.filter((j) => stageOf(j, entries) === "publicada");
+  const live = published.filter((j) => isPublic(j, now));
+  const waiting = manual.filter((j) => ["nova", "analise", "aprovada"].includes(stageOf(j, entries))).length;
+  const expiring = live.filter((j) => isExpiring(j, now)).length;
+  const expired = published.filter((j) => isArchived(j, now)).length;
+  const clicks = total(manual.map((j) => j.id));
+  const apps = applications.filter((a) => ids.has(a.jobId)).length;
   return (
-    <p className="mt-4 text-sm text-ink-700">
-      <span className="font-semibold text-ink-900">Cliques nas suas vagas:</span> {clicksLabel(total(manual.map((j) => j.id)))}.
-    </p>
+    <section aria-label="Resumo das suas vagas" className="mt-6">
+      <div className="grid gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <Stat label="No site" value={live.length} hint="Publicadas e com até 30 dias." />
+        <Stat label="Aguardando" value={waiting} hint="Nova, Em análise ou Aprovada." />
+        <Stat label={`Expiram em ${EXPIRING_DAYS} dias`} value={expiring} alert={expiring > 0} />
+        <Stat label="Passaram de 30 dias" value={expired} alert={expired > 0} hint="Fora do site, no arquivo." />
+        <Stat label="Cliques" value={clicks.card} hint={`${clicks.saida} para candidatura (${percent(clicks.saida, clicks.card)})`} />
+        <Stat label="Candidaturas pelo site" value={apps} />
+      </div>
+      <LocalCountNote />
+    </section>
   );
 }
 
@@ -144,6 +166,11 @@ function JobCard({ job, stage, index, entry, clicks, onMove }: {
       <p className="mt-1 text-xs text-ink-700">{[job.location, job.mode, formatSalary(job.salary)].filter(Boolean).join(" · ")}</p>
       {stage === "publicada" && isArchived(job) && (
         <p className="mt-2 rounded bg-danger/10 px-2 py-1 text-xs text-danger">Mais de 30 dias: saiu do site e está no arquivo do superadmin.</p>
+      )}
+      {stage === "publicada" && !isArchived(job) && (
+        <p className={`mt-2 text-[11px] ${isExpiring(job) ? "font-semibold text-danger" : "text-ink-700"}`}>
+          {daysLeft(job) === 0 ? "Sai do site hoje" : `Sai do site em ${leftLabel(daysLeft(job))}`}
+        </p>
       )}
       <p className="mt-2 text-[11px] text-ink-700">{clicksLabel(clicks)}</p>
       <p className="mt-1 text-[11px] text-ink-500">
