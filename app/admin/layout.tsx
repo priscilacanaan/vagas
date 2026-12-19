@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "../globals.css";
+import { GoogleAdSenseHead } from "@/components/site/GoogleAdSense";
 import { GoogleTagManagerHead } from "@/components/site/GoogleTagManager";
 import { site } from "@/content/data";
 
@@ -11,6 +12,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <html lang="pt-BR">
       <head>
         <GoogleTagManagerHead />
+        <GoogleAdSenseHead />
       </head>
       <body>{children}</body>
     </html>

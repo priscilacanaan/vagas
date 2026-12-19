@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import { AdSlot } from "@/components/site/AdSlot";
 import { CookieBanner, Footer, Header } from "@/components/site/chrome";
+import { GoogleAdSenseHead } from "@/components/site/GoogleAdSense";
 import { GoogleTagManagerBody, GoogleTagManagerHead } from "@/components/site/GoogleTagManager";
 import { LocaleProvider } from "@/components/site/LocaleProvider";
 import { site } from "@/content/data";
@@ -31,6 +32,7 @@ export default async function SiteLayout({ children, params }: Props) {
     <html lang={htmlLang[lang]}>
       <head>
         <GoogleTagManagerHead />
+        <GoogleAdSenseHead />
       </head>
       <body>
         <LocaleProvider locale={lang}>
