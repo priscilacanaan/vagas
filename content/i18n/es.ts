@@ -76,7 +76,7 @@ export const es: Messages = {
     saveAria: (title) => `Guardar ${title}`,
     unsaveAria: (title) => `Quitar ${title} de las guardadas`,
     shareWhatsApp: "Compartir en WhatsApp",
-    shareText: (title, company) => `Oferta: ${title} en ${company}`,
+    shareText: (title, code, link) => `Vi esta vacante en Vagas Remotas Online: ${title} (${code}) — ${link}`,
     about: "Sobre la oferta",
     requirements: "Requisitos",
     benefits: "Beneficios",

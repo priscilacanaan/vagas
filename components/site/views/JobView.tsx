@@ -8,7 +8,14 @@ import { useLocale } from "@/components/site/LocaleProvider";
 import type { Job } from "@/content/data";
 import { addApplication } from "@/lib/crm";
 import { countJobClick, withUtm } from "@/lib/jobClicks";
+import { siteUrl } from "@/lib/siteUrl";
 import { isPublic, jobSalary, jobHasPage, jobSiteApply, markViewed, similarJobs, useFavorites, useJobs, useRecentIds } from "@/lib/stores";
+
+// Link da página da vaga para compartilhar: usa o endereço público do site; sem ele (ex.: rodando local), o endereço aberto no navegador.
+function jobPageUrl(path: string) {
+  const base = siteUrl.startsWith("http://localhost") ? window.location.origin : siteUrl;
+  return `${base}${path}`;
+}
 
 export function JobView() {
   const { t, href, value, place, locale } = useLocale();
@@ -67,7 +74,7 @@ export function JobView() {
               {favorites.includes(job.id) ? t.job.saved : t.job.save}
             </button>
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(t.job.shareText(job.title, job.company))}`}
+              href={`https://wa.me/?text=${encodeURIComponent(t.job.shareText(job.title, job.code, jobPageUrl(href(`/vaga?id=${encodeURIComponent(job.id)}`))))}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-10 items-center rounded-full border border-sand-200 px-4 text-sm"
