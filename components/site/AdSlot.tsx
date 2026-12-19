@@ -36,6 +36,9 @@ export function AdSlot({ position, index = 0 }: { position: Position; index?: nu
   if (position === "cartao") {
     return <CardAd house={house} adsense={useAdSense ? { client: adsense.publisherId, slot } : undefined} size={size} />;
   }
+  if (position === "blog") {
+    return <VerticalAd house={house} adsense={useAdSense ? { client: adsense.publisherId, slot } : undefined} size={size} />;
+  }
 
   return (
     <aside aria-label={t.ads.label} className="mx-auto w-full max-w-5xl">
@@ -109,7 +112,38 @@ function CardAd({ house, adsense, size }: { house?: HouseAd; adsense?: { client:
   );
 }
 
-function AdSenseUnit({ client, slot }: { client: string; slot: string }) {
+/** Banner vertical das páginas do blog, no formato "meia página" do AdSense (300 x 600). */
+function VerticalAd({ house, adsense, size }: { house?: HouseAd; adsense?: { client: string; slot: string }; size: string }) {
+  const { t, href } = useLocale();
+  const box = "flex aspect-[1/2] w-full flex-col items-center justify-center overflow-hidden rounded-[var(--radius-card)]";
+  return (
+    <aside aria-label={t.ads.label} className="mx-auto w-full max-w-[300px]">
+      <p className="mb-1 text-center text-[10px] uppercase tracking-[0.2em] text-ink-500">{t.ads.label}</p>
+      {house ? (
+        <a href={house.link} target="_blank" rel="sponsored noopener noreferrer" onClick={() => countClick(house.id)} className={`${box} bg-brand-50 shadow-soft transition hover:shadow-lift`}>
+          {house.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={house.image} alt={`${house.advertiser}: ${house.text}`} className="size-full object-cover" />
+          ) : (
+            <span className="px-6 text-center">
+              <span className="font-display block text-2xl text-brand-700">{house.text}</span>
+              <span className="mt-2 block text-sm text-ink-700">{house.advertiser}</span>
+            </span>
+          )}
+        </a>
+      ) : adsense ? (
+        <div className={`${box} bg-paper-raised shadow-soft`}><AdSenseUnit client={adsense.client} slot={adsense.slot} fixed={{ width: 300, height: 600 }} /></div>
+      ) : (
+        <a href={href("/anuncie")} className={`${box} border-2 border-dashed border-sand-200 px-4 text-center text-sm text-ink-500 hover:border-brand-500`}>
+          <span className="font-medium text-ink-700">{t.ads.here}</span>
+          <span className="text-xs">{t.ads.verticalSpace(size)}</span>
+        </a>
+      )}
+    </aside>
+  );
+}
+
+function AdSenseUnit({ client, slot, fixed }: { client: string; slot: string; fixed?: { width: number; height: number } }) {
   useEffect(() => {
     if (!document.querySelector("script[data-adsense]")) {
       const script = document.createElement("script");
@@ -127,5 +161,7 @@ function AdSenseUnit({ client, slot }: { client: string; slot: string }) {
     }
   }, [client, slot]);
 
+  // Tamanho fixo (formato padrão do AdSense, como 300 x 600) ou responsivo.
+  if (fixed) return <ins key={slot} className="adsbygoogle inline-block" style={fixed} data-ad-client={client} data-ad-slot={slot} />;
   return <ins key={slot} className="adsbygoogle block min-h-24" data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" />;
 }

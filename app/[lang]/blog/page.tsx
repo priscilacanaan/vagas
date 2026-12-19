@@ -3,6 +3,7 @@ import { ArrowRight, Clock } from "lucide-react";
 import { blogAuthors, getPosts } from "@/content/blog";
 import { site } from "@/content/data";
 import { getMessages } from "@/content/i18n";
+import { AdSlot } from "@/components/site/AdSlot";
 import { JsonLd } from "@/components/site/JsonLd";
 import { htmlLang, localePath, asLocale, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -28,7 +29,8 @@ export default async function BlogPage({ params }: Props) {
   const [pillar, ...rest] = ordered;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+    <div className="min-w-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -76,6 +78,10 @@ export default async function BlogPage({ params }: Props) {
             </p>
           </a>
         ))}
+      </div>
+    </div>
+      <div className="lg:pt-10">
+        <div className="lg:sticky lg:top-24"><AdSlot position="blog" /></div>
       </div>
     </div>
   );

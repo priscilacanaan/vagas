@@ -4,6 +4,7 @@ import { ArrowRight, Clock, Lightbulb } from "lucide-react";
 import { blogAuthors, getPost, getPostByKey, getPosts, plainText, postPaths, type BlogBlock } from "@/content/blog";
 import { site } from "@/content/data";
 import { getMessages } from "@/content/i18n";
+import { AdSlot } from "@/components/site/AdSlot";
 import { JsonLd } from "@/components/site/JsonLd";
 import { RichText } from "@/components/site/RichText";
 import { htmlLang, localePath, ogLocale, locales, asLocale, type Locale } from "@/lib/i18n";
@@ -138,7 +139,9 @@ export default async function BlogPostPage({ params }: Props) {
   ];
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10 text-ink-700">
+    // Texto do artigo e, ao lado (no computador) ou no fim (no celular), o banner vertical.
+    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[minmax(0,48rem)_300px] lg:justify-center">
+    <article className="min-w-0 text-ink-700">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": graph }} />
 
       <nav aria-label={t.breadcrumb} className="text-sm text-ink-500">
@@ -214,5 +217,9 @@ export default async function BlogPostPage({ params }: Props) {
         </section>
       )}
     </article>
+      <div className="lg:pt-10">
+        <div className="lg:sticky lg:top-24"><AdSlot position="blog" /></div>
+      </div>
+    </div>
   );
 }
