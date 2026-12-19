@@ -64,6 +64,10 @@ export type Job = {
   createdAt: number;
   /** Data e hora em que a vaga voltou ao site depois de analisada no arquivo (ms). Os 30 dias contam a partir daqui. */
   republishedAt?: number;
+  /** Etapa no kanban do recrutador (vagas cadastradas à mão), guardada no banco junto com a vaga. */
+  stage?: "nova" | "analise" | "aprovada" | "publicada" | "arquivada";
+  stageAt?: number;
+  stageBy?: string;
 };
 
 
