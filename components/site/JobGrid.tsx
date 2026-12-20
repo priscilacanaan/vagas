@@ -31,7 +31,9 @@ export function JobGrid({ jobs, jobsPerCardAd = 7 }: { jobs: Job[]; jobsPerCardA
     <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {cells.map((cell, i) => (
         <Fragment key={cell.kind === "vaga" ? cell.job.id : `anuncio-${cell.index}`}>
-          {cell.kind === "vaga" ? <JobCard job={cell.job} /> : <AdSlot position="cartao" index={cell.index} />}
+          <div className="card-in grid" style={{ "--i": i } as React.CSSProperties}>
+            {cell.kind === "vaga" ? <JobCard job={cell.job} /> : <AdSlot position="cartao" index={cell.index} />}
+          </div>
           {(i % 6 === 5 || (cells.length < 6 && i === cells.length - 1)) && (
             <div className="py-2 empty:hidden sm:col-span-2 lg:col-span-3"><AdSlot position="lista" index={Math.floor(i / 6)} placeholder={i === 5 || cells.length < 6} /></div>
           )}

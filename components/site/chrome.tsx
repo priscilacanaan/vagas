@@ -13,15 +13,15 @@ export function Header() {
   const { favorites } = useFavorites();
   const { t, href } = useLocale();
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200 bg-paper/95 backdrop-blur">
+    <header className="header-scroll sticky top-0 z-40 border-b border-sand-200 bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2 sm:flex-nowrap sm:gap-3 sm:px-4 sm:py-3">
         <a href={href("/")} className="font-display flex items-center gap-1 whitespace-nowrap text-[15px] text-ink-900 sm:gap-2 sm:text-lg">
           <Briefcase className="size-5 text-brand-500" aria-hidden /> {site.brandName}
         </a>
         {/* No celular os links descem para uma segunda linha; no computador ficam ao lado dos ícones. */}
         <nav className="order-last -mx-1.5 flex w-full items-center gap-1 overflow-x-auto whitespace-nowrap text-sm sm:order-none sm:mx-0 sm:ml-auto sm:w-auto sm:gap-2">
-          <a href={href("/vagas")} className="rounded-full px-2.5 py-1.5 font-medium text-ink-900 hover:bg-sand-100 sm:px-3 sm:py-2">{t.nav.myJob}</a>
-          <a href={href("/anuncie")} className="rounded-full px-2.5 py-1.5 font-medium text-ink-900 hover:bg-sand-100 sm:px-3 sm:py-2">{t.nav.companyAdvertise}</a>
+          <a href={href("/vagas")} className="rounded-full px-2.5 py-1.5 font-medium text-ink-900 transition-colors hover:bg-sand-100 sm:px-3 sm:py-2">{t.nav.myJob}</a>
+          <a href={href("/anuncie")} className="rounded-full px-2.5 py-1.5 font-medium text-ink-900 transition-colors hover:bg-sand-100 sm:px-3 sm:py-2">{t.nav.companyAdvertise}</a>
           <a href={href("/blog")} className="rounded-full px-2.5 py-1.5 text-ink-700 hover:bg-sand-100 sm:px-3 sm:py-2">{t.nav.blog}</a>
         </nav>
         <div className="ml-auto flex items-center gap-1 text-sm sm:ml-0 sm:gap-2">
@@ -106,14 +106,14 @@ export function CookieBanner() {
   if (!show) return null;
   return (
     // Faixa no fluxo da página (acima do menu): empurra o conteúdo em vez de cobrir as vagas.
-    <div role="region" aria-label={t.cookies.region} className="border-b border-sand-200 bg-paper-raised">
+    <div role="region" aria-label={t.cookies.region} className="slide-down border-b border-sand-200 bg-paper-raised">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <p className="text-sm text-ink-700">
         {t.cookies.text} <a href={href("/privacidade")} className="underline">{t.cookies.policy}</a>.
       </p>
       <div className="flex shrink-0 justify-end gap-2">
         <button type="button" onClick={() => answer("essenciais")} className="h-9 rounded-full px-4 text-sm text-ink-700 hover:bg-sand-100">{t.cookies.essentials}</button>
-        <button type="button" onClick={() => answer("aceito")} className="h-9 rounded-full bg-brand-500 px-5 text-sm font-semibold text-white hover:bg-brand-600">{t.cookies.accept}</button>
+        <button type="button" onClick={() => answer("aceito")} className="btn-press shadow-button h-9 rounded-full bg-brand-500 px-5 text-sm font-semibold text-white hover:bg-brand-600">{t.cookies.accept}</button>
       </div>
       </div>
     </div>

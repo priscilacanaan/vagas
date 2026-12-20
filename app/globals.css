@@ -52,6 +52,12 @@
   /* Sombras tingidas com o azul-noite da marca (em vez de cinza), mais nítidas perto do card e bem difusas longe dele. */
   --shadow-soft: 0 0 0 1px rgb(15 19 32 / 0.06), 0 1px 2px rgb(15 19 32 / 0.06), 0 8px 24px -10px rgb(15 19 32 / 0.18);
   --shadow-lift: 0 0 0 1px rgb(31 111 115 / 0.18), 0 2px 6px rgb(15 19 32 / 0.06), 0 22px 44px -16px rgb(15 19 32 / 0.28);
+  /* float: caixa de busca do topo, que paira sobre o fundo escuro (sombra longa + brilho aqua bem fraco embaixo) */
+  --shadow-float: 0 1px 2px rgb(15 19 32 / 0.2), 0 18px 40px -12px rgb(0 0 0 / 0.55), 0 40px 80px -30px rgb(133 206 209 / 0.35);
+  /* botões: sombra curta na cor do próprio botão, que some ao apertar */
+  --shadow-button: 0 1px 2px rgb(15 19 32 / 0.18), 0 6px 16px -6px rgb(45 79 168 / 0.55);
+  --shadow-button-accent: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 22px -8px rgb(133 206 209 / 0.7);
+  --shadow-header: 0 1px 0 rgb(15 19 32 / 0.06), 0 10px 24px -16px rgb(15 19 32 / 0.35);
 
   /* Movimento */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -132,16 +138,23 @@
   font-family: var(--font-sans);
 }
 
-/* Card clicável: sobe 2px e ganha a sombra "lift" ao passar o mouse ou focar pelo teclado */
+/* Card clicável: ganha a sombra "lift" e o contorno aqua ao passar o mouse ou focar pelo teclado.
+   O cartão fica parado (não sobe) para não fugir do ponteiro perto da borda; o movimento fica nos filhos (.card-move). */
 @utility card-hover {
   transition:
     box-shadow 250ms var(--ease-out-soft),
-    transform 250ms var(--ease-out-soft);
+    background-color 250ms var(--ease-out-soft);
   &:hover,
   &:focus-visible,
   &:has(:focus-visible) {
     box-shadow: var(--shadow-lift);
-    transform: translateY(-2px);
+  }
+  & .card-move {
+    transition: transform 300ms var(--ease-out-soft), color 200ms;
+  }
+  &:hover .card-move,
+  &:has(:focus-visible) .card-move {
+    transform: translateX(3px);
   }
 }
 
@@ -190,5 +203,169 @@
 @media (prefers-reduced-motion: reduce) {
   .alert-blink {
     animation: none;
+  }
+}
+
+/* ============================================================
+   MOVIMENTO DO SITE PÚBLICO
+   Uma entrada "autoral" no topo da home e o resto é retorno de ação.
+   Tudo aparece mesmo sem JavaScript (só CSS) e respeita "reduzir movimento".
+   ============================================================ */
+
+/* Topo da home: a frase entra saindo do desfoque, como quem foca uma vaga ao longe. */
+@keyframes hero-focus {
+  from { opacity: 0; filter: blur(10px); transform: translateY(14px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.hero-focus {
+  animation: hero-focus 800ms var(--ease-out-soft) backwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Luz aqua e azul que passeia devagar no fundo escuro do topo. Para quando a aba não está visível (o navegador já pausa). */
+.hero-glow {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero-glow::before,
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.32;
+  pointer-events: none;
+}
+.hero-glow::before {
+  background: radial-gradient(closest-side, var(--color-accent-300), transparent);
+  top: -22rem;
+  left: -10rem;
+  animation: glow-drift-a 22s ease-in-out infinite alternate;
+}
+.hero-glow::after {
+  background: radial-gradient(closest-side, var(--color-brand-500), transparent);
+  bottom: -26rem;
+  right: -12rem;
+  opacity: 0.45;
+  animation: glow-drift-b 26s ease-in-out infinite alternate;
+}
+@keyframes glow-drift-a {
+  to { transform: translate(18rem, 6rem) scale(1.15); }
+}
+@keyframes glow-drift-b {
+  to { transform: translate(-16rem, -4rem) scale(0.9); }
+}
+
+/* Caixa de busca: sobe junto e, ao focar um campo, a sombra cresce e ganha contorno aqua. */
+.search-float {
+  box-shadow: var(--shadow-float);
+  transition: box-shadow 300ms var(--ease-out-soft);
+}
+.search-float:focus-within {
+  box-shadow: 0 0 0 3px rgb(133 206 209 / 0.55), var(--shadow-float);
+}
+
+/* Ponto "ao vivo" ao lado do total de vagas abertas. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-accent-300);
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: live-ping 2.4s var(--ease-out-soft) infinite;
+}
+@keyframes live-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(3); opacity: 0; }
+}
+
+/* Botões: sombra na cor do botão, que afunda ao apertar (retorno do clique). */
+@utility btn-press {
+  transition:
+    transform 120ms var(--ease-out-soft),
+    box-shadow 200ms var(--ease-out-soft),
+    background-color 200ms;
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 1px 2px rgb(15 19 32 / 0.2);
+  }
+}
+@utility shadow-button {
+  box-shadow: var(--shadow-button);
+}
+@utility shadow-button-accent {
+  box-shadow: var(--shadow-button-accent);
+}
+
+/* Grade de vagas: os cartões chegam em sequência curta (no máximo ~0,4 s no total). */
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.card-in {
+  animation: card-in 500ms var(--ease-out-soft) backwards;
+  animation-delay: calc(min(var(--i, 0), 8) * 45ms);
+}
+
+/* Coração de salvar vaga: "pulsa" ao salvar. */
+@keyframes heart-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  65% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+.heart-pop {
+  animation: heart-pop 420ms var(--ease-out-soft);
+}
+
+/* Menu do topo: ganha sombra só depois que a página rola (onde o navegador suporta). */
+@supports (animation-timeline: scroll()) {
+  .header-scroll {
+    animation: header-shadow linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 80px;
+  }
+  @keyframes header-shadow {
+    from { box-shadow: none; }
+    to { box-shadow: var(--shadow-header); }
+  }
+}
+
+/* Faixa de cookies: desliza de cima ao aparecer. */
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: none; }
+}
+.slide-down {
+  animation: slide-down 400ms var(--ease-out-soft) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sem deslocamento nem luz passeando: só o que mostra estado continua (sombras, cores). */
+  .hero-glow::before,
+  .hero-glow::after,
+  .live-dot::after {
+    animation: none;
+  }
+  .hero-focus,
+  .card-in,
+  .slide-down,
+  .heart-pop {
+    animation: none;
+  }
+  .btn-press:active {
+    transform: none;
   }
 }
