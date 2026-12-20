@@ -11,8 +11,8 @@ export function HomeView() {
   const { t, href, value } = useLocale();
   const { jobs } = useJobs();
   const open = jobs.filter((j) => isPublic(j));
-  // 21 destaques (com um anúncio do tamanho de um cartão a cada 7, pela JobGrid): primeiro as vagas marcadas como destaque, depois as mais recentes.
-  const featured = [...open.filter((j) => j.highlight), ...open.filter((j) => !j.highlight).sort((a, b) => b.createdAt - a.createdAt)].slice(0, 21);
+  // 21 espaços no total (pedido da Priscila): 19 vagas + 2 anúncios do tamanho de um cartão (a JobGrid põe um a cada 7 vagas). Primeiro as vagas marcadas como destaque, depois as mais recentes.
+  const featured = [...open.filter((j) => j.highlight), ...open.filter((j) => !j.highlight).sort((a, b) => b.createdAt - a.createdAt)].slice(0, 19);
 
   return (
     <>
@@ -50,7 +50,7 @@ export function HomeView() {
           <h2 id="destaques" className="font-display text-3xl text-ink-900">{t.home.featured}</h2>
           <a href={href("/vagas")} className="group inline-flex items-center gap-1 text-sm font-medium text-brand-600 underline underline-offset-4">{t.home.seeAll} <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden /></a>
         </div>
-        {/* 21 vagas, com um anúncio visual a cada 7 (igual à lista de vagas) e banner a cada 2 linhas */}
+        {/* 21 espaços (19 vagas), com um anúncio visual a cada 7 (igual à lista de vagas) e banner a cada 2 linhas */}
         <JobGrid jobs={featured} />
       </section>
 
