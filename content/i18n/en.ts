@@ -140,6 +140,7 @@ export const en: Messages = {
     privacy: [
       { h: "Data we collect", p: "Name, phone, email, résumé link and message, entered in the application." },
       { h: "What it is used for", p: "Only for the hiring process of the chosen job, with your consent (Brazil's LGPD, Law 13,709/2018)." },
+      { h: "Visit counts", p: "We record where each visit came from (for example, Google, LinkedIn or a campaign link) and the page you landed on. This record uses no cookies, does not store your IP address and does not identify you." },
       { h: "Advertising", p: "The site shows advertiser banners and may show Google AdSense ads. Google only loads if you accept cookies; it may use cookies to choose and measure ads. You can change your choice with the \"Cookies\" link in the footer." },
       { h: "Your rights", p: "You can ask to access, correct or delete your data and withdraw consent at any time." },
       { h: "In this demo", p: "Application data stays only in your browser and is not sent to a server." },

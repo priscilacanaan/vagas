@@ -140,6 +140,7 @@ export const es: Messages = {
     privacy: [
       { h: "Datos recopilados", p: "Nombre, teléfono, correo electrónico, enlace al currículum y mensaje, indicados en la postulación." },
       { h: "Para qué se usan", p: "Solo para el proceso de selección de la oferta elegida, con tu consentimiento (LGPD de Brasil, Ley 13.709/2018)." },
+      { h: "Conteo de visitas", p: "Registramos de dónde viene cada visita (por ejemplo, Google, LinkedIn o un enlace de campaña) y la página de entrada. Este registro no usa cookies, no guarda la dirección IP y no te identifica." },
       { h: "Publicidad", p: "El sitio muestra banners de anunciantes y puede mostrar anuncios de Google AdSense. Google solo se carga si aceptas las cookies; puede usar cookies para elegir y medir anuncios. Puedes cambiar tu elección en el enlace \"Cookies\" del pie de página." },
       { h: "Tus derechos", p: "Puedes pedir acceso, corrección o eliminación de tus datos y retirar el consentimiento en cualquier momento." },
       { h: "En esta demostración", p: "Los datos de postulación se quedan solo en tu navegador y no se envían a un servidor." },

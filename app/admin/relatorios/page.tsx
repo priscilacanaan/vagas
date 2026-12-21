@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AdminShell, PageTitle, card, primary } from "@/components/admin/AdminShell";
 import { Bars, LocalCountNote, Stat, Table } from "@/components/admin/Reports";
+import { TrafficSources } from "@/components/admin/TrafficSources";
 import { useApplications } from "@/lib/crm";
 import { useJobClicks } from "@/lib/jobClicks";
 import {
@@ -78,6 +79,8 @@ function Board() {
         <Stat label="Cliques para candidatura" value={all.saida} hint={`Botão que leva ao LinkedIn, ATS ou site da empresa · ${percent(all.saida, all.card)} dos cliques no card.`} />
         <Stat label="Candidaturas pelo site" value={all.apps} hint={`${siteApplyLive} vaga(s) no site recebem pelo formulário.`} />
       </div>
+
+      <TrafficSources />
 
       <section className={`${card} mt-4`}>
         <h2 className="font-display text-xl">Perto de expirar</h2>

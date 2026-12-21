@@ -6,6 +6,7 @@ import { CookieBanner, Footer, Header } from "@/components/site/chrome";
 import { GoogleAdSenseHead } from "@/components/site/GoogleAdSense";
 import { GoogleTagManagerBody, GoogleTagManagerHead } from "@/components/site/GoogleTagManager";
 import { LocaleProvider } from "@/components/site/LocaleProvider";
+import { VisitTracker } from "@/components/site/VisitTracker";
 import { site } from "@/content/data";
 import { getMessages } from "@/content/i18n";
 import { htmlLang, isLocale, locales } from "@/lib/i18n";
@@ -37,6 +38,7 @@ export default async function SiteLayout({ children, params }: Props) {
       <body>
         <LocaleProvider locale={lang}>
           <GoogleTagManagerBody />
+          <VisitTracker />
           <CookieBanner />
           <Header />
           <main className="min-h-[70vh]">{children}</main>
