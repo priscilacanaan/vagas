@@ -11,8 +11,8 @@ export function HomeView() {
   const { t, href, value } = useLocale();
   const { jobs } = useJobs();
   const open = jobs.filter((j) => isPublic(j));
-  // 12 destaques: primeiro as vagas marcadas como destaque, depois as mais recentes.
-  const featured = [...open.filter((j) => j.highlight), ...open.filter((j) => !j.highlight).sort((a, b) => b.createdAt - a.createdAt)].slice(0, 12);
+  // 21 destaques: primeiro as vagas marcadas como destaque, depois as mais recentes.
+  const featured = [...open.filter((j) => j.highlight), ...open.filter((j) => !j.highlight).sort((a, b) => b.createdAt - a.createdAt)].slice(0, 21);
 
   return (
     <>
@@ -48,7 +48,7 @@ export function HomeView() {
           <h2 id="destaques" className="font-display text-3xl text-ink-900">{t.home.featured}</h2>
           <a href={href("/vagas")} className="text-sm font-medium text-brand-600 underline">{t.home.seeAll}</a>
         </div>
-        {/* 12 vagas, com um anúncio visual a cada 7 (igual à lista de vagas) e banner a cada 2 linhas */}
+        {/* 21 vagas, com um anúncio visual a cada 7 (igual à lista de vagas) e banner a cada 2 linhas */}
         <JobGrid jobs={featured} />
       </section>
 
@@ -64,6 +64,13 @@ export function HomeView() {
           ))}
         </ul>
       </section>
+
+      {/* Fim da página: botão para a lista completa de vagas */}
+      <div className="mx-auto max-w-6xl px-4 py-14 text-center">
+        <a href={href("/vagas")} className="btn-press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-500 px-8 font-semibold text-white shadow-button hover:bg-brand-600">
+          {t.home.seeAllJobs} <ArrowRight className="size-4" />
+        </a>
+      </div>
     </>
   );
 }

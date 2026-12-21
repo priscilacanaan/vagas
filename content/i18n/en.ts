@@ -48,6 +48,7 @@ export const en: Messages = {
     search: "Search",
     featured: "Featured jobs",
     seeAll: "See all",
+    seeAllJobs: "See all jobs",
     byArea: "Browse by field",
   },
   jobs: {

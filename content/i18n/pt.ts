@@ -47,6 +47,7 @@ export const pt = {
     search: "Buscar",
     featured: "Vagas em destaque",
     seeAll: "Ver todas",
+    seeAllJobs: "Ver todas as vagas",
     byArea: "Busque por área",
   },
   jobs: {
