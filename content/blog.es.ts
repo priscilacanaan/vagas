@@ -847,7 +847,7 @@ export const postsEs: BlogPost[] = [
           },
           {
             type: "p",
-            text: "La idea de este artículo surgió de una [publicación de Fabrício Pereira en LinkedIn](https://pt.linkedin.com/posts/fabriciosilvapereira_o-linkedin-est%C3%A1-aprendendo-a-entender-quem-activity-7541103098937651201-iHgA) (en portugués) sobre el mismo sistema. La información técnica viene del equipo de ingeniería de LinkedIn.",
+            text: "La información técnica de este artículo viene del equipo de ingeniería de LinkedIn.",
           },
         ],
       },

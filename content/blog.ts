@@ -909,7 +909,7 @@ const postsPt: BlogPost[] = [
           },
           {
             type: "p",
-            text: "A ideia deste artigo surgiu de uma [publicação de Fabrício Pereira no LinkedIn](https://pt.linkedin.com/posts/fabriciosilvapereira_o-linkedin-est%C3%A1-aprendendo-a-entender-quem-activity-7541103098937651201-iHgA) sobre o mesmo sistema. As informações técnicas vêm do texto da equipe de engenharia do LinkedIn.",
+            text: "As informações técnicas deste artigo vêm do texto da equipe de engenharia do LinkedIn.",
           },
         ],
       },
