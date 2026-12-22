@@ -9,13 +9,8 @@ export const areas = [
   "Administrativo",
   "Atendimento",
   "Comércio e Vendas",
-  "Construção Civil",
-  "Educação",
-  "Gastronomia",
-  "Logística",
-  "Saúde",
+  "Marketing",
   "Tecnologia",
-  "Turismo e Hotelaria",
 ] as const;
 export const levels = ["Estágio", "Júnior", "Pleno", "Sênior", "Sem experiência", "Não informado"] as const;
 export const modes = ["Presencial", "Híbrido", "Remoto", "A confirmar"] as const;
