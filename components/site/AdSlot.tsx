@@ -52,7 +52,7 @@ export function AdSlot({ position, fallback, index = 0, placeholder = true }: { 
   const size = adPositions.find((p) => p.key === position)!.size;
   if (!house && !useAdSense && !placeholder) return null;
 
-  if (position === "cartao") {
+  if (position.startsWith("cartao")) {
     return <CardAd house={house} adsense={useAdSense ? { client: adsense.publisherId, slot } : undefined} size={size} />;
   }
   if (position === "blog") {
