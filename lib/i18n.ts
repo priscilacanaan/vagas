@@ -22,9 +22,9 @@ export function localePath(locale: Locale, path: string) {
   return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
 }
 
-/** Separa o idioma do caminho da URL: "/en/vagas" -> { locale: "en", path: "/vagas" }. */
+/** Separa o idioma do caminho da URL: "/en/vagas" -> { locale: "en", path: "/vagas" }. No servidor, o português chega como "/pt/vagas" (rewrite do middleware). */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
-  const m = pathname.match(/^\/(en|es)(?=\/|$)/);
+  const m = pathname.match(/^\/(pt|en|es)(?=\/|$)/);
   if (!m) return { locale: defaultLocale, path: pathname || "/" };
   return { locale: m[1] as Locale, path: pathname.slice(m[0].length) || "/" };
 }

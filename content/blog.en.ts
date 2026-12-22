@@ -193,7 +193,7 @@ export const postsEn: BlogPost[] = [
         a: "Not necessarily. Pay depends on the role, the company and the contract type. Jobs at foreign companies tend to pay more but require English.",
       },
     ],
-    related: ["curriculo", "clt-pj", "checklist"],
+    related: ["curriculo", "clt-pj", "checklist", "linkedin"],
   },
   {
     key: "curriculo",
@@ -677,6 +677,250 @@ export const postsEn: BlogPost[] = [
         a: "You can keep a base résumé, but tailor the summary and keywords to each job. It greatly increases replies.",
       },
     ],
-    related: ["guia", "curriculo", "clt-pj"],
+    related: ["guia", "curriculo", "clt-pj", "linkedin"],
+  },
+  {
+    key: "linkedin",
+    slug: blogSlugs.linkedin.en,
+    title: "How to optimize your LinkedIn profile for remote jobs now that AI reads you",
+    seoTitle: "How to optimize your LinkedIn profile for remote jobs (AI)",
+    description:
+      "To LinkedIn, you are a prompt read by AI. See which parts of your profile it reads and how to optimize yours for remote jobs, with headline examples.",
+    category: "LinkedIn",
+    keywords: [
+      "how to optimize linkedin profile",
+      "linkedin profile for remote jobs",
+      "linkedin for remote work",
+      "linkedin headline examples",
+      "linkedin algorithm",
+    ],
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    readingMinutes: 7,
+    answer:
+      "LinkedIn now uses artificial intelligence to read each person's profile and choose which posts from outside their network to show in their feed. The system reads your headline, summary, skills, work history, education and country. If you want remote work, make those parts clear and consistent: name the job you do, describe real results, keep your location truthful and post about the field you want to be hired in.",
+    keyPoints: [
+      "To LinkedIn, you are a prompt: your profile becomes a text that AI reads to understand what you do.",
+      "The change applies to the feed. LinkedIn has not said it affects recruiter search or job suggestions.",
+      "Headline, summary, skills, roles and education are read together, as a single text.",
+      "The country on your profile counts, so don't invent a location to look \"anywhere\".",
+      "A clear profile also helps the person who decides: the recruiter who opens your page.",
+    ],
+    sections: [
+      {
+        id: "what-changed",
+        heading: "What changed on LinkedIn?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "In November 2026, LinkedIn's engineering team [described a system called Profile Relevance](https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin). It helps choose the posts that show up in your feed even though you don't follow their authors.",
+          },
+          {
+            type: "p",
+            text:
+              "Until now, this kind of recommendation relied heavily on who you know and what you like. Now a language model, the same family of technology behind AI chats, reads the profile and the post and compares what they mean. A financial analyst can be shown a good article on month-end closing without knowing the person who wrote it.",
+          },
+          {
+            type: "p",
+            text:
+              "According to LinkedIn, people in the tests hid 18.8% fewer posts. Among members with little activity, the interactions that spread a post rose 17.7%. In other words, your profile matters most when you are just starting to use the network.",
+          },
+        ],
+      },
+      {
+        id: "you-are-a-prompt",
+        heading: "Why say you are a prompt to LinkedIn?",
+        blocks: [
+          {
+            type: "p",
+            text: "**To LinkedIn, you are a prompt that AI reads.** A prompt is the text you give an artificial intelligence to work with. LinkedIn's engineers use that very word: the system gathers the professional information in your public profile into a \"member prompt\", and the model starts from it to decide which posts suit you.",
+          },
+          {
+            type: "image",
+            src: "/imagens/blog/linkedin-profile-prompt-read-by-ai.webp",
+            width: 1200,
+            height: 675,
+            alt: "Diagram: headline, summary, skills, experience, education and country on a LinkedIn profile form a prompt that AI reads to choose the feed",
+            caption: "Your LinkedIn profile works like a prompt: AI reads these six pieces of information to choose what to show in the feed.",
+          },
+          {
+            type: "p",
+            text: "The consequence is simple: a vague prompt gets a vague answer. If your profile only says \"dynamic professional\", the AI has little to work with. If it says \"support analyst, chat and email, Zendesk\", it understands the field, the role and the tool.",
+          },
+          {
+            type: "tip",
+            title: "Try the prompt test",
+            text: "Copy the headline, summary and experience from your profile, without personal data, and paste them into an AI assistant with the question: \"What work does this person do, and which jobs would suit them?\" If the answer is wrong, rewrite the part that caused the confusion. This is a clarity exercise, not a copy of LinkedIn's system.",
+          },
+        ],
+      },
+      {
+        id: "what-the-ai-reads",
+        heading: "Which parts of your profile does the AI read?",
+        blocks: [
+          {
+            type: "p",
+            text: "LinkedIn listed the information it uses and said that name and gender are left out. The last column is our suggestion for people looking for remote work.",
+          },
+          {
+            type: "table",
+            caption: "Profile sections the system reads and how to adjust each one",
+            head: ["Profile section", "What the system reads", "What to adjust for remote jobs"],
+            rows: [
+              ["Highlights", "Headline, summary and key skills", "The job title used in postings, your field and tools"],
+              ["Experience", "Companies, titles, durations and descriptions", "One description per role, with results and remote work"],
+              ["Education", "Schools, degrees and fields of study", "Completed courses related to the job you want"],
+              ["Location", "The country on your profile", "The country where you really live"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "what-stays-the-same",
+        heading: "Does this change recruiter search?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "There is no confirmation of that. LinkedIn's article is about the feed, not the search recruiters use or the jobs it suggests. Be wary of anyone who promises that adjusting your profile \"for the AI\" guarantees an interview.",
+          },
+          {
+            type: "p",
+            text:
+              "The work is still worth doing for a simpler reason: recruiters read the same sections. If they can't tell what you do within a few seconds, they move on to the next candidate. And for a remote job, your profile is often the first contact a company has with you.",
+          },
+        ],
+      },
+      {
+        id: "step-by-step",
+        heading: "How to adjust your profile for remote jobs, step by step",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Pick a target.** Open five postings you like on [Vagas Remotas](/en/vagas) and write down the job title and the skills that keep coming up.",
+              "**Rewrite your headline.** Combine job title, specialty and a tool or industry. \"Seeking new opportunities\" doesn't say what you can do.",
+              "**Start the summary with your work.** Use the first two sentences to say what problem you solve and for whom. Your personal story can come later.",
+              "**Describe every role.** A job without a description is just a name. Write what you did, which tools you used and what got better.",
+              "**Show your remote experience.** Mention teams in other cities or time zones, online meetings and written documentation, if they were part of your routine.",
+              "**Clean up your skills.** Remove the ones unrelated to your target and put those that appear in postings at the top.",
+              "**Check your location.** Many remote jobs only accept certain countries, and a false one costs you time and trust.",
+              "**Compare it with your résumé.** Dates and titles have to match. See [how to write a résumé for remote jobs](/en/blog/resume-for-remote-jobs).",
+            ],
+          },
+          {
+            type: "tip",
+            title: "Applying in another language?",
+            text: "LinkedIn lets you keep your profile in more than one language. If you apply to companies abroad, create a separate version instead of mixing two languages in the same text.",
+          },
+        ],
+      },
+      {
+        id: "headline-examples",
+        heading: "LinkedIn headline examples: before and after",
+        blocks: [
+          {
+            type: "image",
+            src: "/imagens/blog/linkedin-headline-before-after-remote-job.webp",
+            width: 1200,
+            height: 675,
+            alt: "LinkedIn headline example for a remote job: before, \"Open to new opportunities\"; after, \"Front-end developer, React and TypeScript, online stores\"",
+            caption: "LinkedIn headline before and after: the second one gives the role, tools and industry.",
+          },
+          {
+            type: "table",
+            caption: "Made-up headline examples, by field",
+            head: ["Field", "Before", "After"],
+            rows: [
+              ["Customer service", "Open to new opportunities", "Customer support analyst, chat and email, Zendesk, English and Portuguese"],
+              ["Technology", "Dev who loves a challenge", "Front-end developer, React and TypeScript, online stores"],
+              ["Finance", "Dynamic, proactive professional", "Accounts payable analyst, SAP and Excel, service companies"],
+              ["Marketing", "Marketing, sales, events and much more", "Content and SEO writer for software companies"],
+            ],
+          },
+          {
+            type: "p",
+            text: "The headlines on the right aren't more creative. They just answer the question that matters: what does this person do? Only use what you can back up in an interview.",
+          },
+        ],
+      },
+      {
+        id: "what-to-post",
+        heading: "Do I need to post to be found?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "You don't have to, but the new system can help people with few contacts, because it takes posts to people outside their network. There is one condition: before being recommended this way, a post needs at least one like, comment or share from someone who isn't your connection.",
+          },
+          {
+            type: "p",
+            text: "If you want to start, choose topics that fit the job in your headline:",
+          },
+          {
+            type: "ul",
+            items: [
+              "A work problem you solved and how you did it, without exposing company data.",
+              "A tool you use every day and a trick that saves time.",
+              "What you learned in a course, applied to a concrete case.",
+              "A well-explained comment on a post by someone in your field, which already shows what you know.",
+            ],
+          },
+          {
+            type: "p",
+            text: "One useful post every two weeks is a realistic pace while you are also applying. If time is short, fix your profile first and follow the [remote job prep checklist](/en/blog/remote-job-prep-checklist).",
+          },
+        ],
+      },
+      {
+        id: "quick-test",
+        heading: "How do you know if your profile is clear?",
+        blocks: [
+          {
+            type: "p",
+            text: "Ask someone outside your field to look at your profile for thirty seconds and answer three questions: what do I do, what kind of company have I worked for, and what job am I looking for? If they get one wrong, you know which part to rewrite.",
+          },
+          {
+            type: "p",
+            text: "The technical information in this article comes from LinkedIn's engineering team.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What does it mean that my LinkedIn profile is a prompt?",
+        a: "It means LinkedIn turns the professional information in your public profile into a text that an AI model reads. The clearer that text is, the easier it is for the AI to understand your field and your role.",
+      },
+      {
+        q: "What is LinkedIn's Profile Relevance?",
+        a: "It is a system that uses artificial intelligence to compare each person's professional profile with the content of posts, and to recommend posts in the feed from people they don't follow yet.",
+      },
+      {
+        q: "Does LinkedIn use my name or gender in this analysis?",
+        a: "According to LinkedIn, no. The system uses professional information from your public profile, such as headline, summary, skills, experience and education, plus your country.",
+      },
+      {
+        q: "Does filling my profile with keywords help?",
+        a: "Probably not. The system compares the meaning of the text, and a loose list of terms says little about your work. Use the terms of your field inside sentences that describe what you did.",
+      },
+      {
+        q: "Can I list another country on my profile to get a job abroad?",
+        a: "It's not a good idea. The company will check where you live because of contracts and taxes. Look for jobs that accept candidates from your country instead.",
+      },
+      {
+        q: "If I change my profile, does the system notice?",
+        a: "Yes. LinkedIn says it refreshes its reading of profiles that have changed, but it doesn't give an exact timeframe.",
+      },
+    ],
+    sources: [
+      {
+        name: "Profile Relevance: Boosting Feed Relevance with LLMs at LinkedIn",
+        publisher: "LinkedIn Engineering",
+        url: "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin",
+      },
+    ],
+    related: ["checklist", "curriculo", "guia"],
   },
 ];

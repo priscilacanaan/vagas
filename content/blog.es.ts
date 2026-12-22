@@ -193,7 +193,7 @@ export const postsEs: BlogPost[] = [
         a: "No necesariamente. El salario depende del puesto, de la empresa y del tipo de contrato. Las ofertas de empresas extranjeras suelen pagar más, pero exigen inglés.",
       },
     ],
-    related: ["curriculo", "clt-pj", "checklist"],
+    related: ["curriculo", "clt-pj", "checklist", "linkedin"],
   },
   {
     key: "curriculo",
@@ -677,6 +677,250 @@ export const postsEs: BlogPost[] = [
         a: "Puedes tener un currículum base, pero adapta el resumen y las palabras clave a cada oferta. Eso aumenta mucho las respuestas.",
       },
     ],
-    related: ["guia", "curriculo", "clt-pj"],
+    related: ["guia", "curriculo", "clt-pj", "linkedin"],
+  },
+  {
+    key: "linkedin",
+    slug: blogSlugs.linkedin.es,
+    title: "Cómo optimizar el perfil de LinkedIn para empleo remoto ahora que la IA te lee",
+    seoTitle: "Cómo optimizar tu perfil de LinkedIn para empleo remoto (IA)",
+    description:
+      "Para LinkedIn, eres un prompt leído por IA. Mira qué partes del perfil lee y cómo optimizar el tuyo para empleos remotos, con ejemplos de titular.",
+    category: "LinkedIn",
+    keywords: [
+      "cómo optimizar el perfil de linkedin",
+      "perfil de linkedin para empleo remoto",
+      "linkedin para trabajo remoto",
+      "titular de linkedin ejemplos",
+      "algoritmo de linkedin",
+    ],
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    readingMinutes: 7,
+    answer:
+      "LinkedIn ahora usa inteligencia artificial para leer el perfil de cada persona y elegir qué publicaciones de fuera de su red mostrarle en el feed. El sistema lee el titular, el resumen, las aptitudes, la experiencia, la formación y el país. Si buscas trabajo remoto, conviene que esas partes sean claras y coherentes: di qué puesto haces, describe resultados reales, mantén tu ubicación verdadera y publica sobre el área en la que quieres que te contraten.",
+    keyPoints: [
+      "Para LinkedIn, eres un prompt: tu perfil se convierte en un texto que la IA lee para entender lo que haces.",
+      "El cambio se aplica al feed. LinkedIn no ha dicho que afecte la búsqueda de los reclutadores ni los empleos sugeridos.",
+      "Titular, resumen, aptitudes, puestos y formación se leen en conjunto, como un solo texto.",
+      "El país de tu perfil cuenta, así que no inventes una ubicación para parecer \"anywhere\".",
+      "Un perfil claro también ayuda a quien decide: el reclutador que abre tu página.",
+    ],
+    sections: [
+      {
+        id: "que-cambio",
+        heading: "¿Qué cambió en LinkedIn?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "En noviembre de 2026, el equipo de ingeniería de LinkedIn [explicó un sistema llamado Profile Relevance](https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin). Ayuda a elegir las publicaciones de personas que no sigues y que aun así aparecen en tu feed.",
+          },
+          {
+            type: "p",
+            text:
+              "Antes, este tipo de recomendación dependía mucho de a quién conoces y de lo que te gusta. Ahora un modelo de lenguaje, la misma familia de tecnología de los chats de IA, lee el perfil y la publicación y compara su significado. Una analista financiera puede recibir un buen texto sobre cierre contable sin conocer a quien lo escribió.",
+          },
+          {
+            type: "p",
+            text:
+              "Según LinkedIn, en las pruebas las personas ocultaron un 18,8% menos de publicaciones. Entre quienes tenían poca actividad, las interacciones que difunden una publicación subieron un 17,7%. Es decir, el perfil pesa más justo cuando empiezas a usar la red.",
+          },
+        ],
+      },
+      {
+        id: "eres-un-prompt",
+        heading: "¿Por qué decir que eres un prompt para LinkedIn?",
+        blocks: [
+          {
+            type: "p",
+            text: "**Para LinkedIn, eres un prompt que la IA lee.** Un prompt es el texto que se entrega a una inteligencia artificial para que trabaje. Los ingenieros de LinkedIn usan esa misma palabra: el sistema reúne la información profesional de tu perfil público en un \"prompt del miembro\" y el modelo parte de él para decidir qué publicaciones encajan contigo.",
+          },
+          {
+            type: "image",
+            src: "/imagens/blog/perfil-linkedin-prompt-leido-por-ia.webp",
+            width: 1200,
+            height: 675,
+            alt: "Diagrama: titular, resumen, aptitudes, experiencia, formación y país del perfil de LinkedIn forman un prompt que la IA lee para elegir el feed",
+            caption: "Tu perfil de LinkedIn funciona como un prompt: la IA lee estos seis datos para elegir qué mostrar en el feed.",
+          },
+          {
+            type: "p",
+            text: "La consecuencia es simple: un prompt vago genera una respuesta vaga. Si el perfil solo dice \"profesional dinámico\", la IA tiene poco con qué trabajar. Si dice \"analista de soporte, chat y correo, Zendesk\", entiende el área, la función y la herramienta.",
+          },
+          {
+            type: "tip",
+            title: "Haz la prueba del prompt",
+            text: "Copia el titular, el resumen y la experiencia de tu perfil, sin datos personales, y pégalos en un asistente de IA con la pregunta: \"¿Qué trabajo hace esta persona y para qué empleos encaja?\". Si la respuesta falla, reescribe la parte que confundió. Es un ejercicio de claridad, no una copia del sistema de LinkedIn.",
+          },
+        ],
+      },
+      {
+        id: "que-lee-la-ia",
+        heading: "¿Qué partes del perfil lee la IA?",
+        blocks: [
+          {
+            type: "p",
+            text: "LinkedIn enumeró la información que usa y dijo que el nombre y el género quedan fuera. La última columna es nuestra sugerencia para quienes buscan trabajo remoto.",
+          },
+          {
+            type: "table",
+            caption: "Partes del perfil que lee el sistema y cómo ajustar cada una",
+            head: ["Parte del perfil", "Qué lee el sistema", "Qué ajustar para un empleo remoto"],
+            rows: [
+              ["Destacados", "Titular, resumen y aptitudes principales", "El nombre del puesto usado en los anuncios, tu área y tus herramientas"],
+              ["Experiencia", "Empresas, puestos, duración y descripciones", "Una descripción por puesto, con resultados y trabajo a distancia"],
+              ["Formación", "Instituciones, títulos y áreas de estudio", "Cursos terminados y relacionados con el área que buscas"],
+              ["Ubicación", "El país indicado en el perfil", "El país donde vives de verdad"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "que-no-cambia",
+        heading: "¿Esto cambia la búsqueda de los reclutadores?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "No hay confirmación de eso. El texto de LinkedIn habla del feed, no de la búsqueda que usan los reclutadores ni de los empleos sugeridos. Desconfía de quien promete que ajustar el perfil \"para la IA\" garantiza una entrevista.",
+          },
+          {
+            type: "p",
+            text:
+              "El ajuste sigue valiendo la pena por un motivo más simple: el reclutador lee las mismas partes. Si no entiende en pocos segundos lo que haces, pasa al siguiente candidato. Y en un empleo remoto, el perfil suele ser el primer contacto que la empresa tiene contigo.",
+          },
+        ],
+      },
+      {
+        id: "paso-a-paso",
+        heading: "Cómo ajustar el perfil para empleos remotos paso a paso",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**Elige un objetivo.** Abre cinco ofertas que te gusten en [Vagas Remotas](/es/vagas) y anota el nombre del puesto y las aptitudes que se repiten.",
+              "**Reescribe el titular.** Une puesto, especialidad y una herramienta o sector. \"En búsqueda de empleo\" no dice lo que sabes hacer.",
+              "**Empieza el resumen por tu trabajo.** En las dos primeras frases, cuenta qué problema resuelves y para quién. La historia personal puede venir después.",
+              "**Describe cada experiencia.** Un puesto sin descripción es solo un nombre. Escribe qué hacías, con qué herramientas y qué mejoró.",
+              "**Muestra tu trabajo a distancia.** Menciona equipos en otras ciudades o zonas horarias, reuniones en línea y documentos escritos, si fueron parte de tu rutina.",
+              "**Limpia las aptitudes.** Quita las que no tienen relación con tu objetivo y deja arriba las que aparecen en los anuncios.",
+              "**Revisa la ubicación.** Muchos empleos remotos solo aceptan algunos países, y un país falso te hace perder tiempo y confianza.",
+              "**Compara con el currículum.** Fechas y puestos deben coincidir. Mira [cómo armar el currículum para empleo remoto](/es/blog/curriculum-para-empleo-remoto).",
+            ],
+          },
+          {
+            type: "tip",
+            title: "¿Oferta en inglés?",
+            text: "LinkedIn permite tener el perfil en más de un idioma. Si te postulas a empresas de otros países, crea la versión en inglés en lugar de mezclar dos idiomas en el mismo texto.",
+          },
+        ],
+      },
+      {
+        id: "ejemplos-de-titular",
+        heading: "Ejemplos de titular de LinkedIn: antes y después",
+        blocks: [
+          {
+            type: "image",
+            src: "/imagens/blog/titular-linkedin-antes-despues-empleo-remoto.webp",
+            width: 1200,
+            height: 675,
+            alt: "Ejemplo de titular de LinkedIn para empleo remoto: antes, \"Disponible para nuevas oportunidades\"; después, \"Desarrolladora front-end, React y TypeScript, tiendas en línea\"",
+            caption: "Titular de LinkedIn antes y después: el segundo dice puesto, herramientas y sector.",
+          },
+          {
+            type: "table",
+            caption: "Ejemplos ficticios de titular, por área",
+            head: ["Área", "Antes", "Después"],
+            rows: [
+              ["Atención al cliente", "Disponible para nuevas oportunidades", "Analista de soporte al cliente, chat y correo, Zendesk, español e inglés"],
+              ["Tecnología", "Dev apasionado por los desafíos", "Desarrolladora front-end, React y TypeScript, tiendas en línea"],
+              ["Finanzas", "Profesional dinámico y proactivo", "Analista de cuentas por pagar, SAP y Excel, empresas de servicios"],
+              ["Marketing", "Marketing, ventas, eventos y mucho más", "Redactora de contenido y SEO para empresas de software"],
+            ],
+          },
+          {
+            type: "p",
+            text: "Los titulares de la derecha no son más creativos. Solo responden a la pregunta que importa: ¿qué hace esta persona? Usa únicamente lo que puedas demostrar en una entrevista.",
+          },
+        ],
+      },
+      {
+        id: "que-publicar",
+        heading: "¿Necesito publicar para que me encuentren?",
+        blocks: [
+          {
+            type: "p",
+            text:
+              "No es obligatorio, pero el nuevo sistema puede ayudar a quien tiene pocos contactos, porque lleva publicaciones a personas de fuera de la red. Hay una condición: antes de ser recomendada por esta vía, la publicación necesita al menos un \"me gusta\", un comentario o una difusión de alguien que no sea tu contacto.",
+          },
+          {
+            type: "p",
+            text: "Si quieres empezar, elige temas que encajen con el puesto de tu titular:",
+          },
+          {
+            type: "ul",
+            items: [
+              "Un problema de trabajo que resolviste y cómo lo hiciste, sin exponer datos de la empresa.",
+              "Una herramienta que usas todos los días y un truco que ahorra tiempo.",
+              "Lo que aprendiste en un curso, aplicado a un caso concreto.",
+              "Un comentario bien explicado en la publicación de alguien de tu área, que ya muestra lo que sabes.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Un texto útil cada quince días es un ritmo posible para quien también se está postulando. Si tienes poco tiempo, arregla primero el perfil y sigue el [checklist de preparación para empleo remoto](/es/blog/checklist-preparacion-empleo-remoto).",
+          },
+        ],
+      },
+      {
+        id: "prueba-rapida",
+        heading: "¿Cómo saber si tu perfil es claro?",
+        blocks: [
+          {
+            type: "p",
+            text: "Pide a alguien de fuera de tu área que mire tu perfil durante treinta segundos y responda tres preguntas: ¿qué hago, en qué tipo de empresa trabajé y qué empleo busco? Si falla en alguna, ya sabes qué parte reescribir.",
+          },
+          {
+            type: "p",
+            text: "La información técnica de este artículo viene del equipo de ingeniería de LinkedIn.",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "¿Qué significa que mi perfil de LinkedIn sea un prompt?",
+        a: "Significa que LinkedIn convierte la información profesional de tu perfil público en un texto que lee un modelo de IA. Cuanto más claro sea ese texto, más fácil será para la IA entender tu área y tu función.",
+      },
+      {
+        q: "¿Qué es Profile Relevance de LinkedIn?",
+        a: "Es un sistema que usa inteligencia artificial para comparar el perfil profesional de cada persona con el contenido de las publicaciones y recomendar en el feed textos de quienes todavía no sigue.",
+      },
+      {
+        q: "¿LinkedIn usa mi nombre o mi género en este análisis?",
+        a: "Según LinkedIn, no. El sistema usa información profesional del perfil público, como titular, resumen, aptitudes, experiencia y formación, además del país.",
+      },
+      {
+        q: "¿Llenar el perfil de palabras clave ayuda?",
+        a: "Probablemente no. El sistema compara el sentido del texto, y una lista suelta de términos explica poco sobre tu trabajo. Usa los términos de tu área dentro de frases que describen lo que hiciste.",
+      },
+      {
+        q: "¿Puedo poner otro país en el perfil para conseguir empleo en el exterior?",
+        a: "No es buena idea. La empresa va a comprobar dónde vives por el contrato y los impuestos. Es mejor buscar ofertas que acepten candidatos de tu país.",
+      },
+      {
+        q: "Si cambio mi perfil, ¿el sistema lo nota?",
+        a: "Sí. LinkedIn dice que actualiza la lectura de los perfiles que cambiaron, pero no indica un plazo exacto.",
+      },
+    ],
+    sources: [
+      {
+        name: "Profile Relevance: Boosting Feed Relevance with LLMs at LinkedIn",
+        publisher: "LinkedIn Engineering",
+        url: "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin",
+      },
+    ],
+    related: ["checklist", "curriculo", "guia"],
   },
 ];
