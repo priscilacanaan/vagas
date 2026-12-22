@@ -23,6 +23,11 @@ export const blogSlugs = {
     en: "remote-job-prep-checklist",
     es: "checklist-preparacion-empleo-remoto",
   },
+  linkedin: {
+    pt: "perfil-linkedin-para-vaga-remota",
+    en: "linkedin-profile-for-remote-jobs",
+    es: "perfil-linkedin-para-empleo-remoto",
+  },
 } satisfies Record<string, Record<Locale, string>>;
 
 export type BlogKey = keyof typeof blogSlugs;
