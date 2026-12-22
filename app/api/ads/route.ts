@@ -1,8 +1,7 @@
+import { isPosition } from "@/content/ads";
 import { db } from "@/lib/server/db";
 import { json, readJson, requireSession, route } from "@/lib/server/http";
 import { hasPermission } from "@/lib/server/permissions";
-
-const positions = ["home", "lista", "vaga", "cartao", "blog", "rodape"];
 
 type AdRow = {
   id: string; advertiser: string; text: string; link: string; image: string | null; position: string;
@@ -54,7 +53,7 @@ export const PUT = route(
       const link = String(a.link ?? "").trim();
       if (!/^[A-Za-z0-9_-]{1,60}$/.test(id)) return json({ error: "Id de anúncio inválido." }, 400);
       if (!/^https?:\/\/\S+$/i.test(link)) return json({ error: "O link do anúncio precisa começar com http:// ou https://." }, 400);
-      if (!positions.includes(a.position)) return json({ error: "Posição de anúncio inválida." }, 400);
+      if (!isPosition(a.position)) return json({ error: "Posição de anúncio inválida." }, 400);
       const image = typeof a.image === "string" && a.image ? a.image : null;
       if (image && (!/^data:image\/(webp|png|jpeg);base64,/.test(image) || image.length > 3_000_000)) return json({ error: "Imagem inválida ou grande demais." }, 400);
       rows.push({

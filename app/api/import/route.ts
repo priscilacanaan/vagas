@@ -1,4 +1,5 @@
 import { allPermissions, superadminOnly } from "@/content/admin";
+import { isPosition } from "@/content/ads";
 import type { Job } from "@/content/data";
 import { db } from "@/lib/server/db";
 import { json, readJson, requireSession, route } from "@/lib/server/http";
@@ -85,7 +86,7 @@ export const POST = route(
         const a = (data ?? {}) as Record<string, unknown>;
         const link = String(a.link ?? "").trim();
         const image = typeof a.image === "string" && /^data:image\/(webp|png|jpeg);base64,/.test(a.image) && a.image.length < 3_000_000 ? a.image : null;
-        if (!idOk(a.id) || !/^https?:\/\/\S+$/i.test(link) || !["home", "lista", "vaga", "cartao", "blog", "rodape"].includes(a.position as string))
+        if (!idOk(a.id) || !/^https?:\/\/\S+$/i.test(link) || !isPosition(a.position))
           return json({ imported: 0 });
         const date = (v: unknown) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
         const { error } = await db().from("house_ads").upsert({
@@ -128,7 +129,7 @@ export const POST = route(
         const cur = await setting<{ publisherId: string }>("adsense", { publisherId: "" });
         const a = (data ?? {}) as { publisherId?: string; slots?: Record<string, string> };
         if (cur.publisherId || !/^ca-pub-\d{16}$/.test(a.publisherId ?? "")) return json({ imported: 0 });
-        const slots = Object.fromEntries(Object.entries(a.slots ?? {}).filter(([k, v]) => ["home", "lista", "vaga", "cartao", "blog", "rodape"].includes(k) && /^\d{6,20}$/.test(v)));
+        const slots = Object.fromEntries(Object.entries(a.slots ?? {}).filter(([k, v]) => isPosition(k) && /^\d{6,20}$/.test(v)));
         await saveSetting("adsense", { publisherId: a.publisherId, slots });
         return json({ imported: 1 });
       }

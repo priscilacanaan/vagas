@@ -25,8 +25,9 @@ export function useHasAd(position: Position) {
  * Espaço publicitário. Ordem de prioridade:
  * 1. banner próprio ativo para a posição; 2. Google AdSense (só com consentimento);
  * 3. aviso de espaço disponível (só se `placeholder` for verdadeiro; senão o espaço some).
+ * `fallback` é a posição geral usada quando `position` não tem anúncio próprio (em 1 e em 2).
  */
-export function AdSlot({ position, index = 0, placeholder = true }: { position: Position; index?: number; placeholder?: boolean }) {
+export function AdSlot({ position, fallback, index = 0, placeholder = true }: { position: Position; fallback?: Position; index?: number; placeholder?: boolean }) {
   const { t, href } = useLocale();
   const { value: ads, ready } = houseAdsStore.useValue();
   const { value: adsense } = adSenseStore.useValue();
@@ -42,14 +43,16 @@ export function AdSlot({ position, index = 0, placeholder = true }: { position: 
   }, []);
 
   if (!ready) return null;
-  const running = ads.filter((a) => a.position === position && isRunning(a));
+  const runningIn = (p?: Position) => ads.filter((a) => a.position === p && isRunning(a));
+  const own = runningIn(position);
+  const running = own.length ? own : runningIn(fallback);
   const house = running.length ? running[(turn + index) % running.length] : undefined;
-  const slot = adsense.slots[position] ?? "";
+  const slot = adsense.slots[position] || (fallback && adsense.slots[fallback]) || "";
   const useAdSense = !house && consent && validPublisher(adsense.publisherId) && validSlot(slot);
   const size = adPositions.find((p) => p.key === position)!.size;
   if (!house && !useAdSense && !placeholder) return null;
 
-  if (position === "cartao") {
+  if (position.startsWith("cartao")) {
     return <CardAd house={house} adsense={useAdSense ? { client: adsense.publisherId, slot } : undefined} size={size} />;
   }
   if (position === "blog") {

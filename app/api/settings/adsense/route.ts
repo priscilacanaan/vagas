@@ -1,9 +1,9 @@
+import { adPositions } from "@/content/ads";
 import { db } from "@/lib/server/db";
 import { json, readJson, requireSession, route } from "@/lib/server/http";
 import { hasPermission } from "@/lib/server/permissions";
 
 type AdSense = { publisherId: string; slots: Record<string, string> };
-const positions = ["home", "lista", "vaga", "cartao", "blog", "rodape"];
 const empty: AdSense = { publisherId: "", slots: {} };
 
 async function read(): Promise<AdSense> {
@@ -24,7 +24,7 @@ export const PUT = route(
     const publisherId = String(body.adsense?.publisherId ?? "").trim();
     if (publisherId && !/^ca-pub-\d{16}$/.test(publisherId)) return json({ error: "ID do editor inválido (ca-pub- e 16 números)." }, 400);
     const slots: Record<string, string> = {};
-    for (const p of positions) {
+    for (const { key: p } of adPositions) {
       const v = String(body.adsense?.slots?.[p] ?? "").trim();
       if (v && !/^\d{6,20}$/.test(v)) return json({ error: `Bloco inválido em ${p}.` }, 400);
       if (v) slots[p] = v;
