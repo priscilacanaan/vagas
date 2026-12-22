@@ -1,9 +1,15 @@
 // Google Tag Manager, com o trecho fornecido pela Priscila escrito direto no <head>.
 // Consent Mode: começa negado; vira "concedido" só se a pessoa clicar em "Aceitar"
 // no aviso de cookies (LGPD).
-export const GTM_ID = "GTM-PG495MLW";
+import { TEAM_COOKIE } from "@/lib/teamDevice";
 
+export const GTM_ID = "GTM-PG495MLW";
+/** Propriedade do Google Analytics carregada pelo GTM. */
+const GA_ID = "G-ZFMZQP6SMC";
+
+// "ga-disable-<id>" é o desligamento oficial do Google Analytics: aparelho da equipe não é medido.
 const inline = `
+if (/(^|; )${TEAM_COOKIE}=1/.test(document.cookie)) window["ga-disable-${GA_ID}"] = true;
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 var vbConsent = function(){ var ok = false; try { ok = localStorage.getItem("vb-cookies") === "aceito"; } catch (e) {} var v = ok ? "granted" : "denied"; return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v }; };

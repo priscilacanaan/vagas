@@ -9,7 +9,7 @@ export function LocalCountNote({ children }: { children?: ReactNode }) {
       <Info className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
       <span>
         <strong className="text-ink-900">Contagem de todos os visitantes.</strong> Cliques e candidaturas vêm do banco do site e contam
-        desde que o banco entrou no ar. O que acontece depois do clique no LinkedIn ou ATS aparece no analytics do site de destino
+        desde que o banco entrou no ar. Os acessos da equipe não entram. O que acontece depois do clique no LinkedIn ou ATS aparece no analytics do site de destino
         (os links levam UTM com o id da vaga). {children}
       </span>
     </p>
