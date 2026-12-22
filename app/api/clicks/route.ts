@@ -1,8 +1,9 @@
 import { currentSession } from "@/lib/server/auth";
 import { db } from "@/lib/server/db";
 import { json, readJson, route } from "@/lib/server/http";
+import { isTeamAccess } from "@/lib/server/team";
 
-/** Registra um clique (card da vaga, botão de candidatura ou anúncio). Qualquer visitante. */
+/** Registra um clique (card da vaga, botão de candidatura ou anúncio). Qualquer visitante, menos a própria equipe. */
 export const POST = route(
   async (req) => {
     const body = await readJson<{ type: string; id: string; kind: string }>(req);
@@ -10,6 +11,7 @@ export const POST = route(
     const kind = type === "ad" ? "anuncio" : body.kind === "card" || body.kind === "saida" ? body.kind : null;
     const id = String(body.id ?? "");
     if (!type || !kind || !/^[A-Za-z0-9_-]{1,60}$/.test(id)) return json({ error: "Clique inválido." }, 400);
+    if (await isTeamAccess(req)) return json({ ok: false });
     const { data } = await db().from(type === "ad" ? "house_ads" : "jobs").select("id").eq("id", id).maybeSingle();
     if (!data) return json({ ok: false }, 404);
     const { error } = await db().from("click_events").insert({ target_type: type, target_id: id, kind });

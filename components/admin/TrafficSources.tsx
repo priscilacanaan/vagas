@@ -60,7 +60,7 @@ function SiteSources({ rows }: { rows: SourceRow[] }) {
   return (
     <div>
       <h3 className="font-semibold text-ink-900">Contagem do site</h3>
-      <p className="text-xs text-ink-500">{total} {total === 1 ? "visita" : "visitas"} no período, sem contar a equipe logada.</p>
+      <p className="text-xs text-ink-500">{total} {total === 1 ? "visita" : "visitas"} no período, sem contar os aparelhos e a rede da equipe.</p>
       <Table
         head={["Origem", "Tipo", "Visitas", "%"]}
         rows={rows.slice(0, SHOWN).map((r) => [r.source, channelLabel[r.channel], r.visits, percent(r.visits, total)])}

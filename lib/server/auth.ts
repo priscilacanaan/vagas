@@ -2,6 +2,7 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { db } from "@/lib/server/db";
 import { hashPassword, normalizeCode, passwordProblem, randomToken, setupCode, sha256, verifyPassword } from "@/lib/server/password";
+import { TEAM_COOKIE } from "@/lib/teamDevice";
 
 export type Area = "admin" | "recrutador";
 export type Role = "Superadmin" | "Gestor" | "Recrutador";
@@ -32,7 +33,7 @@ const toSession = (u: UserRow, expiresAt: number): SessionUser => ({
   expiresAt,
 });
 
-async function clientIp() {
+export async function clientIp() {
   const h = await headers();
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || null;
 }
@@ -58,6 +59,16 @@ async function recentFails(login: string): Promise<number> {
   return fails;
 }
 
+/** Lembra que este aparelho é da equipe (continua valendo depois de sair do painel). */
+export async function markTeamDevice() {
+  (await cookies()).set(TEAM_COOKIE, "1", {
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+    maxAge: 400 * 86_400, // o máximo que os navegadores aceitam; renova a cada acesso ao painel
+  });
+}
+
 async function startSession(user: UserRow, area: Area): Promise<SessionUser> {
   const token = randomToken();
   const expires = Date.now() + SESSION_HOURS * 3_600_000;
@@ -77,6 +88,7 @@ async function startSession(user: UserRow, area: Area): Promise<SessionUser> {
     path: "/",
     expires: new Date(expires),
   });
+  await markTeamDevice();
   return toSession(user, expires);
 }
 

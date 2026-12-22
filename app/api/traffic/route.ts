@@ -1,8 +1,8 @@
-import { cookieName } from "@/lib/server/auth";
 import { analyticsSources } from "@/lib/server/analytics";
 import { db } from "@/lib/server/db";
 import { json, readJson, requireSession, route } from "@/lib/server/http";
 import { hasPermission } from "@/lib/server/permissions";
+import { isTeamAccess } from "@/lib/server/team";
 import { TRAFFIC_PERIODS, originOf, type SourceRow } from "@/lib/traffic";
 
 const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit/i;
@@ -10,9 +10,8 @@ const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexterna
 /** Registra a origem de uma visita ao site público. Não guarda IP nem identifica a pessoa. */
 export const POST = route(
   async (req) => {
-    // Robôs e a própria equipe logada não contam como tráfego.
-    const staff = req.cookies.has(cookieName("admin")) || req.cookies.has(cookieName("recrutador"));
-    if (staff || BOTS.test(req.headers.get("user-agent") ?? "")) return json({ ok: false });
+    // Robôs e a própria equipe não contam como tráfego.
+    if (BOTS.test(req.headers.get("user-agent") ?? "") || (await isTeamAccess(req))) return json({ ok: false });
     const body = await readJson<{ search: string; referrer: string; path: string }>(req);
     const path = String(body.path ?? "").split(/[?#]/)[0].slice(0, 200);
     if (!path.startsWith("/")) return json({ error: "Visita inválida." }, 400);
