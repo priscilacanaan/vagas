@@ -59,6 +59,7 @@ export const pt = {
     level: "Nível",
     all: "Todas",
     found: (n: number) => (n === 1 ? "1 vaga encontrada" : `${n} vagas encontradas`),
+    filter: "Filtrar",
     clear: "Limpar filtros",
     sort: "Ordenar",
     newest: "Mais recentes",

@@ -60,6 +60,7 @@ export const es: Messages = {
     level: "Nivel",
     all: "Todas",
     found: (n) => (n === 1 ? "1 oferta encontrada" : `${n} ofertas encontradas`),
+    filter: "Filtrar",
     clear: "Limpiar filtros",
     sort: "Ordenar",
     newest: "Más recientes",
