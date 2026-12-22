@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock, Lightbulb } from "lucide-react";
-import { blogAuthors, getPost, getPostByKey, getPosts, plainText, postPaths, type BlogBlock } from "@/content/blog";
+import { blogAuthors, getPost, getPostByKey, getPosts, plainText, postImages, postPaths, type BlogBlock } from "@/content/blog";
 import { site } from "@/content/data";
 import { getMessages } from "@/content/i18n";
 import { AdSlot } from "@/components/site/AdSlot";
@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const blogAuthor = blogAuthors[lang];
   const url = absoluteUrl(localePath(lang, `/blog/${post.slug}`));
+  const images = postImages(post).map((i) => ({ url: absoluteUrl(i.src), width: i.width, height: i.height, alt: i.alt }));
   return {
     title: `${post.seoTitle} | ${site.brandName}`,
     description: post.description,
@@ -46,8 +47,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [blogAuthor.name],
       section: post.category,
       tags: post.keywords,
+      ...(images.length > 0 && { images }),
     },
-    twitter: { card: "summary", title: post.title, description: post.description },
+    twitter: {
+      card: images.length > 0 ? "summary_large_image" : "summary",
+      title: post.title,
+      description: post.description,
+      ...(images.length > 0 && { images: images.slice(0, 1) }),
+    },
     robots: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   };
 }
@@ -66,6 +73,13 @@ function Block({ block }: { block: BlogBlock }) {
           <p className="flex items-center gap-2 font-semibold text-ink-900"><Lightbulb className="size-4 text-accent-500" aria-hidden /> {block.title}</p>
           <p className="mt-1"><RichText text={block.text} /></p>
         </aside>
+      );
+    case "image":
+      return (
+        <figure className="max-w-md">
+          <img src={block.src} width={block.width} height={block.height} alt={block.alt} loading="lazy" decoding="async" className="h-auto w-full rounded-[var(--radius-control)] shadow-soft" />
+          <figcaption className="mt-2 text-sm text-ink-500">{block.caption}</figcaption>
+        </figure>
       );
     case "table":
       return (
@@ -103,6 +117,8 @@ export default async function BlogPostPage({ params }: Props) {
   const url = absoluteUrl(href(`/blog/${post.slug}`));
   const related = post.related.map((k) => getPostByKey(lang, k)).filter((p) => p !== undefined);
 
+  const images = postImages(post);
+
   const graph = [
     {
       "@type": "BlogPosting",
@@ -121,6 +137,25 @@ export default async function BlogPostPage({ params }: Props) {
       publisher: { "@type": "Organization", name: site.brandName, url: homeUrl },
       isPartOf: { "@id": `${blogUrl}#blog` },
       about: post.keywords.slice(0, 3).map((k) => ({ "@type": "Thing", name: k })),
+      ...(images.length > 0 && {
+        image: images.map((i) => ({
+          "@type": "ImageObject",
+          url: absoluteUrl(i.src),
+          contentUrl: absoluteUrl(i.src),
+          width: i.width,
+          height: i.height,
+          name: i.caption,
+          caption: i.caption,
+          description: i.alt,
+          inLanguage: htmlLang[lang],
+          creator: { "@type": "Organization", name: site.brandName },
+          creditText: site.brandName,
+          copyrightNotice: `© ${site.brandName}`,
+        })),
+      }),
+      ...(post.sources && {
+        citation: post.sources.map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url, publisher: { "@type": "Organization", name: s.publisher } })),
+      }),
       speakable: { "@type": "SpeakableSpecification", cssSelector: ["#resposta-rapida"] },
     },
     {

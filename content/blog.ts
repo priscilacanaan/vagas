@@ -10,12 +10,16 @@ import { postsEs } from "@/content/blog.es";
 import { blogSlugs, type BlogKey } from "@/content/blogSlugs";
 import type { Locale } from "@/lib/i18n";
 
+/** Imagem do artigo (arquivo em public/imagens/blog). O alt descreve a imagem; a legenda aparece na página. */
+export type BlogImage = { type: "image"; src: string; width: number; height: number; alt: string; caption: string };
+
 export type BlogBlock =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "ol"; items: string[] }
   | { type: "table"; caption: string; head: string[]; rows: string[][] }
-  | { type: "tip"; title: string; text: string };
+  | { type: "tip"; title: string; text: string }
+  | BlogImage;
 
 export type BlogSection = { id: string; heading: string; blocks: BlogBlock[] };
 
@@ -43,6 +47,8 @@ export type BlogPost = {
   keyPoints: string[];
   sections: BlogSection[];
   faq: { q: string; a: string }[];
+  /** Fontes citadas no texto; vão para os dados estruturados (citation). */
+  sources?: { name: string; publisher: string; url: string }[];
   /** Chaves dos artigos relacionados. */
   related: BlogKey[];
 };
@@ -744,24 +750,25 @@ const postsPt: BlogPost[] = [
   {
     key: "linkedin",
     slug: blogSlugs.linkedin.pt,
-    title: "O LinkedIn agora lê seu perfil com IA: como ajustar o seu para vagas remotas",
-    seoTitle: "Perfil do LinkedIn para vaga remota: o que a IA lê nele",
+    title: "Como otimizar o perfil do LinkedIn para vaga remota agora que a IA lê você",
+    seoTitle: "Como otimizar o perfil do LinkedIn para vaga remota (IA)",
     description:
-      "O LinkedIn passou a usar IA para cruzar perfis e publicações no feed. Veja quais partes do perfil ela lê e como ajustar o seu para vagas remotas.",
+      "Para o LinkedIn, você é um prompt lido por IA. Veja quais partes do perfil ela lê e como otimizar o seu para vagas remotas, com exemplos de título.",
     category: "LinkedIn",
     keywords: [
+      "como otimizar o perfil do linkedin",
       "perfil do linkedin para vaga remota",
       "linkedin para trabalho remoto",
       "título do linkedin",
       "algoritmo do linkedin",
-      "como melhorar o perfil do linkedin",
     ],
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
-    readingMinutes: 6,
+    readingMinutes: 7,
     answer:
       "O LinkedIn passou a usar inteligência artificial para ler o perfil de cada pessoa e escolher quais publicações de fora da rede mostrar no feed dela. O sistema lê título, resumo, competências, experiências, formação e país. Para quem busca trabalho remoto, vale deixar essas partes claras e coerentes entre si: diga o cargo que você faz, descreva resultados reais, mantenha a localização verdadeira e publique sobre a mesma área em que quer ser contratado.",
     keyPoints: [
+      "Para o LinkedIn, você é um prompt: seu perfil vira um texto que a IA lê para entender o que você faz.",
       "A mudança vale para o feed. O LinkedIn não disse que ela altera a busca de recrutadores ou as vagas sugeridas.",
       "Título, resumo, competências, cargos e formação são lidos em conjunto, como um texto só.",
       "O país do seu perfil conta, então não invente localização para parecer \"anywhere\".",
@@ -786,6 +793,33 @@ const postsPt: BlogPost[] = [
             type: "p",
             text:
               "Segundo o LinkedIn, nos testes as pessoas ocultaram 18,8% menos publicações. Entre quem tinha pouca atividade na rede, as interações que espalham uma publicação subiram 17,7%. Ou seja, o perfil pesa mais justamente para quem está começando a usar a rede.",
+          },
+        ],
+      },
+      {
+        id: "voce-e-um-prompt",
+        heading: "Por que dizer que você é um prompt para o LinkedIn?",
+        blocks: [
+          {
+            type: "p",
+            text: "**Para o LinkedIn, você é um prompt que a IA lê.** Prompt é o texto que se entrega a uma inteligência artificial para ela trabalhar. Os engenheiros do LinkedIn usam essa mesma palavra: o sistema junta as informações profissionais do seu perfil público em um \"prompt do membro\" e o modelo parte dele para decidir quais publicações combinam com você.",
+          },
+          {
+            type: "image",
+            src: "/imagens/blog/perfil-linkedin-prompt-lido-por-ia.webp",
+            width: 1200,
+            height: 675,
+            alt: "Diagrama: título, resumo, competências, experiência, formação e país do perfil do LinkedIn formam um prompt que a IA lê para escolher o feed",
+            caption: "Seu perfil do LinkedIn funciona como um prompt: a IA lê essas seis informações para escolher o que mostrar no feed.",
+          },
+          {
+            type: "p",
+            text: "A consequência é simples: prompt vago gera resposta vaga. Se o perfil diz só \"profissional dinâmico\", a IA tem pouco com que trabalhar. Se diz \"analista de suporte, chat e e-mail, Zendesk\", ela entende a área, a função e a ferramenta.",
+          },
+          {
+            type: "tip",
+            title: "Faça o teste do prompt",
+            text: "Copie o título, o resumo e as experiências do seu perfil, sem dados pessoais, e cole em um assistente de IA com a pergunta: \"Que trabalho essa pessoa faz e para quais vagas ela combina?\". Se a resposta errar, reescreva a parte que confundiu. É um exercício de clareza, não uma cópia do sistema do LinkedIn.",
           },
         ],
       },
@@ -855,6 +889,14 @@ const postsPt: BlogPost[] = [
         heading: "Exemplos de título do LinkedIn: antes e depois",
         blocks: [
           {
+            type: "image",
+            src: "/imagens/blog/titulo-linkedin-antes-depois-vaga-remota.webp",
+            width: 1200,
+            height: 675,
+            alt: "Exemplo de título do LinkedIn para vaga remota: antes, \"Disponível para novas oportunidades\"; depois, \"Desenvolvedora front-end, React e TypeScript, lojas virtuais\"",
+            caption: "Título do LinkedIn antes e depois: o segundo diz cargo, ferramentas e setor.",
+          },
+          {
             type: "table",
             caption: "Exemplos fictícios de título, por área",
             head: ["Área", "Antes", "Depois"],
@@ -916,6 +958,10 @@ const postsPt: BlogPost[] = [
     ],
     faq: [
       {
+        q: "O que significa dizer que meu perfil do LinkedIn é um prompt?",
+        a: "Significa que o LinkedIn transforma as informações profissionais do seu perfil público em um texto que um modelo de IA lê. Quanto mais claro esse texto, mais fácil é para a IA entender sua área e sua função.",
+      },
+      {
         q: "O que é o Profile Relevance do LinkedIn?",
         a: "É um sistema que usa inteligência artificial para comparar o perfil profissional de cada pessoa com o conteúdo das publicações e recomendar no feed textos de quem ela ainda não segue.",
       },
@@ -936,6 +982,13 @@ const postsPt: BlogPost[] = [
         a: "Sim. O LinkedIn diz que atualiza a leitura dos perfis que mudaram, mas não informa um prazo exato.",
       },
     ],
+    sources: [
+      {
+        name: "Profile Relevance: Boosting Feed Relevance with LLMs at LinkedIn",
+        publisher: "LinkedIn Engineering",
+        url: "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin",
+      },
+    ],
     related: ["checklist", "curriculo", "guia"],
   },
 ];
@@ -954,6 +1007,10 @@ export function getPost(locale: Locale, slug: string) {
 export function getPostByKey(locale: Locale, key: BlogKey) {
   return getPosts(locale).find((p) => p.key === key);
 }
+
+/** Imagens do artigo, na ordem em que aparecem. */
+export const postImages = (post: BlogPost) =>
+  post.sections.flatMap((s) => s.blocks).filter((b): b is BlogImage => b.type === "image");
 
 /** Endereço do artigo em cada idioma, para o hreflang. */
 export const postPaths = (key: BlogKey): Record<Locale, string> => ({

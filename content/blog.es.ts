@@ -682,24 +682,25 @@ export const postsEs: BlogPost[] = [
   {
     key: "linkedin",
     slug: blogSlugs.linkedin.es,
-    title: "LinkedIn ahora lee tu perfil con IA: cómo ajustarlo para empleos remotos",
-    seoTitle: "Perfil de LinkedIn para empleo remoto: qué lee la IA",
+    title: "Cómo optimizar el perfil de LinkedIn para empleo remoto ahora que la IA te lee",
+    seoTitle: "Cómo optimizar tu perfil de LinkedIn para empleo remoto (IA)",
     description:
-      "LinkedIn usa IA para cruzar perfiles y publicaciones en el feed. Mira qué partes de tu perfil lee y cómo ajustarlo para empleos remotos.",
+      "Para LinkedIn, eres un prompt leído por IA. Mira qué partes del perfil lee y cómo optimizar el tuyo para empleos remotos, con ejemplos de titular.",
     category: "LinkedIn",
     keywords: [
+      "cómo optimizar el perfil de linkedin",
       "perfil de linkedin para empleo remoto",
       "linkedin para trabajo remoto",
       "titular de linkedin ejemplos",
       "algoritmo de linkedin",
-      "cómo mejorar el perfil de linkedin",
     ],
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
-    readingMinutes: 6,
+    readingMinutes: 7,
     answer:
       "LinkedIn ahora usa inteligencia artificial para leer el perfil de cada persona y elegir qué publicaciones de fuera de su red mostrarle en el feed. El sistema lee el titular, el resumen, las aptitudes, la experiencia, la formación y el país. Si buscas trabajo remoto, conviene que esas partes sean claras y coherentes: di qué puesto haces, describe resultados reales, mantén tu ubicación verdadera y publica sobre el área en la que quieres que te contraten.",
     keyPoints: [
+      "Para LinkedIn, eres un prompt: tu perfil se convierte en un texto que la IA lee para entender lo que haces.",
       "El cambio se aplica al feed. LinkedIn no ha dicho que afecte la búsqueda de los reclutadores ni los empleos sugeridos.",
       "Titular, resumen, aptitudes, puestos y formación se leen en conjunto, como un solo texto.",
       "El país de tu perfil cuenta, así que no inventes una ubicación para parecer \"anywhere\".",
@@ -724,6 +725,33 @@ export const postsEs: BlogPost[] = [
             type: "p",
             text:
               "Según LinkedIn, en las pruebas las personas ocultaron un 18,8% menos de publicaciones. Entre quienes tenían poca actividad, las interacciones que difunden una publicación subieron un 17,7%. Es decir, el perfil pesa más justo cuando empiezas a usar la red.",
+          },
+        ],
+      },
+      {
+        id: "eres-un-prompt",
+        heading: "¿Por qué decir que eres un prompt para LinkedIn?",
+        blocks: [
+          {
+            type: "p",
+            text: "**Para LinkedIn, eres un prompt que la IA lee.** Un prompt es el texto que se entrega a una inteligencia artificial para que trabaje. Los ingenieros de LinkedIn usan esa misma palabra: el sistema reúne la información profesional de tu perfil público en un \"prompt del miembro\" y el modelo parte de él para decidir qué publicaciones encajan contigo.",
+          },
+          {
+            type: "image",
+            src: "/imagens/blog/perfil-linkedin-prompt-leido-por-ia.webp",
+            width: 1200,
+            height: 675,
+            alt: "Diagrama: titular, resumen, aptitudes, experiencia, formación y país del perfil de LinkedIn forman un prompt que la IA lee para elegir el feed",
+            caption: "Tu perfil de LinkedIn funciona como un prompt: la IA lee estos seis datos para elegir qué mostrar en el feed.",
+          },
+          {
+            type: "p",
+            text: "La consecuencia es simple: un prompt vago genera una respuesta vaga. Si el perfil solo dice \"profesional dinámico\", la IA tiene poco con qué trabajar. Si dice \"analista de soporte, chat y correo, Zendesk\", entiende el área, la función y la herramienta.",
+          },
+          {
+            type: "tip",
+            title: "Haz la prueba del prompt",
+            text: "Copia el titular, el resumen y la experiencia de tu perfil, sin datos personales, y pégalos en un asistente de IA con la pregunta: \"¿Qué trabajo hace esta persona y para qué empleos encaja?\". Si la respuesta falla, reescribe la parte que confundió. Es un ejercicio de claridad, no una copia del sistema de LinkedIn.",
           },
         ],
       },
@@ -793,6 +821,14 @@ export const postsEs: BlogPost[] = [
         heading: "Ejemplos de titular de LinkedIn: antes y después",
         blocks: [
           {
+            type: "image",
+            src: "/imagens/blog/titular-linkedin-antes-despues-empleo-remoto.webp",
+            width: 1200,
+            height: 675,
+            alt: "Ejemplo de titular de LinkedIn para empleo remoto: antes, \"Disponible para nuevas oportunidades\"; después, \"Desarrolladora front-end, React y TypeScript, tiendas en línea\"",
+            caption: "Titular de LinkedIn antes y después: el segundo dice puesto, herramientas y sector.",
+          },
+          {
             type: "table",
             caption: "Ejemplos ficticios de titular, por área",
             head: ["Área", "Antes", "Después"],
@@ -854,6 +890,10 @@ export const postsEs: BlogPost[] = [
     ],
     faq: [
       {
+        q: "¿Qué significa que mi perfil de LinkedIn sea un prompt?",
+        a: "Significa que LinkedIn convierte la información profesional de tu perfil público en un texto que lee un modelo de IA. Cuanto más claro sea ese texto, más fácil será para la IA entender tu área y tu función.",
+      },
+      {
         q: "¿Qué es Profile Relevance de LinkedIn?",
         a: "Es un sistema que usa inteligencia artificial para comparar el perfil profesional de cada persona con el contenido de las publicaciones y recomendar en el feed textos de quienes todavía no sigue.",
       },
@@ -872,6 +912,13 @@ export const postsEs: BlogPost[] = [
       {
         q: "Si cambio mi perfil, ¿el sistema lo nota?",
         a: "Sí. LinkedIn dice que actualiza la lectura de los perfiles que cambiaron, pero no indica un plazo exacto.",
+      },
+    ],
+    sources: [
+      {
+        name: "Profile Relevance: Boosting Feed Relevance with LLMs at LinkedIn",
+        publisher: "LinkedIn Engineering",
+        url: "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin",
       },
     ],
     related: ["checklist", "curriculo", "guia"],

@@ -682,24 +682,25 @@ export const postsEn: BlogPost[] = [
   {
     key: "linkedin",
     slug: blogSlugs.linkedin.en,
-    title: "LinkedIn now reads your profile with AI: how to adjust yours for remote jobs",
-    seoTitle: "LinkedIn profile for remote jobs: what the AI reads",
+    title: "How to optimize your LinkedIn profile for remote jobs now that AI reads you",
+    seoTitle: "How to optimize your LinkedIn profile for remote jobs (AI)",
     description:
-      "LinkedIn now uses AI to match profiles and posts in the feed. See which parts of your profile it reads and how to adjust yours for remote jobs.",
+      "To LinkedIn, you are a prompt read by AI. See which parts of your profile it reads and how to optimize yours for remote jobs, with headline examples.",
     category: "LinkedIn",
     keywords: [
+      "how to optimize linkedin profile",
       "linkedin profile for remote jobs",
       "linkedin for remote work",
       "linkedin headline examples",
       "linkedin algorithm",
-      "how to improve your linkedin profile",
     ],
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
-    readingMinutes: 6,
+    readingMinutes: 7,
     answer:
       "LinkedIn now uses artificial intelligence to read each person's profile and choose which posts from outside their network to show in their feed. The system reads your headline, summary, skills, work history, education and country. If you want remote work, make those parts clear and consistent: name the job you do, describe real results, keep your location truthful and post about the field you want to be hired in.",
     keyPoints: [
+      "To LinkedIn, you are a prompt: your profile becomes a text that AI reads to understand what you do.",
       "The change applies to the feed. LinkedIn has not said it affects recruiter search or job suggestions.",
       "Headline, summary, skills, roles and education are read together, as a single text.",
       "The country on your profile counts, so don't invent a location to look \"anywhere\".",
@@ -724,6 +725,33 @@ export const postsEn: BlogPost[] = [
             type: "p",
             text:
               "According to LinkedIn, people in the tests hid 18.8% fewer posts. Among members with little activity, the interactions that spread a post rose 17.7%. In other words, your profile matters most when you are just starting to use the network.",
+          },
+        ],
+      },
+      {
+        id: "you-are-a-prompt",
+        heading: "Why say you are a prompt to LinkedIn?",
+        blocks: [
+          {
+            type: "p",
+            text: "**To LinkedIn, you are a prompt that AI reads.** A prompt is the text you give an artificial intelligence to work with. LinkedIn's engineers use that very word: the system gathers the professional information in your public profile into a \"member prompt\", and the model starts from it to decide which posts suit you.",
+          },
+          {
+            type: "image",
+            src: "/imagens/blog/linkedin-profile-prompt-read-by-ai.webp",
+            width: 1200,
+            height: 675,
+            alt: "Diagram: headline, summary, skills, experience, education and country on a LinkedIn profile form a prompt that AI reads to choose the feed",
+            caption: "Your LinkedIn profile works like a prompt: AI reads these six pieces of information to choose what to show in the feed.",
+          },
+          {
+            type: "p",
+            text: "The consequence is simple: a vague prompt gets a vague answer. If your profile only says \"dynamic professional\", the AI has little to work with. If it says \"support analyst, chat and email, Zendesk\", it understands the field, the role and the tool.",
+          },
+          {
+            type: "tip",
+            title: "Try the prompt test",
+            text: "Copy the headline, summary and experience from your profile, without personal data, and paste them into an AI assistant with the question: \"What work does this person do, and which jobs would suit them?\" If the answer is wrong, rewrite the part that caused the confusion. This is a clarity exercise, not a copy of LinkedIn's system.",
           },
         ],
       },
@@ -793,6 +821,14 @@ export const postsEn: BlogPost[] = [
         heading: "LinkedIn headline examples: before and after",
         blocks: [
           {
+            type: "image",
+            src: "/imagens/blog/linkedin-headline-before-after-remote-job.webp",
+            width: 1200,
+            height: 675,
+            alt: "LinkedIn headline example for a remote job: before, \"Open to new opportunities\"; after, \"Front-end developer, React and TypeScript, online stores\"",
+            caption: "LinkedIn headline before and after: the second one gives the role, tools and industry.",
+          },
+          {
             type: "table",
             caption: "Made-up headline examples, by field",
             head: ["Field", "Before", "After"],
@@ -854,6 +890,10 @@ export const postsEn: BlogPost[] = [
     ],
     faq: [
       {
+        q: "What does it mean that my LinkedIn profile is a prompt?",
+        a: "It means LinkedIn turns the professional information in your public profile into a text that an AI model reads. The clearer that text is, the easier it is for the AI to understand your field and your role.",
+      },
+      {
         q: "What is LinkedIn's Profile Relevance?",
         a: "It is a system that uses artificial intelligence to compare each person's professional profile with the content of posts, and to recommend posts in the feed from people they don't follow yet.",
       },
@@ -872,6 +912,13 @@ export const postsEn: BlogPost[] = [
       {
         q: "If I change my profile, does the system notice?",
         a: "Yes. LinkedIn says it refreshes its reading of profiles that have changed, but it doesn't give an exact timeframe.",
+      },
+    ],
+    sources: [
+      {
+        name: "Profile Relevance: Boosting Feed Relevance with LLMs at LinkedIn",
+        publisher: "LinkedIn Engineering",
+        url: "https://www.linkedin.com/blog/engineering/feed/profile-relevance-boosting-feed-relevance-with-llms-at-linkedin",
       },
     ],
     related: ["checklist", "curriculo", "guia"],
