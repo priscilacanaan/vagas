@@ -3,6 +3,7 @@
 import { Fragment } from "react";
 import { AdSlot } from "@/components/site/AdSlot";
 import { JobCard } from "@/components/site/JobCard";
+import { linePosition } from "@/content/ads";
 import type { Job } from "@/content/data";
 
 type Cell = { kind: "vaga"; job: Job } | { kind: "anuncio"; index: number };
@@ -20,8 +21,8 @@ function withCardAds(jobs: Job[], every: number): Cell[] {
 /**
  * Grade de vagas com publicidade:
  * - anúncio visual (posição "cartao") depois de cada `jobsPerCardAd` vagas;
- * - banner de linha inteira (posição "lista") a cada 2 linhas (6 cartões);
- *   com menos de 6 cartões, um banner no fim.
+ * - banner de linha inteira a cada 2 linhas (6 cartões); com menos de 6 cartões, um banner no fim.
+ *   Cada linha tem anúncio próprio (posições "linha1" a "linha9"); sem ele, usa a posição geral "lista".
  * O cartão de anúncio aparece sempre: sem anúncio vendido, mostra "Anuncie aqui".
  * Banner de linha sem anúncio some, menos o primeiro, que mostra "Anuncie aqui".
  */
@@ -33,7 +34,7 @@ export function JobGrid({ jobs, jobsPerCardAd = 7 }: { jobs: Job[]; jobsPerCardA
         <Fragment key={cell.kind === "vaga" ? cell.job.id : `anuncio-${cell.index}`}>
           {cell.kind === "vaga" ? <JobCard job={cell.job} /> : <AdSlot position="cartao" index={cell.index} />}
           {(i % 6 === 5 || (cells.length < 6 && i === cells.length - 1)) && (
-            <div className="py-2 empty:hidden sm:col-span-2 lg:col-span-3"><AdSlot position="lista" index={Math.floor(i / 6)} placeholder={i === 5 || cells.length < 6} /></div>
+            <div className="py-2 empty:hidden sm:col-span-2 lg:col-span-3"><AdSlot position={linePosition(Math.floor(i / 6))} fallback="lista" index={Math.floor(i / 6)} placeholder={i === 5 || cells.length < 6} /></div>
           )}
         </Fragment>
       ))}
